@@ -1,50 +1,81 @@
 [
     {
         "id": 1,
-        "file_id": "Marathi_5_Gratitude_Stories_Part1",
-        "title": "5 Marathi Gratitude Stories(Part 1)",
-        "subtitle": "Beautiful Marathi moral stories for kids",
-        "description": "Give your child the gift of good values with this beautiful collection of 5 short gratitude stories in Marathi. Each story is crafted to teach children the importance of being thankful and content. Perfect for bedtime reading and early moral development. Includes engaging illustrations to keep kids interested. (Part 1 of the Gratitude Series)",
-        "badge": "Marathi",
+        "file_id": "KidsFunLearnHub_Early_Math_Fun",
+        "title": "Early Math Fun Workbook (16 Pages)",
+        "subtitle": "Picture addition, subtraction, missing numbers train & comparison workbook",
+        "description": "Build strong foundational math skills with this 16-page Early Math Fun Workbook! Features 4 interactive activities including Picture Addition, Cross-Out Subtraction, Missing Numbers Train (1 to 20), and Compare (Greater, Less, Equal). Comes with simple trilingual instructions in English, Hindi, and Marathi for LKG, UKG, and Grade 1 learners (Ages 4 to 7).",
+        "badge": "Bestseller",
         "price": "Free",
         "categories": [
-            "reading",
+            "math",
+            "numbers",
             "cognitive",
+            "shapes",
             "languages"
         ],
-        "buy_link": "https://drive.google.com/file/d/1OJht-cVdtd80fpPRxvru1mm7B9g6ZmpY/view?usp=drive_link",
-        "productId": "free_001",
-        "supabase_path_color": "Marathi_5_Gratitude_Stories_Part1.pdf",
-        "supabase_path_bw": "Marathi_5_Gratitude_Stories_Part1.pdf",
+        "buy_link": "https://drive.google.com/file/d/1Dg2qDogwyeCTN3kZ2F9pROT4MnpWdzy5/view?usp=drive_link",
+        "productId": "free_006",
+        "supabase_path_color": "KidsFunLearnHub_Early_Math_Fun_Color.pdf",
+        "supabase_path_bw": "KidsFunLearnHub_Early_Math_Fun_Color.pdf",
         "images": [
-            "preview_images/st_1.jpg"
+            "preview_images/free_006_01.jpg",
+            "preview_images/free_006_02.jpg",
+            "preview_images/free_006_03.jpg",
+            "preview_images/free_006_04.jpg"
         ]
     },
     {
         "id": 2,
-        "file_id": "KidsFunLearnHub_Circle_The_Color",
-        "title": "Circle the Color Workbook (14 Pages)",
-        "subtitle": "Fun color recognition workbook in English, Hindi & Marathi",
-        "description": "Make learning colors exciting with this 14-page interactive workbook! Covering 14 vibrant colors—from basics like Red, Blue, and Yellow to shades like Teal, Lavender, and Turquoise. It is perfect for preschoolers and early learners to build color recognition, visual focus, and trilingual vocabulary.",
-        "badge": "Trilingual",
+        "file_id": "KidsFunLearnHub_Mazes_Picture_Sudoku",
+        "title": "Fun Mazes & Picture Sudoku Workbook (12 Pages)",
+        "subtitle": "Progressive brain-teasing mazes & 4x4 shape sudoku puzzles for kids",
+        "description": "Sharpen problem-solving skills and concentration with this 12-page Fun Mazes & Picture Sudoku Workbook! Includes 6 progressive path-finding mazes from easy 5x5 grids to super-star 10x10 challenges, plus 6 engaging 4x4 Picture Sudoku puzzles using colorful shapes. Features trilingual instructions in English, Hindi, and Marathi for ages 4 to 7 (LKG, UKG, Grade 1).",
+        "badge": "Trending",
         "price": "Free",
         "categories": [
-            "colors",
-            "shapes",
+            "puzzles",
+            "logic",
             "cognitive",
+            "shapes",
             "languages"
         ],
-        "buy_link": "https://drive.google.com/file/d/1PYP8Kld_Ui4i1FZ9fYLJQ6WqJnrZkVv_/view?usp=drive_link",
-        "productId": "free_002",
-        "supabase_path_color": "KidsFunLearnHub_Circle_The_Color.pdf",
-        "supabase_path_bw": "KidsFunLearnHub_Circle_The_Color.pdf",
+        "buy_link": "https://drive.google.com/file/d/16b-ySp2FEfkRYnl-Rg053Ilq7AkQ8Qlr/view?usp=drive_link",
+        "productId": "free_005",
+        "supabase_path_color": "KidsFunLearnHub_Mazes_Picture_Sudoku_Color.pdf",
+        "supabase_path_bw": "KidsFunLearnHub_Mazes_Picture_Sudoku_Color.pdf",
         "images": [
-            "preview_images/free_002_01.jpg",
-            "preview_images/free_002_02.jpg"
+            "preview_images/free_005_01.jpg",
+            "preview_images/free_005_02.jpg",
+            "preview_images/free_005_03.jpg"
         ]
     },
     {
         "id": 3,
+        "file_id": "KidsFunLearnHub_Pencil_Control_Tracing",
+        "title": "Pre-Writing Pencil Control & Tracing Workbook (12 Pages)",
+        "subtitle": "Line tracing & shape tracing practice for Playgroup and Nursery kids",
+        "description": "Build strong fine motor skills and pencil grip with this 12-page Pre-Writing Tracing Workbook! Covers standing lines, sleeping lines, slanting lines, zig-zags, waves, castle steps, curves, and 8 big traceable shapes. Comes with simple instructions in English, Hindi, and Marathi, making it perfect for ages 2.5 to 5 before starting alphabet and number writing.",
+        "badge": "Bestseller",
+        "price": "Free",
+        "categories": [
+            "tracing",
+            "writing",
+            "shapes",
+            "motor-skills",
+            "languages"
+        ],
+        "buy_link": "https://drive.google.com/file/d/1V69aSzPiZY7UMly3_qBknlnA1XquBnOT/view?usp=drive_link",
+        "productId": "free_004",
+        "supabase_path_color": "KidsFunLearnHub_Pencil_Control_Tracing_Color.pdf",
+        "supabase_path_bw": "KidsFunLearnHub_Pencil_Control_Tracing_Color.pdf",
+        "images": [
+            "preview_images/free_004_01.jpg",
+            "preview_images/free_004_02.jpg"
+        ]
+    },
+    {
+        "id": 4,
         "file_id": "KidsFunLearnHub_Brain_Booster",
         "title": "Brain Booster & Logical Reasoning Workbook (16 Pages)",
         "subtitle": "Trending screen-free pattern, shadow matching, odd one out & counting workboo",
@@ -71,52 +102,47 @@
         ]
     },
     {
-        "id": 4,
-        "file_id": "KidsFunLearnHub_Pencil_Control_Tracing",
-        "title": "Pre-Writing Pencil Control & Tracing Workbook (12 Pages)",
-        "subtitle": "Line tracing & shape tracing practice for Playgroup and Nursery kids",
-        "description": "Build strong fine motor skills and pencil grip with this 12-page Pre-Writing Tracing Workbook! Covers standing lines, sleeping lines, slanting lines, zig-zags, waves, castle steps, curves, and 8 big traceable shapes. Comes with simple instructions in English, Hindi, and Marathi, making it perfect for ages 2.5 to 5 before starting alphabet and number writing.",
-        "badge": "Bestseller",
+        "id": 5,
+        "file_id": "KidsFunLearnHub_Circle_The_Color",
+        "title": "Circle the Color Workbook (14 Pages)",
+        "subtitle": "Fun color recognition workbook in English, Hindi & Marathi",
+        "description": "Make learning colors exciting with this 14-page interactive workbook! Covering 14 vibrant colors—from basics like Red, Blue, and Yellow to shades like Teal, Lavender, and Turquoise. It is perfect for preschoolers and early learners to build color recognition, visual focus, and trilingual vocabulary.",
+        "badge": "Trilingual",
         "price": "Free",
         "categories": [
-            "tracing",
-            "writing",
+            "colors",
             "shapes",
-            "motor-skills",
+            "cognitive",
             "languages"
         ],
-        "buy_link": "https://drive.google.com/file/d/1V69aSzPiZY7UMly3_qBknlnA1XquBnOT/view?usp=drive_link",
-        "productId": "free_004",
-        "supabase_path_color": "KidsFunLearnHub_Pencil_Control_Tracing_Color.pdf",
-        "supabase_path_bw": "KidsFunLearnHub_Pencil_Control_Tracing_Color.pdf",
+        "buy_link": "https://drive.google.com/file/d/1PYP8Kld_Ui4i1FZ9fYLJQ6WqJnrZkVv_/view?usp=drive_link",
+        "productId": "free_002",
+        "supabase_path_color": "KidsFunLearnHub_Circle_The_Color.pdf",
+        "supabase_path_bw": "KidsFunLearnHub_Circle_The_Color.pdf",
         "images": [
-            "preview_images/free_004_01.jpg",
-            "preview_images/free_004_02.jpg"
+            "preview_images/free_002_01.jpg",
+            "preview_images/free_002_02.jpg"
         ]
     },
     {
-        "id": 5,
-        "file_id": "KidsFunLearnHub_Mazes_Picture_Sudoku",
-        "title": "Fun Mazes & Picture Sudoku Workbook (12 Pages)",
-        "subtitle": "Progressive brain-teasing mazes & 4x4 shape sudoku puzzles for kids",
-        "description": "Sharpen problem-solving skills and concentration with this 12-page Fun Mazes & Picture Sudoku Workbook! Includes 6 progressive path-finding mazes from easy 5x5 grids to super-star 10x10 challenges, plus 6 engaging 4x4 Picture Sudoku puzzles using colorful shapes. Features trilingual instructions in English, Hindi, and Marathi for ages 4 to 7 (LKG, UKG, Grade 1).",
-        "badge": "Trending",
+        "id": 6,
+        "file_id": "Marathi_5_Gratitude_Stories_Part1",
+        "title": "5 Marathi Gratitude Stories(Part 1)",
+        "subtitle": "Beautiful Marathi moral stories for kids",
+        "description": "Give your child the gift of good values with this beautiful collection of 5 short gratitude stories in Marathi. Each story is crafted to teach children the importance of being thankful and content. Perfect for bedtime reading and early moral development. Includes engaging illustrations to keep kids interested. (Part 1 of the Gratitude Series)",
+        "badge": "Marathi",
         "price": "Free",
         "categories": [
-            "puzzles",
-            "logic",
+            "reading",
             "cognitive",
-            "shapes",
             "languages"
         ],
-        "buy_link": "https://drive.google.com/file/d/16b-ySp2FEfkRYnl-Rg053Ilq7AkQ8Qlr/view?usp=drive_link",
-        "productId": "free_005",
-        "supabase_path_color": "KidsFunLearnHub_Mazes_Picture_Sudoku_Color.pdf",
-        "supabase_path_bw": "KidsFunLearnHub_Mazes_Picture_Sudoku_Color.pdf",
+        "buy_link": "https://drive.google.com/file/d/1OJht-cVdtd80fpPRxvru1mm7B9g6ZmpY/view?usp=drive_link",
+        "productId": "free_001",
+        "supabase_path_color": "Marathi_5_Gratitude_Stories_Part1.pdf",
+        "supabase_path_bw": "Marathi_5_Gratitude_Stories_Part1.pdf",
         "images": [
-            "preview_images/free_005_01.jpg",
-            "preview_images/free_005_02.jpg",
-            "preview_images/free_005_03.jpg"
+            "preview_images/st_1.jpg"
         ]
     }
 ]
