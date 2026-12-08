@@ -1,0 +1,5 @@
+push-sender/node_modules/
+push-sender/serviceAccountKey.json
+serviceAccountKey.json
+newly_published.json
+__pycache__/
