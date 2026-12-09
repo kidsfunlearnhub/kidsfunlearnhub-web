@@ -1,19 +1,18 @@
-name: Daily Free Worksheets Publisher & Push (8 AM IST)
+name: Daily Free Worksheets Publisher & Push (5 PM IST)
 
 on:
   schedule:
-    # 02:30 UTC = 08:00 AM IST (Every Day)
-    - cron: '30 2 * * *'
-  push:
-    # Auto-run whenever CSV or Python script is updated
-    paths:
-      - 'worksheets_free_catalog.csv'
-      - 'worksheets_free_json_generation.py'
-  # 1-click manual trigger from GitHub Actions tab
+    # Backup slot: 12:17 UTC = 05:47 PM IST (Primary trigger Cloudflare Worker 5:00 PM IST par chalayega)
+    - cron: '17 12 * * *'
+  # Primary trigger (Cloudflare Worker API + 1-click manual run)
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-worksheet-publish
+  cancel-in-progress: false
 
 jobs:
   publish-and-notify:

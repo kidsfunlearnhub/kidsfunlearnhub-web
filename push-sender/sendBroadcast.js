@@ -26,6 +26,70 @@ function loadServiceAccount() {
   throw new Error('FIREBASE_SERVICE_ACCOUNT secret ya local serviceAccountKey.json nahi mila.');
 }
 
+function getISTDayOfWeek() {
+  const now = new Date();
+  const istTime = new Date(now.getTime() + 5.5 * 60 * 60 * 1000);
+  return istTime.getUTCDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+}
+
+function shortenTitle(title, maxLen = 32) {
+  const clean = (title || 'New Activity Sheet').trim();
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen - 1).trimEnd() + '…';
+}
+
+function buildNotificationMessage(newItems) {
+  const day = getISTDayOfWeek();
+  const firstShortTitle = shortenTitle(newItems[0].title, 32);
+
+  if (newItems.length > 1) {
+    return {
+      title: `🎁 ${newItems.length} Free Worksheets Ready!`,
+      body: `${firstShortTitle} & more are live — tap to download & print free on KidsFunLearnHub.`,
+    };
+  }
+
+  const templates = [
+    {
+      // Sunday
+      title: `🎨 Sunday Fun: ${firstShortTitle}`,
+      body: 'Free printable sheet is live! Enjoy screen-free playtime together on KidsFunLearnHub.',
+    },
+    {
+      // Monday
+      title: `✨ Free Sheet: ${firstShortTitle}`,
+      body: 'Start the week with a fun 15-min activity — tap to download & print free now!',
+    },
+    {
+      // Tuesday
+      title: `✏️ Free Activity: ${firstShortTitle}`,
+      body: 'Evening study sheet is ready! Print in Color or B&W for free on KidsFunLearnHub.',
+    },
+    {
+      // Wednesday
+      title: `🧠 Brain Fun: ${firstShortTitle}`,
+      body: 'Midweek screen-free practice is live — tap to get your free printable PDF now!',
+    },
+    {
+      // Thursday
+      title: `🎁 Free Printable: ${firstShortTitle}`,
+      body: 'A fresh worksheet for your little one is ready — download free on KidsFunLearnHub.',
+    },
+    {
+      // Friday
+      title: `🌟 Friday Freebie: ${firstShortTitle}`,
+      body: 'Fun evening worksheet is live! Tap to download & print in Color or B&W for free.',
+    },
+    {
+      // Saturday
+      title: `🎉 Weekend Sheet: ${firstShortTitle}`,
+      body: 'Keep your child happily busy today — tap to download & print this free PDF!',
+    },
+  ];
+
+  return templates[day] || templates[1];
+}
+
 async function sendBroadcastNotification(db, expo, title, messageBody) {
   console.log('Fetching tokens from Firestore...');
   const snapshot = await db.collection('push_tokens').get();
@@ -101,17 +165,7 @@ async function main() {
     process.exit(0);
   }
 
-  let notificationTitle;
-  let notificationBody;
-
-  if (newItems.length === 1) {
-    const ws = newItems[0];
-    notificationTitle = "🎁 Today's Free Printable Worksheet is Live!";
-    notificationBody = `${ws.title} — Download & print now for free on KidsFunLearnHub!`;
-  } else {
-    notificationTitle = `🎁 ${newItems.length} New Free Worksheets are Live!`;
-    notificationBody = `${newItems[0].title} & more are ready to print for free on KidsFunLearnHub!`;
-  }
+  const { title: notificationTitle, body: notificationBody } = buildNotificationMessage(newItems);
 
   const serviceAccount = loadServiceAccount();
   initializeApp({
