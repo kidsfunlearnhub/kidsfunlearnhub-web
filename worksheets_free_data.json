@@ -1,6 +1,32 @@
 [
     {
         "id": 1,
+        "file_id": "KidsFunLearnHub_Brain_Activation_Focus",
+        "title": "Left-Right Brain Activation & Focus Workbook (12 Pages)",
+        "subtitle": "Viral brain gym arrow coding, dot grid copy, size ordering & I-Spy workbook",
+        "description": "Sharpen concentration, memory, and spatial awareness with this 12-page Left-Right Brain Activation Workbook! Packed with trending screen-free brain gym activities including Arrow Direction Coding, Dot-to-Dot Visual Grid Copy, Size Ordering (Smallest to Biggest), and I-Spy Find & Count. Designed with English, Hindi, and Marathi instructions for ages 4 to 7.",
+        "badge": "Trending",
+        "price": "Free",
+        "categories": [
+            "cognitive",
+            "logic",
+            "focus",
+            "puzzles",
+            "shapes",
+            "languages"
+        ],
+        "buy_link": "https://drive.google.com/file/d/1eIrI7LDN3FHKa7RAZAzbiuiS2qpmvelt/view?usp=drive_link",
+        "productId": "free_007",
+        "supabase_path_color": "KidsFunLearnHub_Brain_Activation_Focus_Color.pdf",
+        "supabase_path_bw": "KidsFunLearnHub_Brain_Activation_Focus_Color.pdf",
+        "images": [
+            "preview_images/free_007_01.jpg",
+            "preview_images/free_007_02.jpg",
+            "preview_images/free_007_03.jpg"
+        ]
+    },
+    {
+        "id": 2,
         "file_id": "KidsFunLearnHub_Early_Math_Fun",
         "title": "Early Math Fun Workbook (16 Pages)",
         "subtitle": "Picture addition, subtraction, missing numbers train & comparison workbook",
@@ -26,7 +52,7 @@
         ]
     },
     {
-        "id": 2,
+        "id": 3,
         "file_id": "KidsFunLearnHub_Mazes_Picture_Sudoku",
         "title": "Fun Mazes & Picture Sudoku Workbook (12 Pages)",
         "subtitle": "Progressive brain-teasing mazes & 4x4 shape sudoku puzzles for kids",
@@ -51,7 +77,7 @@
         ]
     },
     {
-        "id": 3,
+        "id": 4,
         "file_id": "KidsFunLearnHub_Pencil_Control_Tracing",
         "title": "Pre-Writing Pencil Control & Tracing Workbook (12 Pages)",
         "subtitle": "Line tracing & shape tracing practice for Playgroup and Nursery kids",
@@ -75,7 +101,7 @@
         ]
     },
     {
-        "id": 4,
+        "id": 5,
         "file_id": "KidsFunLearnHub_Brain_Booster",
         "title": "Brain Booster & Logical Reasoning Workbook (16 Pages)",
         "subtitle": "Trending screen-free pattern, shadow matching, odd one out & counting workboo",
@@ -102,7 +128,7 @@
         ]
     },
     {
-        "id": 5,
+        "id": 6,
         "file_id": "KidsFunLearnHub_Circle_The_Color",
         "title": "Circle the Color Workbook (14 Pages)",
         "subtitle": "Fun color recognition workbook in English, Hindi & Marathi",
@@ -125,7 +151,7 @@
         ]
     },
     {
-        "id": 6,
+        "id": 7,
         "file_id": "Marathi_5_Gratitude_Stories_Part1",
         "title": "5 Marathi Gratitude Stories(Part 1)",
         "subtitle": "Beautiful Marathi moral stories for kids",
