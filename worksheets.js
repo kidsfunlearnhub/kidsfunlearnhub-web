@@ -412,30 +412,52 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // =========================================
-    // DEEP LINKING (#Bundle_Id)
+    // DEEP LINKING (?pack=b_001 / ?pack=file_id / #file_id)
     // =========================================
     function handleAppDeepLinking() {
+        const params = new URLSearchParams(window.location.search);
+        const queryId = (params.get("pack") || params.get("id") || "").trim();
+
+        let hashId = "";
         if (
             window.location.hash &&
             !window.location.hash.includes("modal") &&
             !window.location.hash.includes("zoom")
         ) {
-            const targetId = window.location.hash.substring(1);
-            const targetCard = document.getElementById(targetId);
-
-            if (targetCard) {
-                targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
-                targetCard.classList.add("highlight-card");
-                setTimeout(() => targetCard.classList.remove("highlight-card"), 2000);
-
-                const sheetData = worksheetsData.find(
-                    (s) => s.file_id === targetId || String(s.id) === targetId
-                );
-                if (sheetData) {
-                    setTimeout(() => openModal(sheetData), 600);
-                }
-            }
+            hashId = decodeURIComponent(window.location.hash.substring(1)).trim();
         }
+
+        const rawTargetId = queryId || hashId;
+        if (!rawTargetId) return;
+
+        const normalizedTarget = rawTargetId.toLowerCase();
+        const sheetData = worksheetsData.find(
+            (s) =>
+                String(s.productId || "").trim().toLowerCase() === normalizedTarget ||
+                String(s.file_id || "").trim().toLowerCase() === normalizedTarget ||
+                String(s.id || "").trim().toLowerCase() === normalizedTarget
+        );
+
+        if (!sheetData) return;
+
+        // Card ko background me center scroll aur highlight karein
+        const cardDomId = sheetData.file_id || String(sheetData.id || "");
+        const targetCard = document.getElementById(cardDomId);
+        if (targetCard) {
+            targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            targetCard.classList.add("highlight-card");
+            setTimeout(() => targetCard.classList.remove("highlight-card"), 2000);
+        }
+
+        // Shared URL me agar #modal/#zoom pehle se ho toh clean kar dein
+        // taaki Close (X) ya Back button se user store page par hi wapas aaye
+        if (window.location.hash === "#modal" || window.location.hash === "#zoom") {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+
+        // QR (?pack=) par turant modal open karein; #hash par smooth scroll ke baad
+        const delayMs = queryId ? 150 : 600;
+        setTimeout(() => openModal(sheetData), delayMs);
     }
 
     function escapeHtml(str) {
