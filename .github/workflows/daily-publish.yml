@@ -1,11 +1,15 @@
 name: Daily Free Worksheets Publisher & Push (5 PM IST)
 
 on:
-  schedule:
-    # Backup slot: 12:17 UTC = 05:47 PM IST (Primary trigger Cloudflare Worker 5:00 PM IST par chalayega)
-    - cron: '17 12 * * *'
-  # Primary trigger (Cloudflare Worker API + 1-click manual run)
+  # Primary trigger: Cloudflare Worker ('daily-worksheet-trigger') roz 5:00 PM IST (30 11 * * * UTC)
+  # par GH_PAT secret ke through is workflow ko API se dispatch karta hai + 1-click manual run.
   workflow_dispatch:
+
+  # GitHub built-in schedule cron intentionally disabled (commented out):
+  # Reason: GitHub free cron triggers kabhi-kabhi 12-17 ghante delay hokar subah fire ho jate the.
+  # Emergency fallback ke liye neeche ki 2 lines se '#' hata kar uncomment karein (12:17 UTC = 05:47 PM IST):
+  # schedule:
+  #   - cron: '17 12 * * *'
 
 permissions:
   contents: write
