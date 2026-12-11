@@ -1,6 +1,31 @@
 [
     {
         "id": 1,
+        "file_id": "KidsFunLearnHub_Telling_Time_Clocks",
+        "title": "Telling Time & Clock Reading Workbook (12 Pages)",
+        "subtitle": "Learn O'Clock, Half-Past, Quarter-Hour & drawing clock hands for kids",
+        "description": "Make clock reading simple and fun with this 12-page Telling Time Workbook! Covers O'Clock reading, Half-Past (:30) matching, Draw the Clock Hands practice, and Quarter-Past / Quarter-To (:15 and :45) challenges with big, clear analog clocks. Features trilingual instructions in English, Hindi, and Marathi for UKG, Grade 1, and Grade 2 kids (Ages 5 to 8).",
+        "badge": "Trending",
+        "price": "Free",
+        "categories": [
+            "math",
+            "time",
+            "cognitive",
+            "numbers",
+            "languages"
+        ],
+        "buy_link": "https://drive.google.com/file/d/1vwxZP2B7kow0j6dmqQvkJxoasRRL8z4K/view?usp=sharing",
+        "productId": "free_009",
+        "supabase_path_color": "KidsFunLearnHub_Telling_Time_Clocks_Color.pdf",
+        "supabase_path_bw": "KidsFunLearnHub_Telling_Time_Clocks_Color.pdf",
+        "images": [
+            "preview_images/free_009_01.jpg",
+            "preview_images/free_009_02.jpg",
+            "preview_images/free_009_03.jpg"
+        ]
+    },
+    {
+        "id": 2,
         "file_id": "KidsFunLearnHub_Phonics_Sight_Words",
         "title": "English Phonics, CVC & Sight Words Workbook (12 Pages)",
         "subtitle": "CVC word builders, rhyming words, sight words & beginning sounds workbook",
@@ -25,7 +50,7 @@
         ]
     },
     {
-        "id": 2,
+        "id": 3,
         "file_id": "KidsFunLearnHub_Brain_Activation_Focus",
         "title": "Left-Right Brain Activation & Focus Workbook (12 Pages)",
         "subtitle": "Viral brain gym arrow coding, dot grid copy, size ordering & I-Spy workbook",
@@ -51,7 +76,7 @@
         ]
     },
     {
-        "id": 3,
+        "id": 4,
         "file_id": "KidsFunLearnHub_Early_Math_Fun",
         "title": "Early Math Fun Workbook (16 Pages)",
         "subtitle": "Picture addition, subtraction, missing numbers train & comparison workbook",
@@ -77,7 +102,7 @@
         ]
     },
     {
-        "id": 4,
+        "id": 5,
         "file_id": "KidsFunLearnHub_Mazes_Picture_Sudoku",
         "title": "Fun Mazes & Picture Sudoku Workbook (12 Pages)",
         "subtitle": "Progressive brain-teasing mazes & 4x4 shape sudoku puzzles for kids",
@@ -102,7 +127,7 @@
         ]
     },
     {
-        "id": 5,
+        "id": 6,
         "file_id": "KidsFunLearnHub_Pencil_Control_Tracing",
         "title": "Pre-Writing Pencil Control & Tracing Workbook (12 Pages)",
         "subtitle": "Line tracing & shape tracing practice for Playgroup and Nursery kids",
@@ -126,7 +151,7 @@
         ]
     },
     {
-        "id": 6,
+        "id": 7,
         "file_id": "KidsFunLearnHub_Brain_Booster",
         "title": "Brain Booster & Logical Reasoning Workbook (16 Pages)",
         "subtitle": "Trending screen-free pattern, shadow matching, odd one out & counting workboo",
@@ -153,7 +178,7 @@
         ]
     },
     {
-        "id": 7,
+        "id": 8,
         "file_id": "KidsFunLearnHub_Circle_The_Color",
         "title": "Circle the Color Workbook (14 Pages)",
         "subtitle": "Fun color recognition workbook in English, Hindi & Marathi",
@@ -176,7 +201,7 @@
         ]
     },
     {
-        "id": 8,
+        "id": 9,
         "file_id": "Marathi_5_Gratitude_Stories_Part1",
         "title": "5 Marathi Gratitude Stories(Part 1)",
         "subtitle": "Beautiful Marathi moral stories for kids",
