@@ -1,6 +1,31 @@
 [
     {
         "id": 1,
+        "file_id": "KidsFunLearnHub_Varnamala_Activity",
+        "title": "Hindi & Marathi Swar-Vyanjan Activity Workbook (12 Pages)",
+        "subtitle": "Fun Devanagari akshar hunt, missing letters, matching & two-letter words",
+        "description": "Build a strong foundation in Hindi and Marathi with this 12-page Swar-Vyanjan Activity Workbook! Includes Missing Swar and Vyanjan boxes, Akshar Hunt (Find and Circle), Match the Identical Letters, and Two-Letter Word Builders using common Hindi and Marathi words. Ideal for Nursery, LKG, UKG, and Grade 1 kids (Ages 3.5 to 7).",
+        "badge": "Marathi & Hindi",
+        "price": "Free",
+        "categories": [
+            "reading",
+            "writing",
+            "languages",
+            "hindi",
+            "marathi"
+        ],
+        "buy_link": "https://drive.google.com/file/d/1E2tm01hubtfutneSYC1KtmP49jIYE2Ce/view?usp=sharing",
+        "productId": "free_010",
+        "supabase_path_color": "KidsFunLearnHub_Varnamala_Activity_Color.pdf",
+        "supabase_path_bw": "KidsFunLearnHub_Varnamala_Activity_Color.pdf",
+        "images": [
+            "preview_images/free_010_01.jpg",
+            "preview_images/free_010_02.jpg",
+            "preview_images/free_010_03.jpg"
+        ]
+    },
+    {
+        "id": 2,
         "file_id": "KidsFunLearnHub_Telling_Time_Clocks",
         "title": "Telling Time & Clock Reading Workbook (12 Pages)",
         "subtitle": "Learn O'Clock, Half-Past, Quarter-Hour & drawing clock hands for kids",
@@ -25,7 +50,7 @@
         ]
     },
     {
-        "id": 2,
+        "id": 3,
         "file_id": "KidsFunLearnHub_Phonics_Sight_Words",
         "title": "English Phonics, CVC & Sight Words Workbook (12 Pages)",
         "subtitle": "CVC word builders, rhyming words, sight words & beginning sounds workbook",
@@ -50,7 +75,7 @@
         ]
     },
     {
-        "id": 3,
+        "id": 4,
         "file_id": "KidsFunLearnHub_Brain_Activation_Focus",
         "title": "Left-Right Brain Activation & Focus Workbook (12 Pages)",
         "subtitle": "Viral brain gym arrow coding, dot grid copy, size ordering & I-Spy workbook",
@@ -76,7 +101,7 @@
         ]
     },
     {
-        "id": 4,
+        "id": 5,
         "file_id": "KidsFunLearnHub_Early_Math_Fun",
         "title": "Early Math Fun Workbook (16 Pages)",
         "subtitle": "Picture addition, subtraction, missing numbers train & comparison workbook",
@@ -102,7 +127,7 @@
         ]
     },
     {
-        "id": 5,
+        "id": 6,
         "file_id": "KidsFunLearnHub_Mazes_Picture_Sudoku",
         "title": "Fun Mazes & Picture Sudoku Workbook (12 Pages)",
         "subtitle": "Progressive brain-teasing mazes & 4x4 shape sudoku puzzles for kids",
@@ -127,7 +152,7 @@
         ]
     },
     {
-        "id": 6,
+        "id": 7,
         "file_id": "KidsFunLearnHub_Pencil_Control_Tracing",
         "title": "Pre-Writing Pencil Control & Tracing Workbook (12 Pages)",
         "subtitle": "Line tracing & shape tracing practice for Playgroup and Nursery kids",
@@ -151,7 +176,7 @@
         ]
     },
     {
-        "id": 7,
+        "id": 8,
         "file_id": "KidsFunLearnHub_Brain_Booster",
         "title": "Brain Booster & Logical Reasoning Workbook (16 Pages)",
         "subtitle": "Trending screen-free pattern, shadow matching, odd one out & counting workboo",
@@ -178,7 +203,7 @@
         ]
     },
     {
-        "id": 8,
+        "id": 9,
         "file_id": "KidsFunLearnHub_Circle_The_Color",
         "title": "Circle the Color Workbook (14 Pages)",
         "subtitle": "Fun color recognition workbook in English, Hindi & Marathi",
@@ -201,7 +226,7 @@
         ]
     },
     {
-        "id": 9,
+        "id": 10,
         "file_id": "Marathi_5_Gratitude_Stories_Part1",
         "title": "5 Marathi Gratitude Stories(Part 1)",
         "subtitle": "Beautiful Marathi moral stories for kids",
