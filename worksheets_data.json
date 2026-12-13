@@ -87,5 +87,33 @@
             "preview_images/basics_4.jpg",
             "preview_images/basics_5.jpg"
         ]
+    },
+    {
+        "id": 4,
+        "file_id": "VisualPerception_IQ_Pack",
+        "title": "Visual Perception, Shadow Matching & IQ Detective",
+        "subtitle": "50+ Screen-Free Brain Gym Activities + Answer Key (Both Color & Eco PDFs)",
+        "description": "Boost focus, observation, and logical thinking with this 56-page standalone Brain Gym pack for ages 3 to 7. Includes 5 progressive sections: Shadow Matching, Shape Detective, Odd One Out Visual Clues, Spot the Exact Twin, and Treasure Grid Coordinates (4x4 & 5x5), plus a Complete Answer Key and Certificate with English, Hindi & Marathi instructions. (56 pages)",
+        "pages": "56 Pages",
+        "badge": "New",
+        "price": "Rs.11",
+        "original_price": "Rs.49",
+        "categories": [
+            "cognitive"
+        ],
+        "sample_pdf": "https://ajqnkyvontxhjxbdigmi.supabase.co/storage/v1/object/public/worksheets-samples/KidsFunLearnHub_Visual_Perception_IQ_Pack_FreeSample_Color.pdf",
+        "buy_link": "https://rzp.io/rzp/OyPZ1XsA",
+        "productId": "b_005",
+        "supabase_path_sample": "KidsFunLearnHub_Visual_Perception_IQ_Pack_FreeSample_Color.pdf",
+        "supabase_path_color": "KidsFunLearnHub_Visual_Perception_IQ_Pack_56Pages_FullColor.pdf",
+        "supabase_path_bw": "KidsFunLearnHub_Visual_Perception_IQ_Pack_56Pages_EcoPrint.pdf",
+        "images": [
+            "preview_images/visual_iq_1.jpg",
+            "preview_images/visual_iq_2.jpg",
+            "preview_images/visual_iq_3.jpg",
+            "preview_images/visual_iq_4.jpg",
+            "preview_images/visual_iq_5.jpg",
+            "preview_images/visual_iq_6.jpg"
+        ]
     }
 ]
