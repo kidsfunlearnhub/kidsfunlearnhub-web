@@ -85,7 +85,7 @@ def main():
             "price": clean_val(row, "price"),
             "original_price": clean_val(row, "original_price"),
             "categories": categories,
-            "sample_pdf": direct_sample_pdf,                         # Website & App Free Sample (Google Drive)
+            "sample_pdf": direct_sample_pdf,                         # Website Free Sample (Supabase Public / Drive)
             "buy_link": clean_val(row, "buy_link"),                  # Website Checkout ke liye
             "productId": clean_val(row, "productId"),                # App Google Play IAP ke liye
             "supabase_path_sample": clean_val(row, "supabase_path_sample"),  # App Sample (Supabase)
@@ -97,10 +97,13 @@ def main():
         data_list.append(card_data)
         item_id += 1
 
+    # Newest bundle ko Website + App dono par 1st position par dikhane ke liye reverse karein
+    data_list.reverse()
+
     with open(JSON_FILE, "w", encoding="utf-8") as f:
         json.dump(data_list, f, indent=4, ensure_ascii=False)
 
-    print(f"✅ Successfully generated '{JSON_FILE}' with {len(data_list)} bundles!")
+    print(f"✅ Successfully generated '{JSON_FILE}' with {len(data_list)} bundles (newest first)!")
 
 
 if __name__ == "__main__":

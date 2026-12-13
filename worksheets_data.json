@@ -1,33 +1,58 @@
 [
     {
-        "id": 1,
-        "file_id": "English_BigSmallAlphabetsNumbers",
-        "title": "English Alphabets & Numbers Master Pack",
-        "subtitle": "Capital & Small Letters (A-Z, a-z) + Numbers (1 to 20) - (Both Color & Eco PDFs)",
-        "description": "Give your child the perfect start with this comprehensive 181 page bundle. Includes guided 4-line tracing for capital and lowercase English letters, plus number tracing up to 20. Designed to improve handwriting, fine motor skills, and pencil control. (181 pages)",
-        "pages": "181 Pages",
-        "badge": "Bestseller",
-        "price": "Rs.21",
-        "original_price": "Rs.99",
+        "id": 4,
+        "file_id": "VisualPerception_IQ_Pack",
+        "title": "Visual Perception, Shadow Matching & IQ Detective",
+        "subtitle": "50+ Screen-Free Brain Gym Activities + Answer Key (Both Color & Eco PDFs)",
+        "description": "Boost focus, observation, and logical thinking with this 56-page standalone Brain Gym pack for ages 3 to 7. Includes 5 progressive sections: Shadow Matching, Shape Detective, Odd One Out Visual Clues, Spot the Exact Twin, and Treasure Grid Coordinates (4x4 & 5x5), plus a Complete Answer Key and Certificate with English, Hindi & Marathi instructions. (56 pages)",
+        "pages": "56 Pages",
+        "badge": "New",
+        "price": "Rs.11",
+        "original_price": "Rs.49",
         "categories": [
-            "languages",
+            "cognitive"
+        ],
+        "sample_pdf": "https://ajqnkyvontxhjxbdigmi.supabase.co/storage/v1/object/public/worksheets-samples/KidsFunLearnHub_Visual_Perception_IQ_Pack_FreeSample_Color.pdf",
+        "buy_link": "https://rzp.io/rzp/OyPZ1XsA",
+        "productId": "b_005",
+        "supabase_path_sample": "KidsFunLearnHub_Visual_Perception_IQ_Pack_FreeSample_Color.pdf",
+        "supabase_path_color": "KidsFunLearnHub_Visual_Perception_IQ_Pack_56Pages_FullColor.pdf",
+        "supabase_path_bw": "KidsFunLearnHub_Visual_Perception_IQ_Pack_56Pages_EcoPrint.pdf",
+        "images": [
+            "preview_images/visual_iq_1.jpg",
+            "preview_images/visual_iq_2.jpg",
+            "preview_images/visual_iq_3.jpg",
+            "preview_images/visual_iq_4.jpg",
+            "preview_images/visual_iq_5.jpg",
+            "preview_images/visual_iq_6.jpg"
+        ]
+    },
+    {
+        "id": 3,
+        "file_id": "LinesAllPatternsShapes",
+        "title": "Lines, Patterns & Shapes Pre-writing",
+        "subtitle": "Perfect foundational pack for beginners & toddlers (Both Color & Eco PDFs)",
+        "description": "The perfect foundational pre-writing pack for beginners and toddlers. Includes step-by-step tracing for lines, curves, essential patterns, and basic shapes to build strong pencil control and cognitive skills. (22 pages)",
+        "pages": "22 Pages",
+        "badge": "Bestseller",
+        "price": "Rs.11",
+        "original_price": "Rs.49",
+        "categories": [
+            "cognitive",
             "tracing"
         ],
-        "sample_pdf": "https://drive.google.com/uc?export=download&id=1KqgWmBxhfPhdQEN06LrVhsly3wgdJtnR",
-        "buy_link": "https://rzp.io/rzp/Y71i6ye",
-        "productId": "b_001",
-        "supabase_path_sample": "Sample_English_BigSmallAlphabetsNumbers_KidsFunLearnHub_FullColor_Pack_21.pdf",
-        "supabase_path_color": "English_BigSmallAlphabetsNumbers_KidsFunLearnHub_FullColor_Pack_21.pdf",
-        "supabase_path_bw": "English_BigSmallAlphabetsNumbers_KidsFunLearnHub_EcoPrint_Pack_21.pdf",
+        "sample_pdf": "https://drive.google.com/uc?export=download&id=11YtraV5WBAhXefrTzj-63c7h1JUj3fzt",
+        "buy_link": "https://rzp.io/rzp/PlvDO7x0",
+        "productId": "b_003",
+        "supabase_path_sample": "Sample_LinesAllPatternsShapes_KidsFunLearnHub_FullColor_Pack_11.pdf",
+        "supabase_path_color": "LinesAllPatternsShapes_KidsFunLearnHub_FullColor_Pack_11.pdf",
+        "supabase_path_bw": "LinesAllPatternsShapes_KidsFunLearnHub_EcoPrint_Pack_11.pdf",
         "images": [
-            "preview_images/eng_1.jpg",
-            "preview_images/eng_2.jpg",
-            "preview_images/eng_3.jpg",
-            "preview_images/eng_4.jpg",
-            "preview_images/eng_5.jpg",
-            "preview_images/eng_6.jpg",
-            "preview_images/eng_7.jpg",
-            "preview_images/eng_8.jpg"
+            "preview_images/basics_1.jpg",
+            "preview_images/basics_2.jpg",
+            "preview_images/basics_3.jpg",
+            "preview_images/basics_4.jpg",
+            "preview_images/basics_5.jpg"
         ]
     },
     {
@@ -61,59 +86,34 @@
         ]
     },
     {
-        "id": 3,
-        "file_id": "LinesAllPatternsShapes",
-        "title": "Lines, Patterns & Shapes Pre-writing",
-        "subtitle": "Perfect foundational pack for beginners & toddlers (Both Color & Eco PDFs)",
-        "description": "The perfect foundational pre-writing pack for beginners and toddlers. Includes step-by-step tracing for lines, curves, essential patterns, and basic shapes to build strong pencil control and cognitive skills. (22 pages)",
-        "pages": "22 Pages",
+        "id": 1,
+        "file_id": "English_BigSmallAlphabetsNumbers",
+        "title": "English Alphabets & Numbers Master Pack",
+        "subtitle": "Capital & Small Letters (A-Z, a-z) + Numbers (1 to 20) - (Both Color & Eco PDFs)",
+        "description": "Give your child the perfect start with this comprehensive 181 page bundle. Includes guided 4-line tracing for capital and lowercase English letters, plus number tracing up to 20. Designed to improve handwriting, fine motor skills, and pencil control. (181 pages)",
+        "pages": "181 Pages",
         "badge": "Bestseller",
-        "price": "Rs.11",
-        "original_price": "Rs.49",
+        "price": "Rs.21",
+        "original_price": "Rs.99",
         "categories": [
-            "cognitive",
+            "languages",
             "tracing"
         ],
-        "sample_pdf": "https://drive.google.com/uc?export=download&id=11YtraV5WBAhXefrTzj-63c7h1JUj3fzt",
-        "buy_link": "https://rzp.io/rzp/PlvDO7x0",
-        "productId": "b_003",
-        "supabase_path_sample": "Sample_LinesAllPatternsShapes_KidsFunLearnHub_FullColor_Pack_11.pdf",
-        "supabase_path_color": "LinesAllPatternsShapes_KidsFunLearnHub_FullColor_Pack_11.pdf",
-        "supabase_path_bw": "LinesAllPatternsShapes_KidsFunLearnHub_EcoPrint_Pack_11.pdf",
+        "sample_pdf": "https://drive.google.com/uc?export=download&id=1KqgWmBxhfPhdQEN06LrVhsly3wgdJtnR",
+        "buy_link": "https://rzp.io/rzp/Y71i6ye",
+        "productId": "b_001",
+        "supabase_path_sample": "Sample_English_BigSmallAlphabetsNumbers_KidsFunLearnHub_FullColor_Pack_21.pdf",
+        "supabase_path_color": "English_BigSmallAlphabetsNumbers_KidsFunLearnHub_FullColor_Pack_21.pdf",
+        "supabase_path_bw": "English_BigSmallAlphabetsNumbers_KidsFunLearnHub_EcoPrint_Pack_21.pdf",
         "images": [
-            "preview_images/basics_1.jpg",
-            "preview_images/basics_2.jpg",
-            "preview_images/basics_3.jpg",
-            "preview_images/basics_4.jpg",
-            "preview_images/basics_5.jpg"
-        ]
-    },
-    {
-        "id": 4,
-        "file_id": "VisualPerception_IQ_Pack",
-        "title": "Visual Perception, Shadow Matching & IQ Detective",
-        "subtitle": "50+ Screen-Free Brain Gym Activities + Answer Key (Both Color & Eco PDFs)",
-        "description": "Boost focus, observation, and logical thinking with this 56-page standalone Brain Gym pack for ages 3 to 7. Includes 5 progressive sections: Shadow Matching, Shape Detective, Odd One Out Visual Clues, Spot the Exact Twin, and Treasure Grid Coordinates (4x4 & 5x5), plus a Complete Answer Key and Certificate with English, Hindi & Marathi instructions. (56 pages)",
-        "pages": "56 Pages",
-        "badge": "New",
-        "price": "Rs.11",
-        "original_price": "Rs.49",
-        "categories": [
-            "cognitive"
-        ],
-        "sample_pdf": "https://ajqnkyvontxhjxbdigmi.supabase.co/storage/v1/object/public/worksheets-samples/KidsFunLearnHub_Visual_Perception_IQ_Pack_FreeSample_Color.pdf",
-        "buy_link": "https://rzp.io/rzp/OyPZ1XsA",
-        "productId": "b_005",
-        "supabase_path_sample": "KidsFunLearnHub_Visual_Perception_IQ_Pack_FreeSample_Color.pdf",
-        "supabase_path_color": "KidsFunLearnHub_Visual_Perception_IQ_Pack_56Pages_FullColor.pdf",
-        "supabase_path_bw": "KidsFunLearnHub_Visual_Perception_IQ_Pack_56Pages_EcoPrint.pdf",
-        "images": [
-            "preview_images/visual_iq_1.jpg",
-            "preview_images/visual_iq_2.jpg",
-            "preview_images/visual_iq_3.jpg",
-            "preview_images/visual_iq_4.jpg",
-            "preview_images/visual_iq_5.jpg",
-            "preview_images/visual_iq_6.jpg"
+            "preview_images/eng_1.jpg",
+            "preview_images/eng_2.jpg",
+            "preview_images/eng_3.jpg",
+            "preview_images/eng_4.jpg",
+            "preview_images/eng_5.jpg",
+            "preview_images/eng_6.jpg",
+            "preview_images/eng_7.jpg",
+            "preview_images/eng_8.jpg"
         ]
     }
 ]
