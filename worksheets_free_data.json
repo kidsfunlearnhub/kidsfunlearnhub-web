@@ -1,6 +1,33 @@
 [
     {
         "id": 1,
+        "file_id": "KidsFunLearnHub_STEM_Coding_Symmetry_IQ",
+        "title": "STEM Logic, Symmetry & Unplugged Coding Workbook (12 Pages)",
+        "subtitle": "Mirror symmetry drawing, secret shape code breaker, robot grid coding & IQ matrix workbook",
+        "description": "Build early STEM thinking, spatial reasoning, and logical focus with this 12-page STEM Logic, Symmetry & Unplugged Coding Workbook! Packed with 4 trending screen-free activities including Mirror Symmetry Drawing, Secret Shape Code Breaker, Robot Grid Path Coding, and Olympiad-style 2x2 Visual IQ Pattern Matrices. Includes clear English, Hindi, and Marathi instructions for LKG, UKG, and Grade 1 learners (Ages 4 to 7).",
+        "badge": "Trending",
+        "price": "Free",
+        "categories": [
+            "stem",
+            "coding",
+            "logic",
+            "symmetry",
+            "iq",
+            "puzzles",
+            "languages"
+        ],
+        "buy_link": "https://drive.google.com/file/d/1CnBsmW88wVhhzvz298nKabMcIc2QUpUM/view?usp=drive_link",
+        "productId": "free_011",
+        "supabase_path_color": "KidsFunLearnHub_STEM_Coding_Symmetry_IQ_Color.pdf",
+        "supabase_path_bw": "KidsFunLearnHub_STEM_Coding_Symmetry_IQ_Color.pdf",
+        "images": [
+            "preview_images/free_011_01.jpg",
+            "preview_images/free_011_02.jpg",
+            "preview_images/free_011_03.jpg"
+        ]
+    },
+    {
+        "id": 2,
         "file_id": "KidsFunLearnHub_Varnamala_Activity",
         "title": "Hindi & Marathi Swar-Vyanjan Activity Workbook (12 Pages)",
         "subtitle": "Fun Devanagari akshar hunt, missing letters, matching & two-letter words",
@@ -25,7 +52,7 @@
         ]
     },
     {
-        "id": 2,
+        "id": 3,
         "file_id": "KidsFunLearnHub_Telling_Time_Clocks",
         "title": "Telling Time & Clock Reading Workbook (12 Pages)",
         "subtitle": "Learn O'Clock, Half-Past, Quarter-Hour & drawing clock hands for kids",
@@ -50,7 +77,7 @@
         ]
     },
     {
-        "id": 3,
+        "id": 4,
         "file_id": "KidsFunLearnHub_Phonics_Sight_Words",
         "title": "English Phonics, CVC & Sight Words Workbook (12 Pages)",
         "subtitle": "CVC word builders, rhyming words, sight words & beginning sounds workbook",
@@ -75,7 +102,7 @@
         ]
     },
     {
-        "id": 4,
+        "id": 5,
         "file_id": "KidsFunLearnHub_Brain_Activation_Focus",
         "title": "Left-Right Brain Activation & Focus Workbook (12 Pages)",
         "subtitle": "Viral brain gym arrow coding, dot grid copy, size ordering & I-Spy workbook",
@@ -101,7 +128,7 @@
         ]
     },
     {
-        "id": 5,
+        "id": 6,
         "file_id": "KidsFunLearnHub_Early_Math_Fun",
         "title": "Early Math Fun Workbook (16 Pages)",
         "subtitle": "Picture addition, subtraction, missing numbers train & comparison workbook",
@@ -127,7 +154,7 @@
         ]
     },
     {
-        "id": 6,
+        "id": 7,
         "file_id": "KidsFunLearnHub_Mazes_Picture_Sudoku",
         "title": "Fun Mazes & Picture Sudoku Workbook (12 Pages)",
         "subtitle": "Progressive brain-teasing mazes & 4x4 shape sudoku puzzles for kids",
@@ -152,7 +179,7 @@
         ]
     },
     {
-        "id": 7,
+        "id": 8,
         "file_id": "KidsFunLearnHub_Pencil_Control_Tracing",
         "title": "Pre-Writing Pencil Control & Tracing Workbook (12 Pages)",
         "subtitle": "Line tracing & shape tracing practice for Playgroup and Nursery kids",
@@ -176,7 +203,7 @@
         ]
     },
     {
-        "id": 8,
+        "id": 9,
         "file_id": "KidsFunLearnHub_Brain_Booster",
         "title": "Brain Booster & Logical Reasoning Workbook (16 Pages)",
         "subtitle": "Trending screen-free pattern, shadow matching, odd one out & counting workboo",
@@ -203,7 +230,7 @@
         ]
     },
     {
-        "id": 9,
+        "id": 10,
         "file_id": "KidsFunLearnHub_Circle_The_Color",
         "title": "Circle the Color Workbook (14 Pages)",
         "subtitle": "Fun color recognition workbook in English, Hindi & Marathi",
@@ -226,7 +253,7 @@
         ]
     },
     {
-        "id": 10,
+        "id": 11,
         "file_id": "Marathi_5_Gratitude_Stories_Part1",
         "title": "5 Marathi Gratitude Stories(Part 1)",
         "subtitle": "Beautiful Marathi moral stories for kids",
