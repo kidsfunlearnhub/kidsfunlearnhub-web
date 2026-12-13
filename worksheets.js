@@ -38,6 +38,41 @@ document.addEventListener("DOMContentLoaded", function () {
     let currentSlideIndex = 0;
 
     // =========================================
+    // URL & PACK LOOKUP HELPERS
+    // =========================================
+    function getPackIdentifier(sheet) {
+        if (!sheet) return "";
+        return String(sheet.productId || sheet.file_id || sheet.id || "").trim();
+    }
+
+    function buildPackUrl(packId, hashName) {
+        const base = window.location.pathname;
+        const query = packId ? `?pack=${encodeURIComponent(packId)}` : "";
+        const hash = hashName ? `#${hashName}` : "";
+        return `${base}${query}${hash}`;
+    }
+
+    function findBundleById(rawTargetId) {
+        const normalizedTarget = String(rawTargetId || "").trim().toLowerCase();
+        if (!normalizedTarget) return null;
+
+        return (
+            worksheetsData.find(
+                (s) =>
+                    String(s.productId || "").trim().toLowerCase() === normalizedTarget ||
+                    String(s.file_id || "").trim().toLowerCase() === normalizedTarget ||
+                    String(s.id || "").trim().toLowerCase() === normalizedTarget
+            ) || null
+        );
+    }
+
+    function hideAllModals() {
+        zoomModal.classList.add("hidden");
+        productModal.classList.add("hidden");
+        document.body.style.overflow = "";
+    }
+
+    // =========================================
     // FETCH LIVE DATA
     // =========================================
     fetch("worksheets_data.json?v=" + Date.now())
@@ -201,7 +236,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    function openModal(sheet) {
+    function openModal(sheet, options = {}) {
+        const updateHistory = options.updateHistory !== false;
         selectedBundle = sheet;
         currentSlideIndex = 0;
 
@@ -265,49 +301,79 @@ document.addEventListener("DOMContentLoaded", function () {
         productModal.classList.remove("hidden");
         document.body.style.overflow = "hidden";
 
-        if (window.location.hash !== "#modal") {
-            window.location.hash = "modal";
+        if (updateHistory) {
+            const packId = getPackIdentifier(sheet);
+            const modalUrl = buildPackUrl(packId, "modal");
+            const stateView = window.history.state && window.history.state.view;
+
+            if (stateView === "modal") {
+                window.history.replaceState({ view: "modal", pack: packId }, "", modalUrl);
+            } else {
+                window.history.pushState({ view: "modal", pack: packId }, "", modalUrl);
+            }
         }
     }
 
     function openZoom(src) {
         zoomImg.src = src;
         zoomModal.classList.remove("hidden");
-        if (window.location.hash !== "#zoom") {
-            window.location.hash = "zoom";
+
+        const packId = getPackIdentifier(selectedBundle);
+        const zoomUrl = buildPackUrl(packId, "zoom");
+        const stateView = window.history.state && window.history.state.view;
+
+        if (stateView === "zoom") {
+            window.history.replaceState({ view: "zoom", pack: packId }, "", zoomUrl);
+        } else {
+            window.history.pushState({ view: "zoom", pack: packId }, "", zoomUrl);
         }
     }
 
     function closeCurrentModal() {
-        if (window.location.hash === "#zoom" || window.location.hash === "#modal") {
+        const stateView = window.history.state && window.history.state.view;
+        if (stateView === "zoom" || stateView === "modal") {
             window.history.back();
         } else {
-            zoomModal.classList.add("hidden");
-            productModal.classList.add("hidden");
-            document.body.style.overflow = "";
+            hideAllModals();
+            if (window.location.hash || window.location.search.includes("pack=")) {
+                window.history.replaceState({ view: "store" }, "", window.location.pathname);
+            }
         }
     }
 
-    // Mobile Back Button Handling
-    window.addEventListener("hashchange", function () {
+    // Mobile Back / Browser Forward Button Handling
+    window.addEventListener("popstate", function (event) {
         const currentHash = window.location.hash;
+
+        if (currentHash === "#zoom") {
+            if (selectedBundle && zoomImg.getAttribute("src")) {
+                productModal.classList.remove("hidden");
+                zoomModal.classList.remove("hidden");
+                document.body.style.overflow = "hidden";
+            }
+            return;
+        }
 
         if (currentHash === "#modal") {
             if (!zoomModal.classList.contains("hidden")) {
                 zoomModal.classList.add("hidden");
             }
-        } else if (
-            currentHash === "" ||
-            (!currentHash.includes("modal") && !currentHash.includes("zoom"))
-        ) {
-            if (!zoomModal.classList.contains("hidden")) {
-                zoomModal.classList.add("hidden");
+            if (productModal.classList.contains("hidden")) {
+                const params = new URLSearchParams(window.location.search);
+                const targetId =
+                    (event.state && event.state.pack) ||
+                    params.get("pack") ||
+                    params.get("id") ||
+                    "";
+                const sheetData = findBundleById(targetId);
+                if (sheetData) {
+                    openModal(sheetData, { updateHistory: false });
+                }
             }
-            if (!productModal.classList.contains("hidden")) {
-                productModal.classList.add("hidden");
-                document.body.style.overflow = "";
-            }
+            return;
         }
+
+        hideAllModals();
     });
 
     // Close Triggers
@@ -430,14 +496,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const rawTargetId = queryId || hashId;
         if (!rawTargetId) return;
 
-        const normalizedTarget = rawTargetId.toLowerCase();
-        const sheetData = worksheetsData.find(
-            (s) =>
-                String(s.productId || "").trim().toLowerCase() === normalizedTarget ||
-                String(s.file_id || "").trim().toLowerCase() === normalizedTarget ||
-                String(s.id || "").trim().toLowerCase() === normalizedTarget
-        );
-
+        const sheetData = findBundleById(rawTargetId);
         if (!sheetData) return;
 
         // Card ko background me center scroll aur highlight karein
@@ -449,15 +508,14 @@ document.addEventListener("DOMContentLoaded", function () {
             setTimeout(() => targetCard.classList.remove("highlight-card"), 2000);
         }
 
-        // Shared URL me agar #modal/#zoom pehle se ho toh clean kar dein
-        // taaki Close (X) ya Back button se user store page par hi wapas aaye
-        if (window.location.hash === "#modal" || window.location.hash === "#zoom") {
-            window.history.replaceState(null, "", window.location.pathname + window.location.search);
-        }
-
         // QR (?pack=) par turant modal open karein; #hash par smooth scroll ke baad
         const delayMs = queryId ? 150 : 600;
-        setTimeout(() => openModal(sheetData), delayMs);
+        setTimeout(() => {
+            if (!productModal.classList.contains("hidden")) return;
+            // Base history entry ko clean store URL par set karein taaki Close/Back se user store par hi rahe
+            window.history.replaceState({ view: "store" }, "", window.location.pathname);
+            openModal(sheetData);
+        }, delayMs);
     }
 
     function escapeHtml(str) {
