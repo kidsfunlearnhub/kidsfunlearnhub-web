@@ -1,5 +1,34 @@
 [
     {
+        "id": 5,
+        "file_id": "Winter_Symmetry_PreWriting_Pack",
+        "title": "Symmetry Drawing, Winter Matching & Pre-Writing",
+        "subtitle": "56-Page Screen-Free Drawing & Logic Workbook • 240+ Activities + Answer Key (Color & Eco B&W)",
+        "description": "Build pencil control, symmetry observation, and early logic with this 56-page workbook for ages 3 to 6. Includes 5 progressive sections: Winter & Themed Object Matching (50+ pairs), Draw Symmetrical Pictures (60 guided-to-freehand drawings), Match the Missing Half (50 pairs), Mirror Pixel Grids (40 grids), and Count & Pre-Writing Trace sheets, plus Complete Answer Key & Certificate in English, Hindi & Marathi. (56 pages)",
+        "pages": "56 Pages",
+        "badge": "New",
+        "price": "Rs.11",
+        "original_price": "Rs.49",
+        "categories": [
+            "prewriting",
+            "cognitive"
+        ],
+        "sample_pdf": "https://ajqnkyvontxhjxbdigmi.supabase.co/storage/v1/object/public/worksheets-samples/KidsFunLearnHub_Winter_Symmetry_PreWriting_Pack_FreeSample_Color.pdf",
+        "buy_link": "https://rzp.io/rzp/P1OJe8qi",
+        "productId": "b_013",
+        "supabase_path_sample": "KidsFunLearnHub_Winter_Symmetry_PreWriting_Pack_FreeSample_Color.pdf",
+        "supabase_path_color": "KidsFunLearnHub_Winter_Symmetry_PreWriting_Pack_56Pages_FullColor.pdf",
+        "supabase_path_bw": "KidsFunLearnHub_Winter_Symmetry_PreWriting_Pack_56Pages_EcoPrint.pdf",
+        "images": [
+            "preview_images/sym_winter_1.jpg",
+            "preview_images/sym_winter_2.jpg",
+            "preview_images/sym_winter_3.jpg",
+            "preview_images/sym_winter_4.jpg",
+            "preview_images/sym_winter_5.jpg",
+            "preview_images/sym_winter_6.jpg"
+        ]
+    },
+    {
         "id": 4,
         "file_id": "VisualPerception_IQ_Pack",
         "title": "Visual Perception, Shadow Matching & IQ Detective",
