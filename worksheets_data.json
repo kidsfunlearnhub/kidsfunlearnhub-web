@@ -1,5 +1,34 @@
 [
     {
+        "id": 6,
+        "file_id": "CutPaste_Colors_Characters_Pack",
+        "title": "Cut & Paste Colors, Shapes & Build-a-Character",
+        "subtitle": "56-Page Scissor Skills & Color Matching Workbook • 50 Cut-Paste Sheets + Answer Key (Color & Eco B&W)",
+        "description": "Develop scissor skills, color recognition, spatial puzzles, and body-part awareness with this 56-page Montessori Cut & Paste pack for ages 3 to 6. Includes 5 viral hands-on sections: Fruit & Crayon Color Dots, Missing Quarter-Shape Puzzles, Treehouse & Chicks Color Match, Flower Pot Bouquet Match, and Cut & Build 10 Cute Characters (1:1 exact print-size cutouts), plus Parent Answer Key & Certificate in English, Hindi & Marathi.",
+        "pages": "56 Pages",
+        "badge": "New",
+        "price": "Rs.11",
+        "original_price": "Rs.49",
+        "categories": [
+            "montessori",
+            "motor_skills"
+        ],
+        "sample_pdf": "https://ajqnkyvontxhjxbdigmi.supabase.co/storage/v1/object/public/worksheets-samples/KidsFunLearnHub_CutPaste_Colors_Characters_Pack_FreeSample_Color.pdf",
+        "buy_link": "https://rzp.io/rzp/szugcHF",
+        "productId": "b_014",
+        "supabase_path_sample": "KidsFunLearnHub_CutPaste_Colors_Characters_Pack_FreeSample_Color.pdf",
+        "supabase_path_color": "KidsFunLearnHub_CutPaste_Colors_Characters_Pack_56Pages_FullColor.pdf",
+        "supabase_path_bw": "KidsFunLearnHub_CutPaste_Colors_Characters_Pack_56Pages_EcoPrint.pdf",
+        "images": [
+            "preview_images/cut_paste_1.jpg",
+            "preview_images/cut_paste_2.jpg",
+            "preview_images/cut_paste_3.jpg",
+            "preview_images/cut_paste_4.jpg",
+            "preview_images/cut_paste_5.jpg",
+            "preview_images/cut_paste_6.jpg"
+        ]
+    },
+    {
         "id": 5,
         "file_id": "Winter_Symmetry_PreWriting_Pack",
         "title": "Symmetry Drawing, Winter Matching & Pre-Writing",
