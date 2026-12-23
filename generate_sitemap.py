@@ -1,64 +1,117 @@
 import os
+import subprocess
 import xml.etree.ElementTree as ET
 from datetime import datetime
 
+BASE_DOMAIN = "https://www.kidsfunlearnhub.com"
+LOCAL_SITE_FOLDER = "./"
+
+EXCLUDED_DIRS = {
+    ".git",
+    ".github",
+    "push-sender",
+    "images",
+    "scripts",
+    "data",
+    "node_modules",
+    "__pycache__",
+}
+EXCLUDED_FILES = {"privacy_with_ads.html"}
+
+CORE_HIGH_PRIORITY = {
+    "",
+    "hub",
+    "activityhub",
+    "parent",
+    "worksheets",
+    "worksheetsfree",
+    "guides",
+}
+LEGAL_PAGES = {
+    "aboutus",
+    "contactus",
+    "privacy",
+    "termsandconditions",
+    "refundpolicy",
+    "disclaimer",
+}
+MICRO_GAME_PREFIXES = ("find", "puzzle", "shadow", "tap", "color")
+
+
+def get_lastmod(full_path):
+    """Uses the latest git commit date for accurate lastmod; falls back to file mtime."""
+    try:
+        date_str = subprocess.check_output(
+            ["git", "log", "-1", "--format=%cs", "--", full_path],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        if date_str:
+            return date_str
+    except Exception:
+        pass
+    return datetime.fromtimestamp(os.stat(full_path).st_mtime).strftime("%Y-%m-%d")
+
+
+def get_priority(url_path):
+    if url_path == "":
+        return "1.00"
+    if url_path in CORE_HIGH_PRIORITY or url_path.startswith("guides/"):
+        return "0.90"
+    if url_path in LEGAL_PAGES:
+        return "0.60"
+    if url_path.startswith(MICRO_GAME_PREFIXES):
+        return "0.40"
+    return "0.70"
+
+
 def generate_sitemap(base_url, directory):
-    # 1. Create the root <urlset> element with standard Google namespaces
     urlset = ET.Element("urlset")
     urlset.set("xmlns", "http://www.sitemaps.org/schemas/sitemap/0.9")
 
-    # 2. Walk through the local directory looking for HTML files
-    for root, _, files in os.walk(directory):
-        for file in files:
-            if file.endswith(".html"):
-                # Get the file path relative to the root folder
-                filepath = os.path.relpath(os.path.join(root, file), directory)
-                
-                # Convert Windows backslashes to URL forward slashes
-                url_path = filepath.replace("\\", "/")
-                
-                # Clean up URLs (Remove index.html for cleaner root URLs)
-                if url_path == "index.html":
-                    url_path = ""
-                elif url_path.endswith("/index.html"):
-                    url_path = url_path.replace("/index.html", "/")
-                else:
-                    # Optional: Remove .html if your server uses clean URLs
-                    url_path = url_path.replace(".html", "") 
+    base_url = base_url.rstrip("/")
+    entries = []
 
-                # Construct the full URL
-                full_url = f"{base_url}/{url_path}".rstrip('/')
+    for root, dirs, files in os.walk(directory):
+        dirs[:] = sorted(
+            d for d in dirs if d not in EXCLUDED_DIRS and not d.startswith(".")
+        )
 
-                # 3. Build the XML elements for this specific URL
-                url_element = ET.SubElement(urlset, "url")
-                
-                # <loc> - The actual URL
-                loc = ET.SubElement(url_element, "loc")
-                loc.text = full_url
-                
-                # <lastmod> - Pulls the actual last modified date from the file on your computer
-                lastmod = ET.SubElement(url_element, "lastmod")
-                file_stat = os.stat(os.path.join(root, file))
-                lastmod.text = datetime.fromtimestamp(file_stat.st_mtime).strftime('%Y-%m-%d')
-                
-                # <priority> - Gives the homepage higher priority than subpages
-                priority = ET.SubElement(url_element, "priority")
-                priority.text = "1.00" if url_path == "" else "0.80"
+        for file in sorted(files):
+            if (
+                not file.endswith(".html")
+                or file in EXCLUDED_FILES
+                or file.startswith("draft_")
+            ):
+                continue
 
-    # 4. Generate the XML tree and format it
+            full_path = os.path.join(root, file)
+            filepath = os.path.relpath(full_path, directory)
+            url_path = filepath.replace("\\", "/")
+
+            if url_path == "index.html":
+                url_path = ""
+            elif url_path.endswith("/index.html"):
+                url_path = url_path[:-11].rstrip("/")
+            else:
+                url_path = url_path[:-5]
+
+            full_url = f"{base_url}/{url_path}".rstrip("/")
+            entries.append((full_url, get_lastmod(full_path), get_priority(url_path)))
+
+    for full_url, lastmod_str, priority_str in sorted(entries, key=lambda x: x[0]):
+        url_element = ET.SubElement(urlset, "url")
+        ET.SubElement(url_element, "loc").text = full_url
+        ET.SubElement(url_element, "lastmod").text = lastmod_str
+        ET.SubElement(url_element, "priority").text = priority_str
+
     tree = ET.ElementTree(urlset)
-    ET.indent(tree, space="  ", level=0) # Formats the XML nicely with line breaks
-    
-    # 5. Write to the sitemap.xml file
+    ET.indent(tree, space="  ", level=0)
+
     output_filename = "sitemap.xml"
     tree.write(output_filename, encoding="utf-8", xml_declaration=True)
-    print(f"✅ Successfully generated {output_filename} with {len(urlset)} URLs.")
+    print(f"Successfully generated {output_filename} with {len(entries)} URLs.")
 
-# ==========================================
-# CONFIGURATION - CHANGE THESE VARIABLES
-# ==========================================
-BASE_DOMAIN = "https://www.kidsfunlearnhub.com"  # Replace with your actual domain
-LOCAL_SITE_FOLDER = "./"                    # './' scans the folder the script is currently in
 
 if __name__ == "__main__":
     generate_sitemap(BASE_DOMAIN, LOCAL_SITE_FOLDER)
