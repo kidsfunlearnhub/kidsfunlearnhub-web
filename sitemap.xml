@@ -207,7 +207,7 @@
   </url>
   <url>
     <loc>https://www.kidsfunlearnhub.com/privacy</loc>
-    <lastmod>2026-06-27</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -425,4 +425,16 @@
     <lastmod>2026-06-27</lastmod>
     <priority>0.80</priority>
   </url>
+
+  <url>
+    <loc>https://www.kidsfunlearnhub.com/refundpolicy</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://www.kidsfunlearnhub.com/worksheetsfree</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.90</priority>
+  </url>
+
 </urlset>
