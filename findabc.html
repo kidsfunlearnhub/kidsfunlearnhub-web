@@ -3,28 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Find The Alphabet Game | KidsFunLearnHub</title>
-    <meta name="title" content="Find The Alphabet Game | KidsFunLearnHub">
-    <meta name="description" content="Play the free Find The Alphabet game on KidsFunLearnHub! A fun, interactive listening and visual recognition game for toddlers to learn ABCs.">
-    <meta name="keywords" content="find the alphabet, kids abc game, toddler letter games, alphabet recognition, preschool activities, KidsFunLearnHub, learn abc">
+
+    <title>Find The Alphabet Game (A to Z) | KidsFunLearnHub</title>
+    <meta name="title" content="Find The Alphabet Game (A to Z) | KidsFunLearnHub">
+    <meta name="description" content="Play the free Find The Alphabet game on KidsFunLearnHub. An interactive audio and visual letter recognition activity for toddlers and preschoolers aged 2 to 5.">
     <meta name="author" content="KidsFunLearnHub">
-    
-    <link rel="canonical" href="https://kidsfunlearnhub.com/findabc.html">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/findabc">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/findabc.html">
-    <meta property="og:title" content="Find The Alphabet Game | KidsFunLearnHub">
-    <meta property="og:description" content="A fun, interactive visual recognition game for toddlers to learn English alphabets. Play for free!">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/find-abc-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/findabc">
+    <meta property="og:title" content="Find The Alphabet Game (A to Z) | KidsFunLearnHub">
+    <meta property="og:description" content="A free, interactive listening and visual recognition game for toddlers and preschoolers to master English alphabets A to Z.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/abc/letters/a.webp">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "EducationalApplication",
       "name": "Find The Alphabet",
-      "url": "https://kidsfunlearnhub.com/findabc.html",
-      "description": "An interactive educational game where children listen to prompts and find the correct alphabet letter, improving vocabulary and visual recognition.",
+      "url": "https://www.kidsfunlearnhub.com/findabc",
+      "description": "An interactive educational game where children listen to prompts and identify the correct English alphabet letter from four visual choices.",
       "applicationCategory": "EducationalGame",
       "operatingSystem": "Any",
       "educationalUse": "Interactive Learning",
@@ -36,53 +35,52 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "INR"
       },
       "publisher": {
         "@type": "Organization",
         "name": "KidsFunLearnHub",
-        "url": "https://kidsfunlearnhub.com"
+        "url": "https://www.kidsfunlearnhub.com"
       }
     }
     </script>
 
-    <link rel="stylesheet" href="findabc.css?v=1">
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="findabc.css?v=2.0">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 </head>
 <body>
 
+    <nav class="top-mini-nav" aria-label="Site Navigation">
+        <a href="index.html" class="nav-pill">🏠 Home</a>
+        <a href="activityhub.html" class="nav-pill nav-pill-orange">🎮 Activity Hub</a>
+        <a href="parent.html" class="nav-pill nav-pill-pink">👨‍👩‍👧 Parents Corner</a>
+    </nav>
+
     <main class="game-container">
-        
+
         <header class="header-row">
             <h1 id="game-title">🔠 Find The Alphabet!</h1>
             <div class="score-board" aria-live="polite">
-                <span id="score-label">Score:</span> 
+                <span id="score-label">Score:</span>
                 <span id="score">0</span>
             </div>
         </header>
 
-        <nav class="language-container" aria-label="Language Selection">
-            <div class="language-selector">
-                <button class="lang-btn active" data-lang="en" aria-label="Switch to English">English</button>
-                <!-- <button class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button> -->
-                <!-- <button class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button> -->
-            </div>
-        </nav>
-
         <section class="progress-container" aria-hidden="true">
             <div class="progress-track" id="progress-track">
                 <div class="line-track-overlay">
-                    <div class="progress-line-base"></div> 
-                    <div class="progress-line-fill" id="progress-line"></div> 
+                    <div class="progress-line-base"></div>
+                    <div class="progress-line-fill" id="progress-line"></div>
                 </div>
                 <div class="dots-container" id="dots-container"></div>
-                
+
                 <div class="runner-track-overlay">
                     <div id="runner-icon" class="runner-icon">
                         <span id="runner-emoji" class="face-right">🖍️</span>
                     </div>
                 </div>
-                
+
                 <div id="target-icon" class="target-icon">🍎</div>
             </div>
         </section>
@@ -99,40 +97,27 @@
         </section>
 
         <nav class="bottom-actions">
-            <button id="backBtn" class="action-btn" aria-label="Go back">⬅ Back</button>
+            <button id="backBtn" class="action-btn" type="button" aria-label="Go back">⬅ Back</button>
         </nav>
     </main>
 
-    <!-- <section class="seo-description-container">
-        <h2>About The Find The Alphabet Activity</h2>
-        <p>Welcome to <strong>KidsFunLearnHub's Find The Alphabet</strong>! This free educational activity is designed specifically for toddlers, preschoolers, and early learners. By listening to the audio prompts and selecting the correct letter from the grid, children actively build their phonetic awareness and letter recognition skills.</p>
-        <p><strong>Learning Outcomes:</strong> Auditory processing, visual recognition, early reading skills, and hand-eye coordination. Fully voiced and available in English, Hindi, and Marathi to support multilingual early childhood education!</p>
-    </section> -->
-
     <section class="seo-description-container">
-        <!-- Always Visible Content -->
-        <h2>About The Find The Alphabet Game</h2>
-        <p>Welcome to KidsFunLearnHub's Find The Alphabet Game! This multiple-choice visual activity helps toddlers sharpen their letter recognition by asking them to spot the correct A to Z character from a lineup of four different options.</p>
-        <p><strong>Learning Outcomes:</strong> Rapid letter identification, visual scanning, deductive reasoning, and alphabet fluency.</p>
+        <h2>About The Find The Alphabet Game (Ages 2.5 – 5)</h2>
+        <p>The <strong>Find The Alphabet</strong> game helps toddlers and preschoolers move beyond simply singing the ABC song to actually recognizing individual uppercase letters (A to Z) by sight and sound. In each round, your child hears a clear audio prompt and picks the matching letter from four large, uncluttered choices.</p>
+        <p><strong>Skills Developed:</strong> Visual letter discrimination (spotting differences between similar letters like B, D, P, and R), auditory-visual association, listening focus, and Nursery/LKG reading readiness.</p>
 
-        <!-- Expandable Content (The Accordion) -->
-        <details class="seo-accordion">
-            <summary>
-                <span class="read-more-btn"></span>
-            </summary>
-            
-            <div class="seo-content-wrapper">
-                <h3>How to Play & Educational Benefits</h3>
-                <p>Finding a specific letter among similar-looking options is a core component of early reading. When a child is asked to find the 'B' among 'P', 'D', and 'R', they must quickly evaluate the distinct curves and straight lines of each option. This fast-paced visual scanning trains their eyes to decode text efficiently.</p>
-                <p>This process of elimination builds strong cognitive confidence. Combined with our clear audio prompts, toddlers learn to associate the phonetic sound of a letter with its exact visual symbol, speeding up their transition from reciting the alphabet to actually reading it.</p>
+        <h3>How Parents Can Practice at Home</h3>
+        <ul class="tips-list">
+            <li><strong>Start with 5-minute rounds:</strong> Let your child tap the orange speaker box to replay the letter sound before guessing.</li>
+            <li><strong>Pair recognition with tracing:</strong> Once your child spots a letter quickly here, try our <a href="abctrace.html">Alphabet Tracing</a> canvas or review sounds in <a href="abc.html">Learn ABC Flashcards</a>.</li>
+            <li><strong>Reinforce offline:</strong> Print A–Z recognition and tracing sheets from our <a href="worksheetsfree.html">Free Worksheets</a> library or visit the <a href="parent.html">Parents Corner</a> for structured daily routines.</li>
+        </ul>
 
-                <h3>Frequently Asked Questions (FAQs)</h3>
-                <p><strong>How does this differ from the shadow match?</strong><br>While shadow matching focuses on shape outlines, this game focuses on rapid recognition and differentiation between distinct, fully-colored letters in a multiple-choice setting.</p>
-                <p><strong>Can I print this finding activity?</strong><br>Yes! We have printable "Circle the Correct Letter" worksheets available for free in our Parents Corner.</p>
-            </div>
-        </details>
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <p><strong>What age group is Find The Alphabet best for?</strong><br>This activity works best for Playgroup, Nursery, and LKG learners aged 2.5 to 5 years who are learning to identify capital letters independently.</p>
+        <p><strong>How is this different from Shadow Matching?</strong><br>While <a href="shadowabc.html">Alphabet Shadow Matching</a> trains silhouette and outline matching, Find The Alphabet tests direct audio-to-letter recall among four distinct options.</p>
     </section>
-    
+
     <div id="feedback" class="feedback-overlay hidden" role="alert">
         <div class="feedback-content">
             <img id="feedback-img" src="" alt="Vocabulary Word" class="hidden">
@@ -142,6 +127,19 @@
         </div>
     </div>
 
-    <script src="findabc.js?v=1.2"></script>
+    <footer class="footer">
+        <nav aria-label="Footer Navigation">
+            <a href="aboutus.html">About Us</a> |
+            <a href="termsandconditions.html">Terms &amp; Conditions</a> |
+            <a href="privacy.html">Privacy Policy</a> |
+            <a href="refundpolicy.html">Refund Policy</a> |
+            <a href="disclaimer.html">Disclaimer</a> |
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+    </footer>
+
+    <script src="global.js?v=1.1"></script>
+    <script src="findabc.js?v=2.0"></script>
 </body>
 </html>
