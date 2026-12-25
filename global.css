@@ -2,9 +2,9 @@
    DYNAMIC GLOBAL CURSORS
    ========================================= */
 :root {
-    /* Fallback values. These are overwritten immediately by your JavaScript */
-    --main-cursor: url("images/cursors/dinosaur.webp") 16 16, auto;
-    --pointer-cursor: url("images/cursors/dinosaur_fire.webp") 16 16, pointer;
+    /* Fallback values. Overwritten immediately by global.js */
+    --main-cursor: url("/images/cursors/dinosaur.webp") 16 16, auto;
+    --pointer-cursor: url("/images/cursors/dinosaur_fire.webp") 16 16, pointer;
 }
 
 /* Apply main cursor to the whole document */
@@ -15,4 +15,49 @@ html, body {
 /* Apply clickable cursor to all interactive elements globally */
 a, button, select, input, label, .clickable, .card, .bubble-btn, .parent-corner, .play-btn {
     cursor: var(--pointer-cursor) !important;
+}
+
+/* =========================================
+   GLOBAL FALLBACK LEGAL FOOTER
+   (Only styled if a page lacks full legal links)
+   ========================================= */
+.global-legal-footer {
+    text-align: center;
+    padding: 20px 15px;
+    background: #2c3e50;
+    color: #ffffff;
+    margin-top: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 20;
+    flex-shrink: 0;
+}
+
+.global-legal-nav {
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.global-legal-nav a,
+.global-legal-footer a {
+    color: #ffcc00;
+    text-decoration: none;
+    margin: 0 8px;
+    display: inline-block;
+    padding: 3px 0;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.global-legal-nav a:hover,
+.global-legal-footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.global-legal-footer .copyright {
+    margin: 6px 0 0 0;
+    font-size: 0.85rem;
+    color: #cbd5e1;
 }
