@@ -491,6 +491,45 @@ body {
     color: #cbd5e1;
 }
 
+/* =========================================
+   GUIDE LANGUAGE SWITCHER BAR
+   ========================================= */
+.guide-lang-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--border-soft);
+}
+
+.lang-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 4px;
+}
+
+.lang-pill {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    border: 2px solid var(--brand-purple);
+    color: var(--brand-purple) !important;
+    background: #ffffff;
+    transition: background 0.2s, color 0.2s;
+}
+
+.lang-pill:hover,
+.lang-pill.active {
+    background: var(--brand-purple);
+    color: #ffffff !important;
+}
+
 @media (max-width: 600px) {
     .top-nav {
         justify-content: center;
