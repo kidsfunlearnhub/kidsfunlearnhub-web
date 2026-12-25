@@ -437,4 +437,15 @@
     <priority>0.90</priority>
   </url>
 
+  <url> <loc>https://www.kidsfunlearnhub.com/guides</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.90</priority>
+  </url>
+
+  <url> <loc>https://www.kidsfunlearnhub.com/guides/pre-writing-strokes-guide</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.90</priority>
+  </url>
+
+
 </urlset>
