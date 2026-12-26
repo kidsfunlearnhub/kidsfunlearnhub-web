@@ -3,112 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Learn Animals | KidsFunLearnHub</title>
-    <meta name="title" content="Learn Animals | KidsFunLearnHub">
-    <meta name="description" content="Interactive animal flashcards for kids! Learn the names and sounds of 30 different animals like lions, tigers, and elephants in English, Hindi, and Marathi.">
-    <meta name="keywords" content="learn animals, kids animal sounds, toddler animal game, preschool vocabulary, KidsFunLearnHub, educational animal flashcards">
-    
-    <link rel="stylesheet" href="animals.css?v=2.1">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <title>Learn 30 Animal Names in English, Hindi &amp; Marathi | KidsFunLearnHub</title>
+    <meta name="title" content="Learn 30 Animal Names in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta name="description" content="Free interactive animal flashcards for toddlers and preschoolers aged 2 to 5. Tap to see pictures and hear 30 domestic and wild animal names pronounced in English, Hindi, and Marathi.">
+    <meta name="author" content="KidsFunLearnHub">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/animals">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/animals">
+    <meta property="og:title" content="Learn 30 Animal Names in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta property="og:description" content="Interactive audio flashcards teaching 30 domestic and wild animal names in English, Hindi, and Marathi for Playgroup, Nursery, and LKG learners.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Trilingual Animal Learning Flashcards",
+      "url": "https://www.kidsfunlearnhub.com/animals",
+      "description": "Interactive audio-visual flashcards teaching 30 wild and domestic animal names in English, Hindi, and Marathi for toddlers and preschoolers.",
+      "applicationCategory": "EducationalGame",
+      "operatingSystem": "Any",
+      "inLanguage": ["en", "hi", "mr"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "toddlers and preschoolers"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="vocab.css?v=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 </head>
 <body>
-<!-- 
-    <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
 
-    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
         <h1 class="title" id="page-title">🐾 Learn Animals</h1>
-        
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" id="hubBtnNav" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <p class="page-subtitle" id="page-subtitle">Tap any animal card to zoom in and hear its name in English, Hindi, or Marathi</p>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal" id="learningHubNav">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="hubBtnNav">🎮 Activity Hub</a>
+            <a href="guides/" class="home-btn home-btn-purple" id="guidesBtnNav">📖 Parents Guides</a>
         </nav>
     </header>
 
-    <div class="layout-wrapper">
-        
-        <aside class="desktop-ad">
-            <div class="vertical-ad-space">
-                <span>[Left Skyscraper Ad]</span>
+    <main class="page-wrapper">
+
+        <nav class="language-container" aria-label="Language Selection">
+            <div class="language-selector">
+                <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English">English</button>
+                <button type="button" class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
             </div>
-        </aside>
+        </nav>
 
-        <main class="page-wrapper">
-            
-            <nav class="language-container" aria-label="Language Selection">
-                <div class="language-selector">
-                    <button class="lang-btn" data-lang="en" aria-label="Switch to English">English</button>
-                    <button class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
-                    <button class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
-                </div>
-            </nav>
+        <div id="animalGrid" class="grid-container" role="list" aria-label="Animal Flashcards"></div>
 
-            <div class="ad-container mobile-ad">
-                <div class="ad-space">
-                    <span>[Mobile Top Ad]</span>
-                </div>
-            </div>
-
-            <div id="animalGrid" class="grid-container" role="list"></div>
-
-            <button id="nextBtn" class="next-page-btn">➡ Next Animals</button>
-
-            <nav class="bottom-nav">
-                <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-                <a href="activityhub.html?topic=animals" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Animal Activities</a>
-                <!-- <a href="hub.html" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Animal Activities</a> -->
-            </nav>
-            
-            <section class="seo-description-container" id="seoText">
-                <!-- JavaScript will inject the multilingual accordion here -->
-            </section>
-
-
-        </main>
-
-        <aside class="desktop-ad">
-            <div class="vertical-ad-space">
-                <span>[Right Skyscraper Ad]</span>
-            </div>
-        </aside>
-
-    </div> <div class="ad-container mobile-ad">
-        <div class="ad-space">
-            <span>[Mobile Bottom Ad]</span>
+        <div class="pagination-bar">
+            <span id="pageIndicator" class="page-indicator">Page 1 of 2 (1–15)</span>
+            <button type="button" id="nextBtn" class="next-page-btn">➡ Next 15 Animals</button>
         </div>
-    </div>
 
-    <div id="popup" class="popup hidden" role="dialog" aria-modal="true">
+        <nav class="bottom-nav" aria-label="Related Animal Activities">
+            <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
+            <a href="activityhub.html?topic=animals" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 Animal Activities</a>
+            <a href="findanimal.html" class="home-btn" id="findAnimalBtn" style="background:#4caf50;">🔍 Find The Animal</a>
+        </nav>
+
+        <!-- Always-Visible Editorial Guide, Trilingual Reference Table & FAQs -->
+        <section class="seo-description-container" id="seoText">
+            <h2>Learn 30 Animal Names in English, Hindi &amp; Marathi (Ages 2 – 5)</h2>
+            <p>Our <strong>Interactive Animal Flashcards</strong> help Playgroup, Nursery, and LKG children recognize 30 familiar domestic, farm, and wild animals through distraction-free pop-up pictures and clear native pronunciation. Switch effortlessly between <strong>English, हिंदी, and मराठी</strong> above without reloading the page.</p>
+
+            <h3>Complete 30 Animals Trilingual Vocabulary Chart</h3>
+            <p>Parents and teachers can use the reference chart below for quick oral revision at home or in the classroom:</p>
+            <div class="vocab-table-scroll">
+                <table class="vocab-ref-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>English</th>
+                            <th>हिंदी (Hindi)</th>
+                            <th>मराठी (Marathi)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Domestic / Farm</td><td>Dog, Cat, Cow, Horse, Goat</td><td>कुत्ता, बिल्ली, गाय, घोड़ा, बकरी</td><td>कुत्रा, मांजर, गाय, घोडा, शेळी</td></tr>
+                        <tr><td>Domestic / Farm</td><td>Buffalo, Donkey, Pig, Sheep, Camel</td><td>भैंस, गधा, सूअर, भेड़, ऊंट</td><td>म्हैस, गाढव, डुक्कर, मेंढी, उंट</td></tr>
+                        <tr><td>Small &amp; Garden</td><td>Rabbit, Squirrel, Otter, Yak</td><td>खरगोश, गिलहरी, ऊदबिलाव, याक</td><td>ससा, खारूताई, पाणमांजर, याक</td></tr>
+                        <tr><td>Big Wild Cats</td><td>Lion, Tiger, Cheetah, Leopard</td><td>शेर, बाघ, चीता, तेंदुआ</td><td>सिंह, वाघ, चित्ता, बिबट्या</td></tr>
+                        <tr><td>Jungle Giants</td><td>Elephant, Giraffe, Rhino, Hippo</td><td>हाथी, जिराफ़, गैंडा, दरियाई घोड़ा</td><td>हत्ती, जिराफ, गेंडा, पाणघोडा</td></tr>
+                        <tr><td>Forest &amp; Wild</td><td>Monkey, Bear, Zebra, Fox, Deer, Wolf, Kangaroo, Panda</td><td>बंदर, भालू, ज़ेबरा, लोमड़ी, हिरण, भेड़िया, कंगारू, पांडा</td><td>माकड, अस्वल, झेब्रा, कोल्हा, हरीण, लांडगा, कांगारू, पांडा</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>How to Turn Flashcard Time Into Interactive Recall</h3>
+            <p>Introduce just <strong>5 animals per day</strong>—first in your child's home language (Hindi or Marathi) and then in English. Once they can name animals quickly here, reinforce memory with <a href="findanimal.html">Find the Animal Quiz</a>, <a href="shadowanimal.html">Animal Shadow Matching</a>, and <a href="puzzleanimal.html">Animal Joining Puzzles</a>, or download screen-free practice sheets from our <a href="worksheetsfree.html">Free Printable Worksheets</a> and <a href="worksheets.html">Color &amp; Eco Master Bundles</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="vocab-faq-list">
+                <div class="vocab-faq-item">
+                    <h4>Are these animal flashcards helpful for toddlers who are just starting to speak?</h4>
+                    <p>Yes. Tapping one isolated picture to hear one clear spoken word creates strong visual-auditory association and encourages toddlers aged 2 to 3.5 to repeat animal names naturally.</p>
+                </div>
+                <div class="vocab-faq-item">
+                    <h4>What should my child learn after animals?</h4>
+                    <p>Continue expanding everyday nature vocabulary with our <a href="birds.html">Birds</a>, <a href="insects.html">Insects</a>, <a href="fruits.html">Fruits</a>, and <a href="vegetables.html">Vegetables</a> trilingual flashcard modules.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="popup" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="popupName">
         <div class="popup-content">
-            <span id="closeBtn">✖</span>
-            <img id="popupImg" alt="Animal">
+            <button type="button" id="closeBtn" aria-label="Close animal popup">✖</button>
+            <img id="popupImg" src="" alt="Animal">
             <h2 id="popupName"></h2>
-            <p id="closeHint" class="close-hint" style="color: #888; font-size: 1rem; margin-top: 15px; font-weight: bold; background: #eee; padding: 5px 15px; border-radius: 20px; display: inline-block;">Tap anywhere to close</p>
+            <p id="popupSubLangs" class="popup-sub-langs"></p>
+            <p id="closeHint" class="close-hint">Tap anywhere to close</p>
         </div>
     </div>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
             <a href="aboutus.html" id="footerAbout">About Us</a> |
-            <a href="termsandconditions.html" id="footerTerms">Terms & Conditions</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
             <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
             <a href="contactus.html" id="footerContact">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="animals.js?v=2.1"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="animals.js?v=3.0"></script>
 </body>
 </html>
