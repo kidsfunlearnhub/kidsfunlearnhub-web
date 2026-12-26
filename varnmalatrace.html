@@ -3,108 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Varnamala Tracing | Learn to Write Hindi & Marathi | KidsFunLearnHub</title>
-    <meta name="title" content="Varnamala Tracing | Learn to Write Hindi & Marathi | KidsFunLearnHub">
-    <meta name="description" content="Interactive Varnamala tracing for kids! Learn how to write Hindi and Marathi Swar and Vyanjan with guided animations, pencil strokes, and sounds.">
-    <meta name="keywords" content="varnamala tracing, learn to write hindi, marathi alphabet tracing, devanagari writing, KidsFunLearnHub, preschool writing">
+
+    <title>Hindi &amp; Marathi Varnamala Tracing (अ–अः, क–ज्ञ) | KidsFunLearnHub</title>
+    <meta name="title" content="Hindi & Marathi Varnamala Tracing (अ–अः, क–ज्ञ) | KidsFunLearnHub">
+    <meta name="description" content="Free interactive Hindi Varnamala and Marathi Mulakshare tracing for kids aged 3 to 6. Watch the guided pencil trace Swar and Vyanjan stroke-by-stroke with clear native audio.">
     <meta name="author" content="KidsFunLearnHub">
-    
-    <link rel="canonical" href="https://kidsfunlearnhub.com/varnmalatrace.html">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/varnmalatrace">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/varnmalatrace.html">
-    <meta property="og:title" content="Learn to Write Varnamala with KidsFunLearnHub">
-    <meta property="og:description" content="Watch the magical pencil trace the Swar and Vyanjan, then try it yourself!">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/varnmalatrace-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/varnmalatrace">
+    <meta property="og:title" content="Interactive Hindi & Marathi Varnamala Tracing | KidsFunLearnHub">
+    <meta property="og:description" content="Watch the guided pencil trace every Devanagari Swar and Vyanjan stroke-by-stroke with Hindi and Marathi audio.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "EducationalApplication",
-      "name": "Interactive Varnamala Tracing",
-      "url": "https://kidsfunlearnhub.com/varnmalatrace.html",
-      "description": "An interactive writing tool that visually guides toddlers on how to write the Devanagari script stroke-by-stroke.",
+      "name": "Interactive Hindi & Marathi Varnamala Tracing",
+      "url": "https://www.kidsfunlearnhub.com/varnmalatrace",
+      "description": "An interactive Devanagari writing tool that demonstrates proper stroke order and Shirorekha placement for Hindi Varnamala and Marathi Mulakshare (Swar and Vyanjan).",
       "applicationCategory": "EducationalGame",
       "operatingSystem": "Any",
+      "inLanguage": ["en", "hi", "mr"],
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "toddlers and preschoolers"
       },
-      "publisher": { "@type": "Organization", "name": "KidsFunLearnHub", "url": "https://kidsfunlearnhub.com" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
     }
     </script>
 
-    <link rel="stylesheet" href="varnmalatrace.css?v=4">
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="varnmalatrace.css?v=5.0">
 </head>
 
 <body>
 
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
         <h1 class="title" id="page-title">✏️ Varnamala Tracing</h1>
-        
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" id="hubBtnNav" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <p class="page-subtitle" id="page-subtitle">Tap any Devanagari letter below to watch stroke-by-stroke pencil tracing with audio</p>
+
+        <div class="control-bars">
+            <div class="lang-switcher" role="group" aria-label="Select Language">
+                <button type="button" class="lang-btn active" data-lang="en">English</button>
+                <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+            </div>
+
+            <div class="mode-switcher" role="group" aria-label="Switch Swar or Vyanjan">
+                <button type="button" class="mode-btn active" id="swarTabBtn" data-mode="swar">स्वर (Swar • 13)</button>
+                <button type="button" class="mode-btn" id="vyanjanTabBtn" data-mode="vyanjan">व्यंजन (Vyanjan • 36)</button>
+            </div>
+        </div>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal" id="learningHubNav">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="hubBtnNav">🎮 Activity Hub</a>
+            <a href="guides/marathi-mulakshare-for-kids.html" class="home-btn home-btn-purple" id="guideBtnNav">📖 Mulakshare Guide</a>
         </nav>
     </header>
 
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Top Banner Area]</span>
-        </div>
-    </div>
-
     <main class="page-wrapper">
-        
-        <div id="varnamala-grid" class="grid-container" role="list"></div>
+        <div id="varnamala-grid" class="grid-container swar-layout" role="list" aria-label="Devanagari Tracing Letters"></div>
 
         <div class="card-nav">
-            <button id="toggleBtn" class="action-btn">➡ Show Vyanjan</button>
+            <button type="button" id="toggleBtn" class="action-btn">➡ Show Vyanjan (क–ज्ञ)</button>
         </div>
 
-        <nav class="bottom-nav">
+        <nav class="bottom-nav" aria-label="Related Varnamala Activities">
             <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-            <a href="varnmala.html" class="home-btn" id="learnBtn" style="background:#4caf50;">Learn Varnamala</a>
-            <a href="activityhub.html?topic=hindi" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Varnamala Activities</a>
+            <a href="varnmala.html" class="home-btn" id="learnBtn" style="background:#4caf50;">🔤 Learn Varnamala</a>
+            <a href="activityhub.html?topic=hindi" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 Varnamala Activities</a>
         </nav>
-    </main>
 
-    <section class="seo-description-container" id="seoText">
-                <!-- JavaScript will inject the multilingual accordion here -->
-            </section>
-            
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Bottom Banner Area]</span>
-        </div>
-    </div>
+        <!-- Always-Visible Editorial Guide & FAQs (Default English; updated smoothly for Hindi/Marathi by JS) -->
+        <section class="seo-description-container" id="seoText">
+            <h2>About Interactive Hindi &amp; Marathi Varnamala Tracing (Ages 3 – 6)</h2>
+            <p>Our <strong>Varnamala Tracing Zone</strong> helps Nursery, LKG, and UKG learners master Devanagari letter formation without frustration. Switch between all <strong>13 Swar (अ to अः)</strong> and <strong>36 Vyanjan (क to ज्ञ)</strong>, tap any tile to zoom in, hear native Hindi or Marathi pronunciation, and watch the guided pencil trace every curve and standing line in the proper order.</p>
+
+            <h3>Why Devanagari Stroke Order &amp; Shirorekha Timing Matter</h3>
+            <p>Unlike English letters, Devanagari script combines curved hooks, vertical stems (<em>khadi pai</em>), and the top sleeping line (<em>Shirorekha</em>). Watching each letter build step-by-step teaches preschoolers to form the main letter body first and draw the <strong>Shirorekha last from left to right</strong>—building clean spacing and preventing cramped handwriting.</p>
+            <p>Start with easy curve families like <strong>उ, ऊ, अ, आ</strong> before moving to complex shapes. For a complete 4-stage teaching sequence and tricks for confusing pairs like <strong>ब–व</strong> and <strong>घ–ध</strong>, read our <a href="guides/marathi-mulakshare-for-kids.html">Marathi Mulakshare Teaching Guide</a> and <a href="guides/pre-writing-strokes-guide.html">Pre-Writing Strokes Guide</a>.</p>
+
+            <h3>Pair Screen Tracing With Printable A4 Practice</h3>
+            <p>After watching 2 or 3 letters here for 5 minutes, transition to real pencil grip with our <a href="worksheetsfree.html">Free Hindi &amp; Marathi Swar–Vyanjan PDF</a> or complete <a href="worksheets.html">Color &amp; Eco Varnamala Bundles</a>. To reinforce recognition through play, explore <a href="varnmala.html">Varnamala Audio Flashcards</a>, <a href="findvarnmala.html">Find the Letter</a>, and <a href="colorvarnmala.html">Color Varnamala</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="trace-faq-list">
+                <div class="trace-faq-item">
+                    <h4>Can I switch between Hindi and Marathi pronunciation on this page?</h4>
+                    <p>Yes. Tap the <strong>हिंदी</strong> or <strong>मराठी</strong> button near the top of the page to update the audio voice and interface labels instantly.</p>
+                </div>
+                <div class="trace-faq-item">
+                    <h4>Should my child learn Swar or Vyanjan first?</h4>
+                    <p>Start with <strong>Swar (vowels)</strong>—especially <strong>उ, ऊ, अ, आ, ओ</strong>—because they repeat the same basic double-curve stroke. Once those feel comfortable, move on to Vyanjan in small groups of 2–3 letters per week.</p>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
             <a href="aboutus.html" id="footerAbout">About Us</a> |
-            <a href="termsandconditions.html" id="footerTerms">Terms & Conditions</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
             <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
             <a href="contactus.html" id="footerContact">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="varnmalatrace.js?v=4.1"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="varnmalatrace.js?v=5.0"></script>
 </body>
 </html>
