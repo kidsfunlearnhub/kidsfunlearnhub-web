@@ -3,182 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Fun Learning Games for Kids | KidsFunLearnHub</title>
-    <meta name="title" content="Fun Learning Games for Kids | KidsFunLearnHub">
-    <meta name="description" content="Interactive ABC, numbers, and language learning games for toddlers and kids. Fun educational activities in English, Hindi, and Marathi!">
-    <meta name="keywords" content="kids learning, toddler games, abc games, learn hindi for kids, learn marathi for kids, educational games, KidsFunLearnHub">
+
+    <title>KidsFunLearnHub | Interactive Trilingual Learning Games &amp; Printable Worksheets</title>
+    <meta name="title" content="KidsFunLearnHub | Interactive Trilingual Learning Games & Printable Worksheets">
+    <meta name="description" content="Free interactive ABC, Hindi Varnamala, Marathi Mulakshare, numbers, and tracing games plus printable A4 preschool worksheets and parenting guides for ages 2 to 6.">
     <meta name="author" content="KidsFunLearnHub">
-    
+
     <link rel="canonical" href="https://www.kidsfunlearnhub.com/">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.kidsfunlearnhub.com/">
-    <meta property="og:title" content="Kids Fun-Learn Hub | Educational Games">
-    <meta property="og:description" content="Discover fun interactive puzzles and language games for kids. Play and learn in English, Hindi, and Marathi!">
-    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/home-preview.jpg"> 
+    <meta property="og:title" content="KidsFunLearnHub | Early Learning Games & Printable Worksheets">
+    <meta property="og:description" content="Interactive English, Hindi, and Marathi learning activities, stroke tracing, free A4 worksheets, and practical parenting guides for toddlers and preschoolers.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "KidsFunLearnHub",
-  "url": "https://www.kidsfunlearnhub.com/",
-  "description": "Fun ABC, numbers, and interactive learning games for toddlers and preschoolers in multiple languages.",
-  "inLanguage": ["en", "hi", "mr"],
-  "publisher": {
-    "@type": "Organization",
-    "name": "KidsFunLearnHub",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://www.kidsfunlearnhub.com/images/logo.webp"
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "KidsFunLearnHub",
+      "url": "https://www.kidsfunlearnhub.com/",
+      "description": "Early childhood educational platform offering English, Hindi, and Marathi interactive learning tools, printable A4 worksheets, and parenting guides.",
+      "inLanguage": ["en", "hi", "mr"],
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kidsfunlearnhub.com/images/logo.webp"
+        }
+      }
     }
-  }
-}
-</script>
+    </script>
 
-    <link rel="stylesheet" href="global.css">
-    
-    <link rel="stylesheet" href="style.css?v=3.1">
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="style.css?v=4.0">
 </head>
 
 <body>
 
     <div class="cursor-wrapper" aria-label="Select Custom Cursor">
-        <select id="cursorSelect" aria-controls="cursorSelect" aria-label="Choose a custom cursor">
+        <select id="cursorSelect" aria-label="Choose a custom cursor">
             <option value="" disabled hidden>🪄 Choose Cursor...</option>
-            <option value="dinosaur.webp">🦖Dinosaur(Default)</option>
+            <option value="dinosaur.webp">🦖 Dinosaur (Default)</option>
             <option value="dinosaur_fire.webp">🔥 Fire Dinosaur</option>
-            <!-- <option value="pencil.webp">✏️ Pencil</option> -->
             <option value="auto">💻 System Default</option>
         </select>
     </div>
 
-    <a href="parent.html" class="parent-corner bubble-btn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
-    <!-- <header>
-        <h1 class="title">🎉 Welcome to Kids Fun-Learn Hub 🎉</h1>
-        <h2 class="subtitle">Where Fun Meets Learning</h2>
-    </header> -->
-
     <header>
-        <img src="images/logo.webp" alt="Kids Fun Learn Hub Logo" class="site-logo">
-        
-        <h1 class="title">🎉 Welcome to Kids Fun-Learn Hub 🎉</h1>
-        <h2 class="subtitle">Where Fun Meets Learning</h2>
+        <img src="images/logo.webp" alt="KidsFunLearnHub Logo" class="site-logo">
+        <h1 class="title">🎉 Welcome to KidsFunLearnHub 🎉</h1>
+        <p class="subtitle">Trilingual Early Learning in English, Hindi &amp; Marathi — Ages 2 to 6</p>
     </header>
 
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Top Banner Area]</span>
-        </div>
-    </div>
-
     <main class="page-wrapper">
-        <div class="container" role="list">
+        <div class="container" role="list" aria-label="Main Learning Sections">
 
-            <a href="javascript:void(0)" onclick="goToHub('en')" class="card englishhub" role="listitem">
+            <a href="hub.html" onclick="setHubLanguage('en')" class="card englishhub" role="listitem">
                 <div class="card-icon">🔠</div>
                 <div class="content">
                     <span class="big-text bouncing">English Adventures</span>
-                    <span class="small-text dancing">Explore English!</span>
+                    <span class="small-text dancing">ABC, Numbers &amp; More!</span>
                 </div>
-                <div class="play-btn">▶</div>
-            </a>
-            
-            <a href="javascript:void(0)" onclick="goToHub('hi')" class="card hindihub" role="listitem">
-                <div class="card-icon">अ</div>
-                <div class="content">
-                    <span class="big-text bouncing">हिंदी की दुनिया</span> 
-                    <span class="small-text dancing">मज़ेदार हिंदी!</span>
-                </div>
-                <div class="play-btn">▶</div>
+                <div class="play-btn" aria-hidden="true">▶</div>
             </a>
 
-            <a href="javascript:void(0)" onclick="goToHub('mr')" class="card marathihub" role="listitem">
+            <a href="hub.html" onclick="setHubLanguage('hi')" class="card hindihub" role="listitem">
+                <div class="card-icon">अ</div>
+                <div class="content">
+                    <span class="big-text bouncing">हिंदी की दुनिया</span>
+                    <span class="small-text dancing">वर्णमाला और खेल!</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
+
+            <a href="hub.html" onclick="setHubLanguage('mr')" class="card marathihub" role="listitem">
                 <div class="card-icon">म</div>
                 <div class="content">
-                    <span class="big-text bouncing">मराठीची गम्मत</span> 
-                    <span class="small-text dancing">खेळू आणि शिकू!</span>
+                    <span class="big-text bouncing">मराठीची गम्मत</span>
+                    <span class="small-text dancing">मुळाक्षरे आणि सराव!</span>
                 </div>
-                <div class="play-btn">▶</div>
+                <div class="play-btn" aria-hidden="true">▶</div>
             </a>
 
             <a href="activityhub.html" class="card activityhub" role="listitem">
                 <div class="card-icon">🎮</div>
                 <div class="content">
-                    <span class="big-text bouncing">Activities Safari</span> 
-                    <span class="small-text dancing">Puzzles & More</span>
+                    <span class="big-text bouncing">Activities Safari</span>
+                    <span class="small-text dancing">Tracing, Puzzles &amp; Match</span>
                 </div>
-                <div class="play-btn">▶</div>
+                <div class="play-btn" aria-hidden="true">▶</div>
             </a>
 
             <a href="parent.html" class="card parent-card" role="listitem">
-                <div class="card-icon">📈</div>
+                <div class="card-icon">📄</div>
                 <div class="content">
-                    <span class="big-text">Parent Corner</span> 
-                    <span class="small-text">Resources & Worksheets</span>
+                    <span class="big-text">Parents Corner</span>
+                    <span class="small-text">Free &amp; Eco A4 Worksheets</span>
                 </div>
-                <div class="play-btn">▶</div>
+                <div class="play-btn" aria-hidden="true">▶</div>
             </a>
-            
+
+            <a href="guides/" class="card guides-card" role="listitem">
+                <div class="card-icon">📖</div>
+                <div class="content">
+                    <span class="big-text">Parents Guides</span>
+                    <span class="small-text">English • हिंदी • मराठी</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
+
         </div>
+
+        <!-- Featured Trilingual Guides Strip -->
+        <section class="home-guides-strip" aria-labelledby="featured-guides-heading">
+            <h2 id="featured-guides-heading">📖 Latest Home Learning Guides for Parents &amp; Teachers</h2>
+            <p class="strip-sub">Step-by-step routines written by parents in India, available in English, Hindi, and Marathi:</p>
+
+            <div class="home-guides-grid">
+                <article class="mini-guide-card">
+                    <span class="mini-tag">Marathi &amp; Early Literacy</span>
+                    <h3><a href="guides/marathi-mulakshare-for-kids.html">How to Teach Marathi Mulakshare (Ages 3–6)</a></h3>
+                    <p>4-stage shape grouping, easy tricks for confusing pairs (ब–व, घ–ध, ख–रव), and a 10-minute home routine.</p>
+                    <div class="mini-langs">
+                        <a href="guides/marathi-mulakshare-for-kids.html">English</a> |
+                        <a href="guides/hi/marathi-mulakshare-for-kids.html">हिंदी</a> |
+                        <a href="guides/mr/marathi-mulakshare-for-kids.html">मराठी</a>
+                    </div>
+                </article>
+
+                <article class="mini-guide-card">
+                    <span class="mini-tag">Pre-Writing &amp; Nursery</span>
+                    <h3><a href="guides/pre-writing-strokes-guide.html">Pre-Writing Strokes for Toddlers (Ages 2.5–4.5)</a></h3>
+                    <p>The exact stroke order before ABC or Varnamala, 5 kitchen-table fine motor games, and printable tips.</p>
+                    <div class="mini-langs">
+                        <a href="guides/pre-writing-strokes-guide.html">English</a> |
+                        <a href="guides/hi/pre-writing-strokes-guide.html">हिंदी</a> |
+                        <a href="guides/mr/pre-writing-strokes-guide.html">मराठी</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="strip-actions">
+                <a href="guides/" class="strip-btn">Browse All Guides &rarr;</a>
+                <a href="worksheetsfree.html" class="strip-btn strip-btn-teal">🎁 Download Free A4 Worksheets</a>
+            </div>
+        </section>
+
+        <!-- Always-Visible About & FAQs Section -->
+        <section class="seo-description-container" aria-labelledby="about-home-heading">
+            <h2 id="about-home-heading">About KidsFunLearnHub — Screen-Smart Early Childhood Learning</h2>
+            <p><strong>KidsFunLearnHub</strong> is an interactive early learning platform created by parents in Maharashtra, India for Playgroup, Nursery, LKG, and UKG learners (ages 2 to 6). Our tools combine clear audio flashcards, stroke-by-stroke letter tracing, shadow matching puzzles, and print-ready A4 worksheets across <strong>English, Hindi, and Marathi</strong>.</p>
+
+            <div class="home-pillars">
+                <div class="pillar-item">
+                    <h3>🔤 Trilingual Foundation</h3>
+                    <p>Dedicated pathways for <a href="hub.html" onclick="setHubLanguage('en')">English ABCs</a>, <a href="varnmala.html">Hindi Varnamala &amp; Marathi Mulakshare</a>, numbers, colors, fruits, and animals with authentic regional pronunciation.</p>
+                </div>
+                <div class="pillar-item">
+                    <h3>✏️ Digital to Paper Bridge</h3>
+                    <p>Practice stroke direction on our <a href="abctrace.html">ABC Tracing</a> and <a href="varnmalatrace.html">Varnamala Tracing</a> canvases, then reinforce real pencil grip with <a href="worksheetsfree.html">Free A4 Worksheets</a> and <a href="worksheets.html">Color + Eco Bundles</a>.</p>
+                </div>
+                <div class="pillar-item">
+                    <h3>📱 100% Ad-Free Android App</h3>
+                    <p>Prefer offline-friendly mobile practice? Try the <a href="https://play.google.com/store/apps/details?id=com.kidsfunlearnhub.app" target="_blank" rel="noopener noreferrer">KidsFunLearnHub Android App on Google Play</a> featuring visual timers, star charts, and daily printables.</p>
+                </div>
+            </div>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="home-faq-list">
+                <div class="home-faq-item">
+                    <h4>Is KidsFunLearnHub suitable for toddlers aged 2 to 5?</h4>
+                    <p>Yes. Every module uses large, uncluttered cards, clear audio cues, and zero account sign-ups so parents and young children can explore safely together.</p>
+                </div>
+                <div class="home-faq-item">
+                    <h4>Are the interactive learning games and starter worksheets free?</h4>
+                    <p>All interactive games across our Learning Hub and Activity Safari—plus our growing library of <a href="worksheetsfree.html">Free Printable Worksheets</a> and <a href="guides/">Parents Guides</a>—are completely free to use. We also offer curated 50+ page <a href="worksheets.html">Color &amp; Eco A4 Master Bundles</a> with free sample previews.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <section class="seo-description-container">
-        <h2>About KidsFunLearnHub</h2>
-        <p>Welcome to KidsFunLearnHub, the ultimate interactive digital playground where toddlers and preschoolers can discover the joy of early education! Our platform offers a massive collection of colorful, engaging games designed to help your child master the alphabet, recognize numbers, and build foundational vocabulary in English, Hindi, and Marathi.</p>
-        <p><strong>Learning Outcomes:</strong> Foundational literacy, early math readiness, cognitive problem-solving, and trilingual language development.</p>
-
-        <details class="seo-accordion">
-            <summary>
-                <span class="read-more-btn"></span>
-            </summary>
-            
-            <div class="seo-content-wrapper">
-                <h3>Our Educational Philosophy</h3>
-                <p>We believe that early childhood education should be highly interactive, completely accessible, and deeply rooted in a child's native environment. By providing dedicated learning pathways—English Adventures, हिंदी की दुनिया (Hindi), and मराठीची गम्मत (Marathi)—we ensure children can build a robust vocabulary that matches both their future school curriculum and their daily conversations at home.</p>
-                <p>From tracing letters with our magic pencil to solving engaging shadow match puzzles in our Activity Safari, every module is meticulously designed to develop fine motor skills and spatial reasoning. The cause-and-effect nature of our digital flashcards grabs a child's attention, making learning feel like a game rather than a chore.</p>
-
-                <h3>Frequently Asked Questions (FAQs)</h3>
-                <p><strong>Is KidsFunLearnHub suitable for independent play?</strong><br>Yes! Our platform features large, intuitive buttons, clear native audio pronunciations, and distraction-free interfaces so early learners can safely and confidently explore on their own.</p>
-                <p><strong>Are there resources available for offline learning?</strong><br>Absolutely. We highly encourage blending digital play with physical practice. You can visit our Parent Corner to download hundreds of free, high-quality printable worksheets that perfectly complement our digital games.</p>
-            </div>
-        </details>
-    </section>
-
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Bottom Banner Area]</span>
-        </div>
-    </div>
-
     <div id="bubble-container" aria-hidden="true"></div>
-
-    <script src="global.js"></script>
-    
-    <script src="script.js?v=3.0"></script>
-
-    <script>
-        function goToHub(languageCode) {
-            localStorage.setItem('mySecretLanguage', languageCode);
-            window.location.href = 'hub.html?v=6';
-        }
-    </script>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
             <a href="aboutus.html">About Us</a> |
-            <a href="termsandconditions.html">Terms & Conditions</a> |
+            <a href="termsandconditions.html">Terms &amp; Conditions</a> |
             <a href="privacy.html">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html">Disclaimer</a> |
             <a href="contactus.html">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
+    <script src="global.js?v=1.1"></script>
+    <script src="script.js?v=4.0"></script>
 </body>
 </html>
