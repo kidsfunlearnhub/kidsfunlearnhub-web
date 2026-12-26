@@ -3,139 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Learn Birds | KidsFunLearnHub</title>
-    <meta name="title" content="Learn Birds | KidsFunLearnHub">
-    <meta name="description" content="Interactive bird flashcards for kids! Learn the names and sounds of 30 different birds like peacocks, parrots, and eagles in English, Hindi, and Marathi.">
-    <meta name="keywords" content="learn birds, kids bird sounds, toddler bird game, preschool vocabulary, KidsFunLearnHub, educational bird flashcards">
+
+    <title>Learn 30 Bird Names in English, Hindi &amp; Marathi | KidsFunLearnHub</title>
+    <meta name="title" content="Learn 30 Bird Names in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta name="description" content="Free interactive bird flashcards for toddlers and preschoolers aged 2 to 5. Tap to view pictures and hear 30 Indian and familiar bird names pronounced in English, Hindi, and Marathi.">
     <meta name="author" content="KidsFunLearnHub">
-    
-    <link rel="canonical" href="https://kidsfunlearnhub.com/birds.html">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/birds">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/birds.html">
-    <meta property="og:title" content="Learn Birds with KidsFunLearnHub">
-    <meta property="og:description" content="Tap the interactive bird cards to hear their names and see them up close!">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/birds-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/birds">
+    <meta property="og:title" content="Learn 30 Bird Names in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta property="og:description" content="Interactive audio flashcards teaching 30 backyard, water, and forest bird names in English, Hindi, and Marathi.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "EducationalApplication",
-      "name": "Interactive Bird Flashcards",
-      "url": "https://kidsfunlearnhub.com/birds.html",
-      "description": "An interactive educational tool for toddlers to visually identify and learn bird names and pronunciations.",
+      "name": "Trilingual Bird Learning Flashcards",
+      "url": "https://www.kidsfunlearnhub.com/birds",
+      "description": "Interactive audio-visual flashcards teaching 30 backyard, song, water, forest, and raptor bird names in English, Hindi, and Marathi for toddlers and preschoolers.",
       "applicationCategory": "EducationalGame",
       "operatingSystem": "Any",
+      "inLanguage": ["en", "hi", "mr"],
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "toddlers and preschoolers"
       },
-      "publisher": { "@type": "Organization", "name": "KidsFunLearnHub", "url": "https://kidsfunlearnhub.com" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
     }
     </script>
 
-    <link rel="stylesheet" href="birds.css?v=1.2">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="vocab.css?v=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 </head>
 <body>
 
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
         <h1 class="title" id="page-title">🦚 Learn Birds</h1>
-        
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" id="hubBtnNav" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <p class="page-subtitle" id="page-subtitle">Tap any bird card to zoom in and hear its name in English, Hindi, or Marathi</p>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal" id="learningHubNav">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="hubBtnNav">🎮 Activity Hub</a>
+            <a href="guides/" class="home-btn home-btn-purple" id="guidesBtnNav">📖 Parents Guides</a>
         </nav>
     </header>
 
-    <div class="layout-wrapper">
-        
-        <aside class="desktop-ad">
-            <div class="vertical-ad-space">
-                <span>[Left Skyscraper Ad]</span>
+    <main class="page-wrapper">
+
+        <nav class="language-container" aria-label="Language Selection">
+            <div class="language-selector">
+                <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English">English</button>
+                <button type="button" class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
             </div>
-        </aside>
+        </nav>
 
-        <main class="page-wrapper">
-            
-            <nav class="language-container" aria-label="Language Selection">
-                <div class="language-selector">
-                    <button class="lang-btn" data-lang="en" aria-label="Switch to English">English</button>
-                    <button class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
-                    <button class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
-                </div>
-            </nav>
+        <div id="birdGrid" class="grid-container" role="list" aria-label="Bird Flashcards"></div>
 
-            <div class="ad-container mobile-ad">
-                <div class="ad-space">
-                    <span>[Mobile Top Ad]</span>
-                </div>
-            </div>
-
-            <div id="birdGrid" class="grid-container" role="list"></div>
-
-            <button id="nextBtn" class="next-page-btn">➡ Next Birds</button>
-
-            <nav class="bottom-nav">
-                <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-                <a href="activityhub.html?topic=birds" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Bird Activities</a>
-                <!-- <a href="hub.html" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Bird Activities</a> -->
-            </nav>
-            
-            <section class="seo-description-container" id="seoText">
-                <!-- JavaScript will inject the multilingual accordion here -->
-            </section>
-
-
-        </main>
-
-        <aside class="desktop-ad">
-            <div class="vertical-ad-space">
-                <span>[Right Skyscraper Ad]</span>
-            </div>
-        </aside>
-
-    </div> <div class="ad-container mobile-ad">
-        <div class="ad-space">
-            <span>[Mobile Bottom Ad]</span>
+        <div class="pagination-bar">
+            <span id="pageIndicator" class="page-indicator">Page 1 of 2 (1–15)</span>
+            <button type="button" id="nextBtn" class="next-page-btn">➡ Next 15 Birds</button>
         </div>
-    </div>
 
-    <div id="popup" class="popup hidden" role="dialog" aria-modal="true">
+        <nav class="bottom-nav" aria-label="Related Bird Activities">
+            <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
+            <a href="activityhub.html?topic=birds" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 Bird Activities</a>
+            <a href="findbird.html" class="home-btn" id="findBirdBtn" style="background:#4caf50;">🔍 Find The Bird</a>
+        </nav>
+
+        <!-- Always-Visible Editorial Guide, Trilingual Reference Table & FAQs -->
+        <section class="seo-description-container" id="seoText">
+            <h2>Learn 30 Bird Names in English, Hindi &amp; Marathi (Ages 2 – 5)</h2>
+            <p>Our <strong>Interactive Bird Flashcards</strong> introduce Playgroup, Nursery, and LKG children to 30 Indian backyard, garden, water, and forest birds—from everyday sights like <em>Sparrow</em>, <em>Crow</em>, and <em>Parrot</em> to vibrant native species like <em>Kingfisher</em>, <em>Weaverbird</em>, and <em>Indian Roller</em>. Switch smoothly between <strong>English, हिंदी, and मराठी</strong> above without reloading the page.</p>
+
+            <h3>Complete 30 Birds Trilingual Vocabulary Chart</h3>
+            <p>Parents and teachers can use this grouped reference chart for balcony bird-watching games and preschool EVS revision:</p>
+            <div class="vocab-table-scroll">
+                <table class="vocab-ref-table">
+                    <thead>
+                        <tr>
+                            <th>Group</th>
+                            <th>English</th>
+                            <th>हिंदी (Hindi)</th>
+                            <th>मराठी (Marathi)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Everyday &amp; Backyard</td><td>Peacock, Sparrow, Crow, Parrot, Pigeon, Myna</td><td>मोर, गौरैया, कौवा, तोता, कबूतर, मैना</td><td>मोर, चिमणी, कावळा, पोपट, कबूतर, मैना</td></tr>
+                        <tr><td>Garden &amp; Songbirds</td><td>Bulbul, Koel, Sunbird, Weaverbird, Drongo, Barbet</td><td>बुलबुल, कोयल, शकरखोरा, बया, भुजंगा, बसंत बौरी</td><td>बुलबुल, कोकिळा, शिंजीर, सुगरण, कोतवाल, तांबट</td></tr>
+                        <tr><td>Raptors &amp; Night Birds</td><td>Eagle, Owl, Vulture, Kite, Falcon</td><td>गरुड़, उल्लू, गिद्ध, चील, बाज</td><td>गरुड, घुबड, गिधाड, घार, ससाणा</td></tr>
+                        <tr><td>Water &amp; Wading Birds</td><td>Duck, Goose, Crane, Heron, Stork, Flamingo, Ibis</td><td>बत्तख, हंस, सारस, बगुला, स्टॉर्क, राजहंस, इबिस</td><td>बदक, हंस, क्रौंच, बगळा, करकोचा, रोहित पक्षी, शराटी</td></tr>
+                        <tr><td>Forest &amp; Colorful Birds</td><td>Kingfisher, Woodpecker, Hornbill, Roller, Quail, Lapwing</td><td>किंगफिशर, कठफोड़वा, धनेश, नीलकंठ, बटेर, टिटहरी</td><td>खंड्या, सुतारपक्षी, धनेश, नीलकंठ, लावा, टिटवी</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>How to Make Bird Recognition Stick Naturally</h3>
+            <p>Start with the 5 birds your child spots outside every morning—<strong>Sparrow (गौरैया / चिमणी)</strong>, <strong>Crow (कौवा / कावळा)</strong>, <strong>Pigeon (कबूतर)</strong>, <strong>Parrot (तोता / पोपट)</strong>, and <strong>Peacock (मोर)</strong>. Point out beak shapes and feather colors in the zoom popup, then play <a href="findbird.html">Find the Bird Quiz</a>, <a href="shadowbird.html">Bird Shadow Matching</a>, and <a href="puzzlebird.html">Bird Picture Puzzles</a>. For offline coloring and matching sheets, visit our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> and <a href="worksheets.html">Color &amp; Eco Master Bundles</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="vocab-faq-list">
+                <div class="vocab-faq-item">
+                    <h4>Does tapping a bird card play bird calls or spoken names?</h4>
+                    <p>To support early vocabulary and clear pronunciation, tapping a card plays a clear human voice pronouncing the bird's exact name in English, Hindi, or Marathi.</p>
+                </div>
+                <div class="vocab-faq-item">
+                    <h4>Which nature flashcard modules go well with Birds?</h4>
+                    <p>Pair bird recognition with our <a href="animals.html">Animals</a>, <a href="insects.html">Insects</a>, <a href="flowers.html">Flowers</a>, and <a href="fruits.html">Fruits</a> trilingual flashcard pages.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="popup" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="popupName">
         <div class="popup-content">
-            <span id="closeBtn">✖</span>
-            <img id="popupImg" alt="Bird">
+            <button type="button" id="closeBtn" aria-label="Close bird popup">✖</button>
+            <img id="popupImg" src="" alt="Bird">
             <h2 id="popupName"></h2>
-            <p id="closeHint" class="close-hint" style="color: #888; font-size: 1rem; margin-top: 15px; font-weight: bold; background: #eee; padding: 5px 15px; border-radius: 20px; display: inline-block;">Tap anywhere to close</p>
+            <p id="popupSubLangs" class="popup-sub-langs"></p>
+            <p id="closeHint" class="close-hint">Tap anywhere to close</p>
         </div>
     </div>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
             <a href="aboutus.html" id="footerAbout">About Us</a> |
-            <a href="termsandconditions.html" id="footerTerms">Terms & Conditions</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
             <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
             <a href="contactus.html" id="footerContact">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="birds.js?v=1"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="birds.js?v=2.0"></script>
 </body>
 </html>
