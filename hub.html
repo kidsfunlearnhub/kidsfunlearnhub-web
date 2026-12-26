@@ -4,320 +4,308 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Kids Learning Hub | Educational Games for Toddlers</title>
-    <meta name="title" content="Kids Learning Hub | Educational Games for Toddlers">
-    <meta name="description" content="Access dozens of fun, interactive learning games for kids. Learn alphabets, numbers, shapes, animals, and colors in English, Hindi, and Marathi!">
-    <meta name="keywords" content="kids learning hub, educational games, toddler activities, learn hindi, learn marathi, abc games, number tracing, KidsFunLearnHub">
+    <title>Kids Learning Hub (English, Hindi &amp; Marathi) | KidsFunLearnHub</title>
+    <meta name="title" content="Kids Learning Hub (English, Hindi & Marathi) | KidsFunLearnHub">
+    <meta name="description" content="Explore 20+ free interactive early learning flashcards and tracing modules for toddlers and preschoolers: ABCs, Hindi Varnamala, Marathi Mulakshare, numbers, shapes, colors, animals, and fruits.">
     <meta name="author" content="KidsFunLearnHub">
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-
-    <link rel="canonical" href="https://kidsfunlearnhub.com/hub.html">
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/hub">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/hub.html">
-    <meta property="og:title" content="Kids Learning Hub | Educational Games">
-    <meta property="og:description" content="Access dozens of fun, interactive learning games for kids in English, Hindi, and Marathi!">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/hub-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/hub">
+    <meta property="og:title" content="Kids Learning Hub | English, Hindi & Marathi Interactive Modules">
+    <meta property="og:description" content="Free interactive flashcards and stroke-by-stroke tracing for alphabets, Varnamala, numbers, shapes, colors, and everyday vocabulary.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      "name": "KidsFunLearnHub Learning Directory",
-      "url": "https://kidsfunlearnhub.com/hub.html",
-      "description": "A complete directory of interactive educational games teaching foundational concepts like alphabets, numbers, shapes, and vocabulary.",
+      "name": "KidsFunLearnHub Learning Hub",
+      "url": "https://www.kidsfunlearnhub.com/hub",
+      "description": "A trilingual directory of interactive early childhood flashcards and stroke tracing activities in English, Hindi, and Marathi.",
+      "inLanguage": ["en", "hi", "mr"],
       "publisher": {
         "@type": "Organization",
         "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://kidsfunlearnhub.com/images/logo.webp"
+          "url": "https://www.kidsfunlearnhub.com/images/logo.webp"
         }
       }
     }
     </script>
 
-    <link rel="stylesheet" href="hub.css?v=8.1">
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="hub.css?v=9.0">
 </head>
 
 <body>
 
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <a href="parent.html" class="parent-corner bubble-btn" id="nav-parent" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="nav-parent" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
         <h1 class="title" id="main-title">🎉 Fun Learning for Kids 🎉</h1>
-    </header>
 
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Top Banner Area]</span>
+        <div class="hub-lang-switcher" role="group" aria-label="Select Learning Language">
+            <button type="button" class="hub-lang-btn active" data-lang="en">English</button>
+            <button type="button" class="hub-lang-btn" data-lang="hi">हिंदी</button>
+            <button type="button" class="hub-lang-btn" data-lang="mr">मराठी</button>
         </div>
-    </div>
+    </header>
 
     <main class="page-wrapper">
         <div class="container" id="cardContainer" role="list">
-          
-          <a href="abc.html" class="card abc" role="listitem">
-            <div class="card-icon">🔠</div>
-            <div class="content">
-              <span class="big-text bouncing">A B C</span>
-              <span class="small-text" id="desc-abc">Learn Alphabets</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
 
-          <a href="abcbigsmall.html" class="card abcbigsmall" role="listitem">
-            <div class="card-icon">Aa</div>
-            <div class="content">
-              <span class="big-text bouncing">Aa Bb Cc</span>
-              <span class="small-text" id="desc-abc">Big and Small Letters</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="abc.html" class="card abc" role="listitem">
+                <div class="card-icon">🔠</div>
+                <div class="content">
+                    <span class="big-text bouncing">A B C</span>
+                    <span class="small-text" id="desc-abc">Learn Alphabets</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="abctrace.html" class="card abctrace" role="listitem">
-            <div class="card-icon">✍️</div>
-            <div class="content">
-              <span class="big-text bouncing">Trace A B C </span>
-              <span class="small-text" id="desc-abc-trace">Alphabet Tracing</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
-          
-          <a href="varnmala.html" class="card varnmala" role="listitem">
-            <div class="card-icon">अ</div>
-            <div class="content">
-              <span class="big-text bouncing">अ आ इ</span>
-              <span class="small-text" id="desc-varnmala">Learn Hindi Marathi Varnmala</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="abcbigsmall.html" class="card abcbigsmall" role="listitem">
+                <div class="card-icon">Aa</div>
+                <div class="content">
+                    <span class="big-text bouncing">Aa Bb Cc</span>
+                    <span class="small-text" id="desc-abcbigsmall">Big &amp; Small Letters</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="varnmalatrace.html" class="card varnmalatrace" role="listitem">
-            <div class="card-icon">✍️</div>
-            <div class="content">
-              <span class="big-text bouncing">अ आ इ</span>
-              <span class="small-text" id="desc-varnmalatrace">Varnmala Tracing</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="abctrace.html" class="card abctrace" role="listitem">
+                <div class="card-icon">✍️</div>
+                <div class="content">
+                    <span class="big-text bouncing">Trace A B C</span>
+                    <span class="small-text" id="desc-abc-trace">Alphabet Tracing</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="numbers.html" class="card numbers" role="listitem">
-            <div class="card-icon">🔢</div>
-            <div class="content">
-              <span id="bounce-numbers" class="big-text bouncing">1 2 3</span>
-              <span class="small-text" id="desc-numbers">Learn Numbers</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="varnmala.html" class="card varnmala" role="listitem">
+                <div class="card-icon">अ</div>
+                <div class="content">
+                    <span class="big-text bouncing">अ आ इ</span>
+                    <span class="small-text" id="desc-varnmala">Learn Hindi &amp; Marathi Varnamala</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="numberscount.html" class="card numberscount" role="listitem">
-             <div class="card-icon">🖐️</div>
-             <div class="content">
-              <span id="bounce-count-numbers" class="big-text bouncing">Count 1 2 3</span>
-              <span class="small-text" id="desc-count-numbers">Learn Counting</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="varnmalatrace.html" class="card varnmalatrace" role="listitem">
+                <div class="card-icon">✍️</div>
+                <div class="content">
+                    <span class="big-text bouncing" id="bounce-varnmalatrace">अ आ इ ट्रेसिंग</span>
+                    <span class="small-text" id="desc-varnmalatrace">Varnamala Tracing</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="numberstrace.html" class="card numberstrace" role="listitem">
-            <div class="card-icon">✍️</div>
-            <div class="content">
-              <span class="big-text bouncing">Trace 1 2 3 </span>
-              <span class="small-text" id="desc-numbers-trace">Numbers Tracing</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="numbers.html" class="card numbers" role="listitem">
+                <div class="card-icon">🔢</div>
+                <div class="content">
+                    <span id="bounce-numbers" class="big-text bouncing">1 2 3</span>
+                    <span class="small-text" id="desc-numbers">Learn Numbers</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="devnagaarinumberstrace.html" class="card devnagaarinumberstrace" role="listitem">
-            <div class="card-icon">✍️</div>
-            <div class="content">
-              <span class="big-text bouncing">ट्रेसिंग १ २ ३ </span>
-              <span class="small-text" id="desc-devnagaarinumberstrace">देवनागरी नंबर ट्रेसिंग</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="numberscount.html" class="card numberscount" role="listitem">
+                <div class="card-icon">🖐️</div>
+                <div class="content">
+                    <span id="bounce-count-numbers" class="big-text bouncing">Count 1 2 3</span>
+                    <span class="small-text" id="desc-count-numbers">Learn Counting</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <!-- <a href="marathinumberstrace.html" class="card marathinumberstrace" role="listitem">
-            <div class="card-icon">✍️</div>
-            <div class="content">
-              <span class="big-text bouncing">१ २ ३ ट्रेसिंग </span>
-              <span class="small-text" id="desc-marathi-numberstrace">मराठी अंक ट्रेसिंग</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a> -->
+            <a href="numberstrace.html" class="card numberstrace" role="listitem">
+                <div class="card-icon">✍️</div>
+                <div class="content">
+                    <span class="big-text bouncing">Trace 1 2 3</span>
+                    <span class="small-text" id="desc-numbers-trace">Numbers Tracing</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="shapes.html" class="card shapes" role="listitem">
-            <div class="card-icon">
-                <div class="shape circle"></div>
-                <div class="shape square"></div>
-                <div class="shape triangle"></div>
-            </div>
-            <div class="content">
-              <span class="big-text bouncing" id="name-shapes">Shapes</span>
-              <span class="small-text" id="desc-shapes">Learn Shapes</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="devnagaarinumberstrace.html" class="card devnagaarinumberstrace" role="listitem">
+                <div class="card-icon">✍️</div>
+                <div class="content">
+                    <span class="big-text bouncing" id="bounce-devnagari-trace">१ २ ३ ट्रेसिंग</span>
+                    <span class="small-text" id="desc-devnagaarinumberstrace">Hindi &amp; Marathi Numbers Tracing</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="shapestrace.html" class="card shapestrace" role="listitem">
-            <div class="card-icon">✍️</div>
-            <div class="content">
-              <span class="big-text bouncing" id="name-shapes-trace">Trace Shapes</span>
-              <span class="small-text" id="desc-shapes-trace">Learn Shapes Tracing</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="shapes.html" class="card shapes" role="listitem">
+                <div class="card-icon">
+                    <div class="shape circle"></div>
+                    <div class="shape square"></div>
+                    <div class="shape triangle"></div>
+                </div>
+                <div class="content">
+                    <span class="big-text bouncing" id="name-shapes">Shapes</span>
+                    <span class="small-text" id="desc-shapes">Learn Shapes</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="colors.html?v=1" class="card colors" role="listitem">
-            <div class="card-icon">🎨</div>
-            <div class="content">
-              <span class="big-text bouncing" id="name-colors">Colors</span>
-              <span class="small-text" id="desc-colors">Learn Colors</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="shapestrace.html" class="card shapestrace" role="listitem">
+                <div class="card-icon">✍️</div>
+                <div class="content">
+                    <span class="big-text bouncing" id="name-shapes-trace">Trace Shapes</span>
+                    <span class="small-text" id="desc-shapes-trace">Learn Shapes Tracing</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="bodyparts.html" class="card animals" role="listitem">
-            <div class="card-icon">👀</div>
-            <div class="content">
-              <span class="big-text bouncing" id="name-body-parts">Body Parts</span>
-              <span class="small-text" id="desc-body">Learn Body Parts</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="colors.html" class="card colors" role="listitem">
+                <div class="card-icon">🎨</div>
+                <div class="content">
+                    <span class="big-text bouncing" id="name-colors">Colors</span>
+                    <span class="small-text" id="desc-colors">Learn Colors</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="animals.html" class="card animals" role="listitem">
-            <div class="card-icon">🦁</div>
-            <div class="content">
-              <span class="big-text bouncing">🐶 🐱</span>
-              <span class="small-text" id="desc-animals">Learn Animals</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="bodyparts.html" class="card bodyparts" role="listitem">
+                <div class="card-icon">👀</div>
+                <div class="content">
+                    <span class="big-text bouncing" id="name-body-parts">Body Parts</span>
+                    <span class="small-text" id="desc-body">Learn Body Parts</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="birds.html" class="card birds" role="listitem">
-            <div class="card-icon">🦚</div>
-            <div class="content">
-              <span class="big-text bouncing">🦆 🐤 🦜</span> 
-              <span class="small-text" id="desc-birds">Learn Birds</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="animals.html" class="card animals" role="listitem">
+                <div class="card-icon">🦁</div>
+                <div class="content">
+                    <span class="big-text bouncing">🐶 🐱</span>
+                    <span class="small-text" id="desc-animals">Learn Animals</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="insects.html" class="card insects" role="listitem">
-            <div class="card-icon">🦋</div>
-            <div class="content">
-              <span class="big-text bouncing">🪰 🐞 🐜</span> 
-              <span class="small-text" id="desc-insects">Learn Insects</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="birds.html" class="card birds" role="listitem">
+                <div class="card-icon">🦚</div>
+                <div class="content">
+                    <span class="big-text bouncing">🦆 🐤 🦜</span>
+                    <span class="small-text" id="desc-birds">Learn Birds</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="fruits.html" class="card fruits" role="listitem">
-            <div class="card-icon">🍎</div>
-            <div class="content">
-              <span class="big-text bouncing">🍌 🍉 🍓</span> 
-              <span class="small-text" id="desc-fruits">Learn Fruits</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="insects.html" class="card insects" role="listitem">
+                <div class="card-icon">🦋</div>
+                <div class="content">
+                    <span class="big-text bouncing">🪰 🐞 🐜</span>
+                    <span class="small-text" id="desc-insects">Learn Insects</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="vegetables.html" class="card vegetables" role="listitem">
-            <div class="card-icon">🥕</div>
-            <div class="content">
-              <span class="big-text bouncing">🥔 🥦 🫑</span> 
-              <span class="small-text" id="desc-veg">Learn Vegetables</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="fruits.html" class="card fruits" role="listitem">
+                <div class="card-icon">🍎</div>
+                <div class="content">
+                    <span class="big-text bouncing">🍌 🍉 🍓</span>
+                    <span class="small-text" id="desc-fruits">Learn Fruits</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="foods.html" class="card foods" role="listitem">
-            <div class="card-icon">🍔</div>
-            <div class="content">
-              <span class="big-text bouncing">🍕 🍛 🍚</span> 
-              <span class="small-text" id="desc-foods">Learn Food</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="vegetables.html" class="card vegetables" role="listitem">
+                <div class="card-icon">🥕</div>
+                <div class="content">
+                    <span class="big-text bouncing">🥔 🥦 🫑</span>
+                    <span class="small-text" id="desc-veg">Learn Vegetables</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="flowers.html" class="card flowers" role="listitem">
-            <div class="card-icon">🌸</div>
-            <div class="content">
-              <span class="big-text bouncing">🌼 🌻 🌹</span>
-              <span class="small-text" id="desc-flowers">Learn Flowers</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="foods.html" class="card foods" role="listitem">
+                <div class="card-icon">🍔</div>
+                <div class="content">
+                    <span class="big-text bouncing">🍕 🍛 🍚</span>
+                    <span class="small-text" id="desc-foods">Learn Food</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <a href="vehicles.html" class="card vehicles" role="listitem">
-            <div class="card-icon">🚗</div>
-            <div class="content">
-              <span class="big-text bouncing">🚕 🚲 🚢</span> 
-              <span class="small-text" id="desc-vehicles">Learn Vehicles</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>
+            <a href="flowers.html" class="card flowers" role="listitem">
+                <div class="card-icon">🌸</div>
+                <div class="content">
+                    <span class="big-text bouncing">🌼 🌻 🌹</span>
+                    <span class="small-text" id="desc-flowers">Learn Flowers</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
 
-          <!-- <a href="game.html" class="card game" role="listitem">
-            <div class="card-icon">🎯</div>
-            <div class="content">
-              <span class="big-text bouncing">Animal Games</span> 
-              <span class="small-text" id="desc-game">Identify correct Animal</span>
-            </div>
-            <div class="play-btn">▶</div>
-          </a>  -->
+            <a href="vehicles.html" class="card vehicles" role="listitem">
+                <div class="card-icon">🚗</div>
+                <div class="content">
+                    <span class="big-text bouncing">🚕 🚲 🚢</span>
+                    <span class="small-text" id="desc-vehicles">Learn Vehicles</span>
+                </div>
+                <div class="play-btn" aria-hidden="true">▶</div>
+            </a>
+
         </div>
 
         <nav class="card-nav" aria-label="Pagination">
-          <button id="prevBtn"><span id="nav-prev">⬅ Previous</span></button>
-          <span id="pageInfo" style="font-weight: bold; color: #444;"></span>
-          <button id="nextBtn"><span id="nav-next">Next ➡</span></button>
+            <button type="button" id="prevBtn"><span id="nav-prev">⬅ Previous</span></button>
+            <span id="pageInfo" style="font-weight: bold; color: #334155;"></span>
+            <button type="button" id="nextBtn"><span id="nav-next">Next ➡</span></button>
         </nav>
 
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn" id="nav-home">🏠 Home</a>
+        <nav class="home-nav" aria-label="Quick Site Navigation">
+            <a href="index.html" class="home-btn" id="nav-home">🏠 Home</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="nav-activity">🎮 Activity Hub</a>
+            <a href="guides/" class="home-btn home-btn-purple" id="nav-guides">📖 Parents Guides</a>
+            <a href="worksheetsfree.html" class="home-btn home-btn-teal" id="nav-free">🎁 Free Worksheets</a>
         </nav>
+
+        <!-- Always-Visible Static Editorial Content (Default English; updated smoothly for Hindi/Marathi by hub.js) -->
+        <section class="seo-description-container" id="seoText">
+            <h2>About The KidsFunLearnHub Learning Hub (Ages 2 – 6)</h2>
+            <p>Welcome to the <strong>KidsFunLearnHub Learning Hub</strong>—a structured, distraction-free directory of interactive flashcards and stroke-by-stroke tracing tools built for Playgroup, Nursery, LKG, and UKG learners. Use the language switcher above to seamlessly switch between <strong>English, Hindi, and Marathi</strong>.</p>
+            <p><strong>What Children Practice Here:</strong> English uppercase and lowercase letters (<a href="abc.html">ABC</a>, <a href="abcbigsmall.html">Aa Bb</a>, <a href="abctrace.html">ABC Tracing</a>), <a href="varnmala.html">Hindi Varnamala &amp; Marathi Mulakshare</a>, <a href="numberscount.html">counting 1–20</a>, <a href="shapestrace.html">shape tracing</a>, colors, body parts, animals, birds, fruits, vegetables, and everyday objects with clear native audio pronunciation.</p>
+
+            <h3>How to Pair Digital Learning With Paper Practice</h3>
+            <p>Short 10-minute sessions work best for toddlers and preschoolers. Let your child hear and trace 2 or 3 letters here first, then reinforce real pencil grip offline using our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> or <a href="worksheets.html">Color &amp; Eco Master Bundles</a>. For age-wise routines, explore our <a href="guides/">Parents Early Learning Guides</a>—including our <a href="guides/pre-writing-strokes-guide.html">Pre-Writing Strokes Guide</a> and <a href="guides/marathi-mulakshare-for-kids.html">Marathi Mulakshare Guide</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="hub-faq-list">
+                <div class="hub-faq-item">
+                    <h4>Can my child switch between English, Hindi, and Marathi anytime?</h4>
+                    <p>Yes. Tap the <strong>English, हिंदी, or मराठी</strong> button at the top of this page to filter language-specific tracing modules (like English ABCs or Devanagari Varnamala) and update vocabulary audio across all flashcards.</p>
+                </div>
+                <div class="hub-faq-item">
+                    <h4>Where can I find quizzes, puzzles, and shadow matching games?</h4>
+                    <p>Once your child recognizes letters and pictures here, open our <a href="activityhub.html">Activity Safari Hub</a> for interactive Find-It audio quizzes, shadow matching, picture puzzles, and coloring activities.</p>
+                </div>
+            </div>
+        </section>
     </main>
-
-    <section class="seo-description-container" id="seoText">
-                <!-- JavaScript will inject the multilingual accordion here -->
-            </section>
-
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Bottom Banner Area]</span>
-        </div>
-    </div>
 
     <div id="bubble-container" aria-hidden="true"></div>
 
-    <script src="hub.js?v=9.4"></script>
-
     <footer class="footer">
-      <nav aria-label="Footer Navigation">
-           <a href="aboutus.html" id="footerAbout">About Us</a> |
-            <a href="termsandconditions.html" id="footerTerms">Terms & Conditions</a> |
+        <nav aria-label="Footer Navigation">
+            <a href="aboutus.html" id="footerAbout">About Us</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
             <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
             <a href="contactus.html" id="footerContact">Contact Us</a>
-      </nav>
-      <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        </nav>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
+    <script src="global.js?v=1.1"></script>
+    <script src="hub.js?v=10.0"></script>
 </body>
 </html>
