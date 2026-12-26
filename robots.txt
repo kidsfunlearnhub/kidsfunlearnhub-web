@@ -4,4 +4,6 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
+Disallow: /cdn-cgi/
+
 Sitemap: https://www.kidsfunlearnhub.com/sitemap.xml
