@@ -3,137 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Learn Foods | KidsFunLearnHub</title>
-    <meta name="title" content="Learn Foods | KidsFunLearnHub">
-    <meta name="description" content="Interactive food flashcards for kids! Learn the names and pronunciations of 30 delicious Indian and everyday foods in English, Hindi, and Marathi.">
-    <meta name="keywords" content="learn foods, kids food game, toddler flashcards, preschool vocabulary, KidsFunLearnHub, educational food game, Indian foods for kids">
+
+    <title>Learn 30 Indian Food Names in English, Hindi &amp; Marathi | KidsFunLearnHub</title>
+    <meta name="title" content="Learn 30 Indian Food Names in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta name="description" content="Free interactive Indian food flashcards for toddlers and preschoolers aged 2 to 5. Tap to view pictures and hear 30 everyday meals, snacks, and sweets pronounced in English, Hindi, and Marathi.">
     <meta name="author" content="KidsFunLearnHub">
-    
-    <link rel="canonical" href="https://kidsfunlearnhub.com/foods.html">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/foods">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/foods.html">
-    <meta property="og:title" content="Learn Foods with KidsFunLearnHub">
-    <meta property="og:description" content="Tap the interactive food cards to hear their names and see them up close!">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/foods-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/foods">
+    <meta property="og:title" content="Learn 30 Indian Food Names in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta property="og:description" content="Interactive audio flashcards teaching 30 Indian breakfast dishes, daily meals, snacks, and sweets in English, Hindi, and Marathi.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "EducationalApplication",
-      "name": "Interactive Food Flashcards",
-      "url": "https://kidsfunlearnhub.com/foods.html",
-      "description": "An interactive educational tool for toddlers to visually identify and learn names of foods and dishes.",
+      "name": "Trilingual Indian Food Learning Flashcards",
+      "url": "https://www.kidsfunlearnhub.com/foods",
+      "description": "Interactive audio-visual flashcards teaching 30 everyday Indian breakfast items, meals, curries, snacks, and sweets in English, Hindi, and Marathi for toddlers and preschoolers.",
       "applicationCategory": "EducationalGame",
       "operatingSystem": "Any",
+      "inLanguage": ["en", "hi", "mr"],
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "toddlers and preschoolers"
       },
-      "publisher": { "@type": "Organization", "name": "KidsFunLearnHub", "url": "https://kidsfunlearnhub.com" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
     }
     </script>
 
-    <link rel="stylesheet" href="foods.css?v=1.1">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="vocab.css?v=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 </head>
 <body>
 
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
         <h1 class="title" id="page-title">🍛 Learn Foods</h1>
-        
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" id="hubBtnNav" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <p class="page-subtitle" id="page-subtitle">Tap any food card to zoom in and hear its name in English, Hindi, or Marathi</p>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal" id="learningHubNav">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="hubBtnNav">🎮 Activity Hub</a>
+            <a href="guides/" class="home-btn home-btn-purple" id="guidesBtnNav">📖 Parents Guides</a>
         </nav>
     </header>
 
-    <div class="layout-wrapper">
-        
-        <aside class="desktop-ad">
-            <div class="vertical-ad-space">
-                <span>[Left Skyscraper Ad]</span>
+    <main class="page-wrapper">
+
+        <nav class="language-container" aria-label="Language Selection">
+            <div class="language-selector">
+                <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English">English</button>
+                <button type="button" class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
             </div>
-        </aside>
+        </nav>
 
-        <main class="page-wrapper">
-            
-            <nav class="language-container" aria-label="Language Selection">
-                <div class="language-selector">
-                    <button class="lang-btn" data-lang="en" aria-label="Switch to English">English</button>
-                    <button class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
-                    <button class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
-                </div>
-            </nav>
+        <div id="foodGrid" class="grid-container" role="list" aria-label="Indian Food Flashcards"></div>
 
-            <div class="ad-container mobile-ad">
-                <div class="ad-space">
-                    <span>[Mobile Top Ad]</span>
-                </div>
-            </div>
-
-            <div id="foodGrid" class="grid-container" role="list"></div>
-
-            <button id="nextBtn" class="next-page-btn">➡ Next Foods</button>
-
-            <nav class="bottom-nav">
-                <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-                <a href="activityhub.html?topic=foods" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Food Activities</a>
-                <!-- <a href="hub.html" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Food Activities</a> -->
-            </nav>
-            
-            <section class="seo-description-container" id="seoText">
-                <!-- JavaScript will inject the multilingual accordion here -->
-            </section>
-        </main>
-
-        <aside class="desktop-ad">
-            <div class="vertical-ad-space">
-                <span>[Right Skyscraper Ad]</span>
-            </div>
-        </aside>
-
-    </div> <div class="ad-container mobile-ad">
-        <div class="ad-space">
-            <span>[Mobile Bottom Ad]</span>
+        <div class="pagination-bar">
+            <span id="pageIndicator" class="page-indicator">Page 1 of 2 (1–15)</span>
+            <button type="button" id="nextBtn" class="next-page-btn">➡ Next 15 Foods</button>
         </div>
-    </div>
 
-    <div id="popup" class="popup hidden" role="dialog" aria-modal="true">
+        <nav class="bottom-nav" aria-label="Related Food Activities">
+            <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
+            <a href="activityhub.html?topic=foods" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 Food Activities</a>
+            <a href="findfood.html" class="home-btn" id="findFoodBtn" style="background:#4caf50;">🔍 Find The Food</a>
+        </nav>
+
+        <!-- Always-Visible Editorial Guide, Trilingual Reference Table & FAQs -->
+        <section class="seo-description-container" id="seoText">
+            <h2>Learn 30 Indian Food Names in English, Hindi &amp; Marathi (Ages 2 – 5)</h2>
+            <p>Our <strong>Interactive Indian Food Flashcards</strong> help toddlers and preschoolers recognize 30 familiar dishes they actually see on Indian dining tables—from breakfast staples like <em>Idli</em>, <em>Poha</em>, and <em>Upma</em> to everyday meals like <em>Dal</em>, <em>Chapati</em>, and <em>Khichdi</em>, plus regional snacks and festive sweets. Switch smoothly between <strong>English, हिंदी, and मराठी</strong> above without reloading the page.</p>
+
+            <h3>Complete 30 Indian Foods Trilingual Vocabulary Chart</h3>
+            <p>Parents and teachers can use the categorized chart below for mealtime conversations and preschool general-knowledge practice:</p>
+            <div class="vocab-table-scroll">
+                <table class="vocab-ref-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>English</th>
+                            <th>हिंदी (Hindi)</th>
+                            <th>मराठी (Marathi)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Breakfast &amp; Tiffin</td><td>Idli, Dosa, Vada, Sambar, Poha, Upma</td><td>इडली, डोसा, वड़ा, सांभर, पोहा, उपमा</td><td>इडली, डोसा, वडा, सांबार, पोहे, उपमा</td></tr>
+                        <tr><td>Daily Breads &amp; Rice</td><td>Chapati, Paratha, Puri, Dal, Khichdi, Pulao, Biryani</td><td>चपाती, पराठा, पूरी, दाल, खिचड़ी, पुलाव, बिरयानी</td><td>चपाती, पराठा, पुरी, डाळ, खिचडी, पुलाव, बिर्याणी</td></tr>
+                        <tr><td>Curries &amp; Sabzi</td><td>Paneer, Rajma, Chole, Bhindi, Aloo Gobi</td><td>पनीर, राजमा, छोले, भिंडी, आलू गोभी</td><td>पनीर, राजमा, छोले, भेंडी, आलू गोबी</td></tr>
+                        <tr><td>Snacks &amp; Street Food</td><td>Pav Bhaji, Vada Pav, Dhokla, Thepla, Kachori, Samosa</td><td>पाव भाजी, वड़ा पाव, ढोकला, थेपला, कचौड़ी, समोसा</td><td>पाव भाजी, वडा पाव, ढोकळा, थेपला, कचोरी, समोसा</td></tr>
+                        <tr><td>Festive Sweets</td><td>Jalebi, Gulab Jamun, Rasgulla, Kheer, Halwa, Laddu</td><td>जलेबी, गुलाब जामुन, रसगुल्ला, खीर, हलवा, लड्डू</td><td>जिलबी, गुलाब जामुन, रसगुल्ला, खीर, हलवा, लाडू</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>How to Use Food Flashcards for Early Speech &amp; Vocabulary</h3>
+            <p>Naming familiar meals helps 2-to-4-year-olds express what they want at breakfast or dinner with less frustration. Practice 4 or 5 dishes during snack time, then test recognition through play using <a href="findfood.html">Find the Food Quiz</a>, <a href="shadowfood.html">Food Shadow Matching</a>, and <a href="puzzlefood.html">Food Picture Puzzles</a>. For offline coloring and sorting practice, browse our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> and <a href="worksheets.html">Color &amp; Eco Master Bundles</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="vocab-faq-list">
+                <div class="vocab-faq-item">
+                    <h4>Why focus on regional Indian dishes instead of only generic food items?</h4>
+                    <p>Toddlers build speech fastest when flashcards reflect what is actually cooked at home—like Poha, Dal, Khichdi, Chapati, and Idli—creating an immediate bridge between pictures and daily life.</p>
+                </div>
+                <div class="vocab-faq-item">
+                    <h4>Which other modules pair well with Foods?</h4>
+                    <p>Round out healthy kitchen and nature vocabulary with our <a href="fruits.html">Fruits</a>, <a href="vegetables.html">Vegetables</a>, <a href="animals.html">Animals</a>, and <a href="bodyparts.html">Body Parts</a> trilingual flashcard modules.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="popup" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="popupName">
         <div class="popup-content">
-            <span id="closeBtn">✖</span>
-            <img id="popupImg" alt="Food">
+            <button type="button" id="closeBtn" aria-label="Close food popup">✖</button>
+            <img id="popupImg" src="" alt="Food">
             <h2 id="popupName"></h2>
-            <p id="closeHint" class="close-hint" style="color: #888; font-size: 1rem; margin-top: 15px; font-weight: bold; background: #eee; padding: 5px 15px; border-radius: 20px; display: inline-block;">Tap anywhere to close</p>
+            <p id="popupSubLangs" class="popup-sub-langs"></p>
+            <p id="closeHint" class="close-hint">Tap anywhere to close</p>
         </div>
     </div>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
             <a href="aboutus.html" id="footerAbout">About Us</a> |
-            <a href="termsandconditions.html" id="footerTerms">Terms & Conditions</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
             <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
             <a href="contactus.html" id="footerContact">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="foods.js?v=1"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="foods.js?v=2.0"></script>
 </body>
 </html>
