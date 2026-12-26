@@ -3,134 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Advanced SEO Meta Tags -->
-    <title>Alphabet Tracing | Learn to Write ABC | KidsFunLearnHub</title>
-    <meta name="title" content="Alphabet Tracing | Learn to Write ABC | KidsFunLearnHub">
-    <meta name="description" content="Interactive alphabet tracing for kids! Learn how to write English letters A to Z with guided animations, pencil strokes, and sounds for toddlers.">
-    <meta name="keywords" content="alphabet tracing, learn to write abc, writing letters for kids, interactive tracing, KidsFunLearnHub, preschool writing">
+
+    <title>Interactive Alphabet Tracing (A to Z) | KidsFunLearnHub</title>
+    <meta name="title" content="Interactive Alphabet Tracing (A to Z) | KidsFunLearnHub">
+    <meta name="description" content="Free interactive A to Z capital alphabet tracing for toddlers and preschoolers aged 3 to 5. Watch the guided pencil demonstrate proper stroke order with clear audio.">
     <meta name="author" content="KidsFunLearnHub">
-    
-    <link rel="canonical" href="https://kidsfunlearnhub.com/abctrace.html">
 
-    <!-- Open Graph / Social Media -->
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/abctrace">
+
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/abctrace.html">
-    <meta property="og:title" content="Learn to Write the ABCs with KidsFunLearnHub">
-    <meta property="og:description" content="Watch the magical pencil trace the letters, then try it yourself! Fun writing practice for kids.">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/abctrace-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/abctrace">
+    <meta property="og:title" content="Interactive Alphabet Tracing (A to Z) | KidsFunLearnHub">
+    <meta property="og:description" content="Watch the guided pencil trace every uppercase letter A to Z stroke-by-stroke with sound—free preschool writing practice.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
-    <!-- Schema.org JSON-LD for SEO -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "EducationalApplication",
-      "name": "Interactive Alphabet Tracing",
-      "url": "https://kidsfunlearnhub.com/abctrace.html",
-      "description": "An interactive writing tool that visually guides toddlers on how to write the English alphabet stroke-by-stroke.",
+      "name": "Interactive Capital Alphabet Tracing (A to Z)",
+      "url": "https://www.kidsfunlearnhub.com/abctrace",
+      "description": "An interactive visual writing tool that demonstrates proper top-to-bottom stroke order for English uppercase alphabets A to Z with audio cues.",
       "applicationCategory": "EducationalGame",
       "operatingSystem": "Any",
+      "educationalUse": "Interactive Learning",
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "toddlers and preschoolers"
       },
-      "publisher": { "@type": "Organization", "name": "KidsFunLearnHub", "url": "https://kidsfunlearnhub.com" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
     }
     </script>
 
-    <link rel="stylesheet" href="abctrace.css?v=2">
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="abctrace.css?v=3.0">
 </head>
 
 <body>
 
-    <!-- Cursor Selector -->
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <!-- Floating Bubble Button for Parent Corner -->
-    <a href="parent.html" class="parent-corner bubble-btn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
-        <h1 class="title" id="page-title">✏️ Alphabet Tracing</h1>
-        
-        <!-- Breadcrumb Navigation -->
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <h1 class="title" id="page-title">✏️ Alphabet Tracing (A–Z)</h1>
+        <p class="page-subtitle">Tap any letter below to watch the guided pencil trace it stroke by stroke</p>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange">🎮 Activity Hub</a>
+            <a href="guides/pre-writing-strokes-guide.html" class="home-btn home-btn-purple">📖 Pre-Writing Guide</a>
         </nav>
     </header>
 
-    <!-- TOP AD ZONE: AdSense Safe -->
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Top Banner Area]</span>
-        </div>
-    </div>
-
-    <!-- MAIN GRID CONTENT -->
     <main class="page-wrapper">
-        <div id="alphabet-grid" class="grid-container" role="list"></div>
+        <div id="alphabet-grid" class="grid-container" role="list" aria-label="Uppercase Letters A to Z"></div>
 
-        <!-- BOTTOM NAVIGATION BUTTONS -->
-        <nav class="bottom-nav">
+        <nav class="bottom-nav" aria-label="Related Alphabet Activities">
             <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-            <a href="abc.html" class="home-btn" id="learnAbcBtn" style="background:#4caf50;">Learn ABC</a>
-            <a href="activityhub.html?topic=alphabets" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">ABC Activities</a>
+            <a href="abc.html" class="home-btn" id="learnAbcBtn" style="background:#4caf50;">🔤 Learn ABC</a>
+            <a href="activityhub.html?topic=alphabets" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 ABC Activities</a>
         </nav>
-    </main>
 
-    <!-- SEO Friendly Introduction Box (MOVED TO BOTTOM) -->
-    <section class="seo-description-container">
-        <!-- Always Visible Content -->
-        <h2>About The Capital Alphabet Tracing Zone</h2>
-        <p>Welcome to the KidsFunLearnHub Capital Alphabet Tracing Zone! This interactive digital canvas brings writing to life. Tap on any uppercase letter to watch our magic pencil demonstrate exactly how to write it, stroke by stroke, guiding your child's early handwriting journey.</p>
-        <p><strong>Learning Outcomes:</strong> Fine motor skill development, proper stroke order, uppercase letter formation, and handwriting confidence.</p>
+        <!-- Always-Visible Editorial Guide & FAQs -->
+        <section class="seo-description-container" aria-labelledby="abctrace-guide-heading">
+            <h2 id="abctrace-guide-heading">How to Use Capital Alphabet Tracing With Preschoolers (Ages 3 – 5)</h2>
+            <p>Our <strong>Interactive Capital Alphabet Tracing</strong> canvas helps Nursery and LKG learners see exactly where each uppercase letter (<strong>A to Z</strong>) begins and which direction each stroke travels. Simply tap any letter tile to zoom in, hear the letter audio, and watch the animated pencil draw every line from top to bottom and left to right.</p>
 
-        <!-- Expandable Content (The Accordion) -->
-        <details class="seo-accordion">
-            <summary>
-                <span class="read-more-btn"></span>
-            </summary>
-            
-            <div class="seo-content-wrapper">
-                <h3>How to Play & Educational Benefits</h3>
-                <p>Learning to write starts with understanding how a letter is built. The "magic pencil" animation breaks down complex capital letters into easy-to-follow, directional strokes. By watching the pencil move from top to bottom and left to right, toddlers subconsciously internalize the correct starting points and directional flows required for standard English handwriting.</p>
-                <p>This stroke-by-stroke visualization bridges the critical gap between merely recognizing a letter and physically writing it. It helps children develop the fine motor planning needed before they ever pick up a real pencil. This digital tracing activity ensures that they memorize the correct capital letter formation effortlessly, preventing bad handwriting habits—like writing from bottom to top—from forming early on.</p>
+            <h3>Recommended Order to Practice A–Z Letters</h3>
+            <p>Instead of forcing A to Z in strict order, teachers recommend grouping uppercase letters by stroke difficulty (start with our <a href="guides/pre-writing-strokes-guide.html">Pre-Writing Strokes Guide</a> if your child is still building crayon grip):</p>
+            <ul class="stroke-order-list">
+                <li><strong>Group 1 — Straight Lines First:</strong> E, F, H, I, L, T (uses only standing and sleeping lines).</li>
+                <li><strong>Group 2 — Slanting Lines:</strong> A, K, M, N, V, W, X, Y, Z (builds diagonal corner control).</li>
+                <li><strong>Group 3 — Big Curves &amp; Circles:</strong> C, O, Q, G, U, S (smooth continuous movement).</li>
+                <li><strong>Group 4 — Lines + Curves Combined:</strong> B, D, J, P, R (combines vertical stems with half-curves).</li>
+            </ul>
 
-                <h3>Frequently Asked Questions (FAQs)</h3>
-                <p><strong>What age is best for this digital tracing activity?</strong><br>Children between the ages of 3 and 5 benefit the most from this tool, as they are naturally transitioning from letter recognition to actively wanting to draw and write.</p>
-                <p><strong>How can my child practice these strokes on paper?</strong><br>We provide free, high-quality printable uppercase alphabet tracing worksheets in our Parents Corner so your child can practice these exact strokes offline!</p>
+            <h3>Bridge Screen Demo to Real Pencil &amp; Paper</h3>
+            <p>Let your child watch 2 or 3 letters here for 3 minutes, trace each letter in the air with their finger, and then practice on paper using our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> or <a href="worksheets.html">Color &amp; Eco Tracing Bundles</a>. Once they recognize capital letters quickly, test recall with <a href="findabc.html">Find The Alphabet</a> or explore <a href="abcbigsmall.html">Big &amp; Small Letters (Aa–Zz)</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="trace-faq-list">
+                <div class="trace-faq-item">
+                    <h4>Why does stroke direction matter so much at age 3 or 4?</h4>
+                    <p>Habits like drawing letters from bottom to top are hard to unlearn later. Watching top-to-bottom stroke demonstrations early builds faster, neater handwriting in Senior KG and Grade 1.</p>
+                </div>
+                <div class="trace-faq-item">
+                    <h4>How many letters should a Nursery child practice in one day?</h4>
+                    <p>Focus on just <strong>1 or 2 letters per session</strong> (about 5–10 minutes total) so learning stays cheerful and fatigue-free.</p>
+                </div>
             </div>
-        </details>
-    </section>
-
-    <!-- BOTTOM AD ZONE -->
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Bottom Banner Area]</span>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
             <a href="aboutus.html">About Us</a> |
-            <a href="termsandconditions.html">Terms & Conditions</a> |
+            <a href="termsandconditions.html">Terms &amp; Conditions</a> |
             <a href="privacy.html">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html">Disclaimer</a> |
             <a href="contactus.html">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="abctrace.js?v=2"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="abctrace.js?v=3.0"></script>
 </body>
 </html>
