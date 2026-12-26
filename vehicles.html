@@ -3,138 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Learn Vehicles | KidsFunLearnHub</title>
-    <meta name="title" content="Learn Vehicles | KidsFunLearnHub">
-    <meta name="description" content="Interactive vehicle flashcards for kids! Learn the names and sounds of 30 different vehicles like cars, trains, and airplanes in English, Hindi, and Marathi.">
-    <meta name="keywords" content="learn vehicles, kids transport game, toddler flashcards, preschool vocabulary, KidsFunLearnHub, educational vehicle game">
+
+    <title>Learn 30 Vehicle Names in English, Hindi &amp; Marathi | KidsFunLearnHub</title>
+    <meta name="title" content="Learn 30 Vehicle Names in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta name="description" content="Free interactive vehicle flashcards for toddlers and preschoolers aged 2 to 5. Tap to view pictures and hear 30 land, air, water, and emergency vehicle names pronounced in English, Hindi, and Marathi.">
     <meta name="author" content="KidsFunLearnHub">
-    
-    <link rel="canonical" href="https://kidsfunlearnhub.com/vehicles.html">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/vehicles">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/vehicles.html">
-    <meta property="og:title" content="Learn Vehicles with KidsFunLearnHub">
-    <meta property="og:description" content="Tap the interactive vehicle cards to hear their names and see them up close!">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/vehicles-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/vehicles">
+    <meta property="og:title" content="Learn 30 Vehicle Names in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta property="og:description" content="Interactive audio flashcards teaching 30 cars, trains, planes, boats, construction trucks, and emergency vehicles in English, Hindi, and Marathi.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "EducationalApplication",
-      "name": "Interactive Vehicle Flashcards",
-      "url": "https://kidsfunlearnhub.com/vehicles.html",
-      "description": "An interactive educational tool for toddlers to visually identify and learn names of different modes of transportation.",
+      "name": "Trilingual Vehicle Learning Flashcards",
+      "url": "https://www.kidsfunlearnhub.com/vehicles",
+      "description": "Interactive audio-visual flashcards teaching 30 land, rail, air, water, construction, and community helper vehicle names in English, Hindi, and Marathi.",
       "applicationCategory": "EducationalGame",
       "operatingSystem": "Any",
+      "inLanguage": ["en", "hi", "mr"],
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "toddlers and preschoolers"
       },
-      "publisher": { "@type": "Organization", "name": "KidsFunLearnHub", "url": "https://kidsfunlearnhub.com" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
     }
     </script>
 
-    <link rel="stylesheet" href="vehicles.css?v=1.1">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="vocab.css?v=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 </head>
 <body>
 
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
         <h1 class="title" id="page-title">🚌 Learn Vehicles</h1>
-        
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" id="hubBtnNav" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <p class="page-subtitle" id="page-subtitle">Tap any vehicle card to zoom in and hear its name in English, Hindi, or Marathi</p>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal" id="learningHubNav">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="hubBtnNav">🎮 Activity Hub</a>
+            <a href="guides/" class="home-btn home-btn-purple" id="guidesBtnNav">📖 Parents Guides</a>
         </nav>
     </header>
 
-    <div class="layout-wrapper">
-        
-        <aside class="desktop-ad">
-            <div class="vertical-ad-space">
-                <span>[Left Skyscraper Ad]</span>
+    <main class="page-wrapper">
+
+        <nav class="language-container" aria-label="Language Selection">
+            <div class="language-selector">
+                <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English">English</button>
+                <button type="button" class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
             </div>
-        </aside>
+        </nav>
 
-        <main class="page-wrapper">
-            
-            <nav class="language-container" aria-label="Language Selection">
-                <div class="language-selector">
-                    <button class="lang-btn" data-lang="en" aria-label="Switch to English">English</button>
-                    <button class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
-                    <button class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
-                </div>
-            </nav>
+        <div id="vehicleGrid" class="grid-container" role="list" aria-label="Vehicle Flashcards"></div>
 
-            <div class="ad-container mobile-ad">
-                <div class="ad-space">
-                    <span>[Mobile Top Ad]</span>
-                </div>
-            </div>
-
-            <div id="vehicleGrid" class="grid-container" role="list"></div>
-
-            <button id="nextBtn" class="next-page-btn">➡ Next Vehicles</button>
-
-            <nav class="bottom-nav">
-                <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-                <a href="activityhub.html?topic=vehicles" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Vehicle Activities</a>
-
-                <!-- <a href="hub.html" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Vehicle Activities</a> -->
-            </nav>
-            
-           <section class="seo-description-container" id="seoText">
-                <!-- JavaScript will inject the multilingual accordion here -->
-            </section>
-        </main>
-
-        <aside class="desktop-ad">
-            <div class="vertical-ad-space">
-                <span>[Right Skyscraper Ad]</span>
-            </div>
-        </aside>
-
-    </div> <div class="ad-container mobile-ad">
-        <div class="ad-space">
-            <span>[Mobile Bottom Ad]</span>
+        <div class="pagination-bar">
+            <span id="pageIndicator" class="page-indicator">Page 1 of 2 (1–15)</span>
+            <button type="button" id="nextBtn" class="next-page-btn">➡ Next 15 Vehicles</button>
         </div>
-    </div>
 
-    <div id="popup" class="popup hidden" role="dialog" aria-modal="true">
+        <nav class="bottom-nav" aria-label="Related Vehicle Activities">
+            <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
+            <a href="activityhub.html?topic=vehicles" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 Vehicle Activities</a>
+            <a href="findvehicle.html" class="home-btn" id="findVehicleBtn" style="background:#4caf50;">🔍 Find The Vehicle</a>
+        </nav>
+
+        <!-- Always-Visible Editorial Guide, Trilingual Reference Table & FAQs -->
+        <section class="seo-description-container" id="seoText">
+            <h2>Learn 30 Vehicle Names in English, Hindi &amp; Marathi (Ages 2 – 5)</h2>
+            <p>Our <strong>Interactive Vehicle Flashcards</strong> introduce Playgroup, Nursery, and LKG learners to 30 real-world modes of transport—from daily Indian road rides like <em>Auto Rickshaw</em>, <em>School Bus</em>, and <em>Metro</em> to <em>Emergency Helpers</em>, <em>Construction Machines</em>, <em>Airplanes</em>, and <em>Ships</em>. Switch smoothly between <strong>English, हिंदी, and मराठी</strong> above without reloading the page.</p>
+
+            <h3>Complete 30 Vehicles Trilingual Vocabulary Chart</h3>
+            <p>Parents and teachers can use this transport-mode chart for road-trip spotting games and preschool EVS lessons:</p>
+            <div class="vocab-table-scroll">
+                <table class="vocab-ref-table">
+                    <thead>
+                        <tr>
+                            <th>Mode of Transport</th>
+                            <th>English</th>
+                            <th>हिंदी (Hindi)</th>
+                            <th>मराठी (Marathi)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Daily Road &amp; City Rides</td><td>Car, Bus, Auto Rickshaw, Motorcycle, Bicycle, Scooter, Taxi, Rickshaw, Van, School Bus</td><td>कार, बस, ऑटो रिक्शा, मोटरसाइकिल, साइकिल, स्कूटर, टैक्सी, रिक्शा, वैन, स्कूल बस</td><td>कार, बस, ऑटो रिक्षा, मोटारसायकल, सायकल, स्कूटर, टॅक्सी, रिक्षा, व्हॅन, स्कूल बस</td></tr>
+                        <tr><td>Rail &amp; Emergency Helpers</td><td>Train, Metro, Ambulance, Fire Engine, Police Jeep</td><td>रेलगाड़ी, मेट्रो, एम्बुलेंस, दमकल, पुलिस जीप</td><td>रेल्वे, मेट्रो, रुग्णवाहिका, अग्निशमन दल, पोलीस जीप</td></tr>
+                        <tr><td>Goods &amp; Farm Vehicles</td><td>Truck, Tractor, Tempo, Delivery Truck, Garbage Truck, Tow Truck</td><td>ट्रक, ट्रैक्टर, टेम्पो, डिलीवरी ट्रक, कचरा ट्रक, टो ट्रक</td><td>ट्रक, ट्रॅक्टर, टेम्पो, मालवाहू ट्रक, कचऱ्याचा ट्रक, टोइंग ट्रक</td></tr>
+                        <tr><td>Construction Machines</td><td>Bulldozer, Crane, Excavator, Cement Mixer</td><td>बुलडोजर, क्रेन, उत्खनन मशीन, सीमेंट मिक्सर</td><td>बुलडोझर, क्रेन, एक्साव्हेटर, सिमेंट मिक्सर</td></tr>
+                        <tr><td>Air &amp; Water Transport</td><td>Airplane, Helicopter, Boat, Ferry, Ship</td><td>हवाई जहाज, हेलीकॉप्टर, नाव, नौका, पानी का जहाज</td><td>विमान, हेलिकॉप्टर, बोट, फेरी, जहाज</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>How to Turn Commutes Into Interactive Transport Lessons</h3>
+            <p>Group vehicles by where they travel—<strong>Land</strong> (Car, Bus, Train), <strong>Water</strong> (Boat, Ferry, Ship), and <strong>Air</strong> (Airplane, Helicopter)—and point out emergency helpers like <em>Ambulance (रुग्णवाहिका)</em> and <em>Fire Engine (दमकल / अग्निशमन दल)</em> on the road. Reinforce visual recall with <a href="findvehicle.html">Find the Vehicle Quiz</a>, <a href="shadowvehicle.html">Vehicle Shadow Matching</a>, and <a href="puzzlevehicle.html">Vehicle Picture Puzzles</a>, or print screen-free tracing and matching packs from our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> and <a href="worksheets.html">Color &amp; Eco Master Bundles</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="vocab-faq-list">
+                <div class="vocab-faq-item">
+                    <h4>Does this module cover land, water, and air transport for Nursery EVS?</h4>
+                    <p>Yes. All three transport categories—plus emergency helper vehicles and construction trucks—are covered with clear voice pronunciation in English, Hindi, and Marathi.</p>
+                </div>
+                <div class="vocab-faq-item">
+                    <h4>Which other flashcard modules pair well with Vehicles?</h4>
+                    <p>Combine transport vocabulary with <a href="shapes.html">Shapes</a>, <a href="colors.html">Colors</a>, <a href="numbers.html">Numbers</a>, and <a href="animals.html">Animals</a> for well-rounded preschool general knowledge.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="popup" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="popupName">
         <div class="popup-content">
-            <span id="closeBtn">✖</span>
-            <img id="popupImg" alt="Vehicle">
+            <button type="button" id="closeBtn" aria-label="Close vehicle popup">✖</button>
+            <img id="popupImg" src="" alt="Vehicle">
             <h2 id="popupName"></h2>
-            <p id="closeHint" class="close-hint" style="color: #888; font-size: 1rem; margin-top: 15px; font-weight: bold; background: #eee; padding: 5px 15px; border-radius: 20px; display: inline-block;">Tap anywhere to close</p>
+            <p id="popupSubLangs" class="popup-sub-langs"></p>
+            <p id="closeHint" class="close-hint">Tap anywhere to close</p>
         </div>
     </div>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
             <a href="aboutus.html" id="footerAbout">About Us</a> |
-            <a href="termsandconditions.html" id="footerTerms">Terms & Conditions</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
             <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
             <a href="contactus.html" id="footerContact">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="vehicles.js?v=1"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="vehicles.js?v=2.0"></script>
 </body>
 </html>
