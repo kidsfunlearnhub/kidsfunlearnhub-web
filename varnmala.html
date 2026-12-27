@@ -3,133 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Advanced SEO Meta Tags -->
-    <title>Learn Varnamala | Hindi & Marathi Alphabet | KidsFunLearnHub</title>
-    <meta name="title" content="Learn Varnamala | Hindi & Marathi Alphabet | KidsFunLearnHub">
-    <meta name="description" content="Learn the Hindi and Marathi Varnamala (Swar and Vyanjan)! Fun, interactive alphabet flashcards with images, sounds, and pronunciation for kids.">
-    <meta name="keywords" content="learn varnamala, hindi alphabet, marathi alphabet, swar and vyanjan, kids learning, KidsFunLearnHub, devanagari">
+
+    <title>Learn Hindi &amp; Marathi Varnamala (Swar &amp; Vyanjan Flashcards) | KidsFunLearnHub</title>
+    <meta name="title" content="Learn Hindi & Marathi Varnamala (Swar & Vyanjan Flashcards) | KidsFunLearnHub">
+    <meta name="description" content="Free interactive Hindi Varnamala and Marathi Mulakshare flashcards (13 Swar and 36 Vyanjan) for kids aged 2.5 to 6. Tap any letter to see picture words and hear clear native audio.">
     <meta name="author" content="KidsFunLearnHub">
-    
-    <link rel="canonical" href="https://kidsfunlearnhub.com/varnmala.html">
 
-    <!-- Open Graph / Social Media -->
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/varnmala">
+
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/varnmala.html">
-    <meta property="og:title" content="Learn Varnamala with KidsFunLearnHub">
-    <meta property="og:description" content="Interactive Swar and Vyanjan flashcards with fun vocabulary and sounds!">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/varnmala-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/varnmala">
+    <meta property="og:title" content="Learn Hindi & Marathi Varnamala (Swar & Vyanjan) | KidsFunLearnHub">
+    <meta property="og:description" content="Interactive Swar and Vyanjan audio flashcards with Hindi and Marathi picture vocabulary for Nursery, LKG, and UKG learners.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
-    <!-- Schema.org JSON-LD for SEO -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "EducationalApplication",
-      "name": "Interactive Varnamala Learning",
-      "url": "https://kidsfunlearnhub.com/varnmala.html",
-      "description": "An interactive tool for kids to learn the Devanagari script, divided into Swar (vowels) and Vyanjan (consonants) with audio support.",
+      "name": "Interactive Hindi & Marathi Varnamala Flashcards",
+      "url": "https://www.kidsfunlearnhub.com/varnmala",
+      "description": "Interactive audio-visual flashcards teaching Hindi Varnamala and Marathi Mulakshare divided into 13 Swar (vowels) and 36 Vyanjan (consonants).",
       "applicationCategory": "EducationalGame",
       "operatingSystem": "Any",
+      "inLanguage": ["en", "hi", "mr"],
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "toddlers and preschoolers"
       },
-      "publisher": { "@type": "Organization", "name": "KidsFunLearnHub", "url": "https://kidsfunlearnhub.com" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
     }
     </script>
 
-    <link rel="stylesheet" href="varnmala.css?v=1">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="varnmala.css?v=2.0">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Cursor Selector -->
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <!-- Floating Bubble Button for Parent Corner -->
-    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
         <h1 class="title" id="page-title">अ Learn Varnamala</h1>
-        
-        <!-- Breadcrumb Navigation -->
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" id="hubBtnNav" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <p class="page-subtitle" id="page-subtitle">Tap any Swar or Vyanjan card to see its picture word and hear clear Hindi or Marathi pronunciation</p>
+
+        <div class="control-bars">
+            <div class="lang-switcher" role="group" aria-label="Select Language">
+                <button type="button" class="lang-btn" data-lang="en">English</button>
+                <button type="button" class="lang-btn active" data-lang="hi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+            </div>
+            <div class="mode-switcher" role="group" aria-label="Select Swar or Vyanjan">
+                <button type="button" class="mode-btn active" data-mode="swar" id="tabSwar">स्वर (Swar – 13)</button>
+                <button type="button" class="mode-btn" data-mode="vyanjan" id="tabVyanjan">व्यंजन (Vyanjan – 36)</button>
+            </div>
+        </div>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal" id="learningHubNav">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="hubBtnNav">🎮 Activity Hub</a>
+            <a href="guides/" class="home-btn home-btn-purple" id="guidesBtnNav">📖 Parents Guides</a>
         </nav>
     </header>
 
-    <!-- TOP AD ZONE: AdSense Safe -->
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Top Banner Area]</span>
-        </div>
-    </div>
-
-    <!-- MAIN GRID CONTENT -->
     <main class="page-wrapper">
-        <div id="varnamalaGrid" class="container grid" role="list"></div>
+        <div id="varnamalaGrid" class="container grid swar-layout" role="list" aria-label="Varnamala Flashcards"></div>
 
-        <!-- Toggle Controls (Swar / Vyanjan) -->
         <div class="card-nav">
-            <button id="toggleBtn" class="action-btn">➡ Show Vyanjan</button>
+            <button type="button" id="toggleBtn" class="action-btn">➡ Show Vyanjan (क – ज्ञ)</button>
         </div>
 
-        <!-- BOTTOM NAVIGATION BUTTONS -->
-        <nav class="bottom-nav">
+        <nav class="bottom-nav" aria-label="Related Varnamala Modules">
             <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-            <a href="varnmalatrace.html" class="home-btn" id="traceBtn" style="background:#4caf50;">Varnamala Tracing</a>
-            <a href="activityhub.html?topic=hindi" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Varnamala Activities</a>
+            <a href="varnmalatrace.html" class="home-btn" id="traceBtn" style="background:#4caf50;">✏️ Varnamala Tracing</a>
+            <a href="activityhub.html?topic=hindi" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 Varnamala Activities</a>
         </nav>
+
+        <!-- Always-Visible Editorial Guide, Complete Swar & Vyanjan Chart & FAQs -->
+        <section class="seo-description-container" id="seoText">
+            <h2>Learn Hindi Varnamala &amp; Marathi Mulakshare With Audio Flashcards (Ages 2.5 – 6)</h2>
+            <p>Our <strong>Interactive Varnamala Zone</strong> introduces Playgroup, Nursery, LKG, and UKG learners to all <strong>13 Swar (vowels)</strong> and <strong>36 Vyanjan (consonants)</strong> of the Devanagari script. Tap any tile to open a distraction-free dual-image popup connecting the letter to a familiar regional word—switch instantly between <strong>हिंदी (Hindi)</strong> and <strong>मराठी (Marathi)</strong> vocabulary and pronunciation above.</p>
+
+            <h3>Complete Swar &amp; Vyanjan Reference Chart (Hindi vs. Marathi Words)</h3>
+            <div class="table-scroll">
+                <table class="varna-ref-table">
+                    <thead>
+                        <tr>
+                            <th>Group</th>
+                            <th>Letters</th>
+                            <th>हिंदी शब्द (Hindi Examples)</th>
+                            <th>मराठी शब्द (Marathi Examples)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>स्वर (Swar 1–7)</strong></td><td>अ, आ, इ, ई, उ, ऊ, ऋ</td><td>अनार, आम, इमली, ईख, उल्लू, ऊन, ऋषि</td><td>अननस, आई, इमारत, इडलिंबू, उखळ, ऊस, ऋषी</td></tr>
+                        <tr><td><strong>स्वर (Swar 8–13)</strong></td><td>ए, ऐ, ओ, औ, अं, अः</td><td>एड़ी, ऐनक, ओखली, औरत, अंगूर, प्रातः</td><td>एक, ऐरण, ओझेवाला, औषध, अंजीर, स्वतः</td></tr>
+                        <tr><td><strong>क-वर्ग</strong></td><td>क, ख, ग, घ, ङ</td><td>कबूतर, खरगोश, गमला, घर, ङ</td><td>कमळ, खडू, गणपती, घर, ङ</td></tr>
+                        <tr><td><strong>च-वर्ग</strong></td><td>च, छ, ज, झ, ञ</td><td>चम्मच, छतरी, जग, झंडा, ञ</td><td>चमचा, छत्री, जहाज, झेंडा, ञ</td></tr>
+                        <tr><td><strong>ट-वर्ग</strong></td><td>ट, ठ, ड, ढ, ण</td><td>टमाटर, ठठेरा, डमरू, ढक्कन, बाण</td><td>टरबूज, ठसा, डबा, ढग, बाण</td></tr>
+                        <tr><td><strong>त-वर्ग</strong></td><td>त, थ, द, ध, न</td><td>तरबूज, थर्मस, दवात, धनुष, नल</td><td>तलवार, थवा, दप्तर, धनुष्य, नळ</td></tr>
+                        <tr><td><strong>प-वर्ग</strong></td><td>प, फ, ब, भ, म</td><td>पतंग, फल, बस, भालू, मछली</td><td>पतंग, फणस, बदक, भटजी, मगर</td></tr>
+                        <tr><td><strong>अंतःस्थ व ऊष्म</strong></td><td>य, र, ल, व, श, ष, स, ह</td><td>यज्ञ, रथ, लट्टू, वन, शलगम, षट्कोण, सेब, हाथी</td><td>यज्ञ, रथ, लसूण, वजन, शहामृग, षटकोन, ससा, हत्ती</td></tr>
+                        <tr><td><strong>संयुक्त व्यंजन</strong></td><td>क्ष, त्र, ज्ञ</td><td>क्षत्रिय, त्रिशूल, ज्ञानी</td><td>क्षत्रिय, त्रिशूळ, ज्ञानी</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Pair Flashcards With Guided Tracing &amp; Step-by-Step Parenting Guides</h3>
+            <p>Start with <strong>Swar (अ – अः)</strong> in Nursery before moving row-by-row through the 5 Vyanjan families in LKG and UKG. For practical home tips like the 5-Varga mirror game and confusing letter pairs, read our <a href="guides/hindi-varnamala-for-kids.html">Hindi Varnamala Teaching Guide</a> and <a href="guides/marathi-mulakshare-for-kids.html">Marathi Mulakshare Teaching Guide</a>. Practice stroke order on <a href="varnmalatrace.html">Varnamala Tracing</a>, play <a href="findvarnmala.html">Find The Varnamala</a>, or print A4 sheets from our <a href="worksheetsfree.html">Free Printable Worksheets</a> and <a href="worksheets.html">Color &amp; Eco Master Bundles</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="varna-faq-list">
+                <div class="varna-faq-item">
+                    <h4>Why do Hindi and Marathi use different picture words for the same Devanagari letters?</h4>
+                    <p>While both languages share Devanagari letters, Indian textbooks use culturally familiar words for each language—such as <strong>अ - अनार</strong> in Hindi and <strong>अ - अननस</strong> in Marathi, or <strong>क - कबूतर</strong> vs. <strong>क - कमळ</strong>. Switching the language bar above updates both picture cards and voice audio automatically.</p>
+                </div>
+                <div class="varna-faq-item">
+                    <h4>How many letters should a preschooler learn in one week?</h4>
+                    <p>Introduce just <strong>2 or 3 new letters per week</strong> using audio recognition first, then reinforce each letter with 5 minutes of tracing on paper or our <a href="varnmalatrace.html">interactive tracing board</a>.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- SEO Friendly Introduction Box -->
-    <section class="seo-description-container" id="seoText">
-                <!-- JavaScript will inject the multilingual accordion here -->
-            </section>
-
-    <!-- BOTTOM AD ZONE -->
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Bottom Banner Area]</span>
+    <div id="popup" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="popupName">
+        <div class="popup-card">
+            <div class="popup-images">
+                <img id="popupImgLetter" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Varnamala Letter">
+                <span class="plus-sign" id="popupPlusSign" aria-hidden="true">➕</span>
+                <img id="popupImgWord" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Varnamala Word">
+            </div>
+            <h2 id="popupName"></h2>
+            <p id="popupSubLangs" class="popup-sub-langs"></p>
+            <button type="button" class="close-btn" id="closePopupBtn">Close ✖</button>
         </div>
-    </div>
-
-    <!-- POPUP OVERLAY -->
-    <div id="popup" class="popup hidden" role="dialog" aria-modal="true">
-      <div class="popup-card">
-        <div class="popup-images">
-            <img id="popupImgLetter" alt="Varnamala Letter">
-            <span class="plus-sign">➕</span>
-            <img id="popupImgWord" alt="Varnamala Word">
-        </div>
-        <h2 id="popupName"></h2>
-        <button class="close-btn" id="closePopupBtn">Close ✖</button>
-      </div>
     </div>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
-           <a href="aboutus.html" id="footerAbout">About Us</a> |
-            <a href="termsandconditions.html" id="footerTerms">Terms & Conditions</a> |
+            <a href="aboutus.html" id="footerAbout">About Us</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
             <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
             <a href="contactus.html" id="footerContact">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="varnmala.js?v=1.2"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="varnmala.js?v=2.0"></script>
 </body>
 </html>
