@@ -80,6 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
         numberImages[i] = availableImages[(i - 1) % availableImages.length];
     }
 
+    // DOM References
     const grid = document.getElementById("numbersGrid");
     const overlay = document.getElementById("counterOverlay");
     const square = document.getElementById("counterSquare");
@@ -94,12 +95,206 @@ document.addEventListener("DOMContentLoaded", () => {
     const guidesBtnNav = document.getElementById("guidesBtnNav");
     const langButtons = document.querySelectorAll(".lang-btn");
 
-    const soundCache = {};
-    let activeAudio = null;
-    let countInterval = null;
     let currentPage = 0;
     const PAGE_SIZE = 20;
+    let activeSessionId = 0;
 
+    // =========================================================
+    // RELIABLE MOBILE AUDIO ENGINE (Web Audio API + Fallback)
+    // =========================================================
+    const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+    const useWebAudio = Boolean(AudioCtxClass) && window.location.protocol !== "file:";
+    let audioCtx = null;
+    let activeSource = null;
+
+    const bufferCache = {};     // "en_1" -> AudioBuffer | null (404)
+    const inflightLoads = {};   // "en_1" -> Promise<AudioBuffer | null>
+    const fallbackAudio = new Audio();
+    fallbackAudio.preload = "auto";
+
+    function getAudioUrl(lang, num) {
+        return `sounds/${lang}/numbers/${num}.mp3`;
+    }
+
+    // Must be called synchronously inside a user click/keydown gesture
+    function unlockAudio() {
+        if (useWebAudio) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new AudioCtxClass();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume().catch(() => {});
+                }
+                // Play a 1-sample silent buffer to permanently unlock iOS/Android Web Audio
+                const silentBuffer = audioCtx.createBuffer(1, 1, 22050);
+                const silentSource = audioCtx.createBufferSource();
+                silentSource.buffer = silentBuffer;
+                silentSource.connect(audioCtx.destination);
+                silentSource.start(0);
+            } catch (e) {
+                // Ignore unlock edge cases
+            }
+        }
+    }
+
+    function stopActiveAudio() {
+        if (activeSource) {
+            try {
+                activeSource.onended = null;
+                activeSource.stop();
+                activeSource.disconnect();
+            } catch (e) {}
+            activeSource = null;
+        }
+        try {
+            fallbackAudio.onended = null;
+            fallbackAudio.onerror = null;
+            fallbackAudio.pause();
+            fallbackAudio.currentTime = 0;
+        } catch (e) {}
+    }
+
+    function loadAudioBuffer(lang, num) {
+        const key = `${lang}_${num}`;
+        if (key in bufferCache) {
+            return Promise.resolve(bufferCache[key]);
+        }
+        if (inflightLoads[key]) {
+            return inflightLoads[key];
+        }
+
+        const url = getAudioUrl(lang, num);
+        const promise = (async () => {
+            try {
+                const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+                const timeoutId = controller ? setTimeout(() => controller.abort(), 3500) : null;
+
+                const response = await fetch(url, controller ? { signal: controller.signal } : undefined);
+                if (timeoutId) clearTimeout(timeoutId);
+
+                if (!response.ok) {
+                    console.warn("Counting audio missing (404):", url);
+                    bufferCache[key] = null;
+                    return null;
+                }
+
+                const arrayBuffer = await response.arrayBuffer();
+                if (!audioCtx) return null;
+
+                const decoded = await new Promise((resolve, reject) => {
+                    const p = audioCtx.decodeAudioData(arrayBuffer, resolve, reject);
+                    if (p && typeof p.then === "function") {
+                        p.then(resolve).catch(reject);
+                    }
+                });
+
+                bufferCache[key] = decoded;
+                return decoded;
+            } catch (err) {
+                // Do not permanently cache transient network/timeout errors
+                return null;
+            } finally {
+                delete inflightLoads[key];
+            }
+        })();
+
+        inflightLoads[key] = promise;
+        return promise;
+    }
+
+    function prefetchRange(lang, startNum, endNum) {
+        if (!useWebAudio || !audioCtx) return;
+        for (let n = startNum; n <= endNum; n++) {
+            loadAudioBuffer(lang, n);
+        }
+    }
+
+    function playBufferAndWait(buffer, sessionId) {
+        return new Promise((resolve) => {
+            if (sessionId !== activeSessionId || !audioCtx || !buffer) {
+                return resolve();
+            }
+
+            stopActiveAudio();
+
+            const source = audioCtx.createBufferSource();
+            source.buffer = buffer;
+            source.connect(audioCtx.destination);
+            activeSource = source;
+
+            const durationMs = Math.round(buffer.duration * 1000);
+            let settled = false;
+            const finish = () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(safetyTimer);
+                if (activeSource === source) activeSource = null;
+                resolve();
+            };
+
+            const safetyTimer = setTimeout(finish, Math.max(durationMs + 450, 900));
+            source.onended = finish;
+
+            try {
+                source.start(0);
+            } catch (e) {
+                finish();
+            }
+        });
+    }
+
+    function playFallbackAndWait(url, sessionId) {
+        return new Promise((resolve) => {
+            if (sessionId !== activeSessionId) return resolve();
+
+            stopActiveAudio();
+
+            let settled = false;
+            const finish = () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(safetyTimer);
+                fallbackAudio.onended = null;
+                fallbackAudio.onerror = null;
+                resolve();
+            };
+
+            const safetyTimer = setTimeout(finish, 2500);
+            fallbackAudio.onended = finish;
+            fallbackAudio.onerror = () => {
+                console.warn("Fallback audio error:", url);
+                finish();
+            };
+
+            try {
+                fallbackAudio.src = url;
+                fallbackAudio.currentTime = 0;
+                const playPromise = fallbackAudio.play();
+                if (playPromise && typeof playPromise.catch === "function") {
+                    playPromise.catch(() => {
+                        clearTimeout(safetyTimer);
+                        setTimeout(finish, 500);
+                    });
+                }
+            } catch (e) {
+                clearTimeout(safetyTimer);
+                setTimeout(finish, 500);
+            }
+        });
+    }
+
+    function waitMs(ms, sessionId) {
+        return new Promise((resolve) => {
+            setTimeout(() => {
+                resolve(sessionId === activeSessionId);
+            }, ms);
+        });
+    }
+
+    // =========================================================
+    // UI HELPERS & GRID RENDERING
+    // =========================================================
     function getLocalDigit(num) {
         if (currentLang === "hi" || currentLang === "mr") {
             const devanagariDigits = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
@@ -108,18 +303,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return String(num);
     }
 
-    function playCountAudio(num) {
-        if (activeAudio) {
-            activeAudio.pause();
-            activeAudio.currentTime = 0;
-        }
-        const key = `${currentLang}_${num}`;
-        if (!soundCache[key]) {
-            soundCache[key] = new Audio(`sounds/${currentLang}/numbers/${num}.mp3`);
-        }
-        activeAudio = soundCache[key];
-        activeAudio.currentTime = 0;
-        activeAudio.play().catch(() => {});
+    function randomGradient() {
+        return `linear-gradient(135deg, hsl(${Math.random() * 360}, 85%, 55%), hsl(${Math.random() * 360}, 85%, 45%))`;
     }
 
     function renderGrid() {
@@ -152,6 +337,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function applyLanguage(lang) {
+        activeSessionId++;
+        stopActiveAudio();
+
         currentLang = ["en", "hi", "mr"].includes(lang) ? lang : "en";
         try {
             localStorage.setItem("mySecretLanguage", currentLang);
@@ -180,59 +368,108 @@ document.addEventListener("DOMContentLoaded", () => {
         renderGrid();
     }
 
-    function randomGradient() {
-        return `linear-gradient(135deg, hsl(${Math.random() * 360}, 85%, 55%), hsl(${Math.random() * 360}, 85%, 45%))`;
-    }
+    // =========================================================
+    // SEQUENTIAL COUNTING LOOP (ZERO DROPPED SOUNDS)
+    // =========================================================
+    async function startCounting(finalNumber) {
+        // 1. Unlock audio synchronously inside click gesture
+        unlockAudio();
+        stopActiveAudio();
 
-    function startCounting(finalNumber) {
-        clearInterval(countInterval);
-        if (activeAudio) {
-            activeAudio.pause();
-            activeAudio.currentTime = 0;
-        }
+        const sessionId = ++activeSessionId;
+        const lang = currentLang;
+        const imgSrc = numberImages[finalNumber];
 
-        let count = 0;
+        // Warm up the counting object image once so pops never flicker
+        const preloadImg = new Image();
+        preloadImg.src = imgSrc;
+
+        // Reset and show overlay immediately
         counterValue.textContent = getLocalDigit(0);
         imageContainer.innerHTML = "";
         popupName.textContent = "";
-
         overlay.classList.remove("hidden");
 
-        countInterval = setInterval(() => {
-            count++;
+        // Start prefetching first 6 audio clips in parallel
+        prefetchRange(lang, 1, Math.min(finalNumber, 6));
+
+        for (let count = 1; count <= finalNumber; count++) {
+            if (sessionId !== activeSessionId) return;
+
+            // Keep 5 upcoming numbers prefetched ahead of current count
+            prefetchRange(lang, count + 1, Math.min(finalNumber, count + 5));
+
+            let buffer = null;
+            if (useWebAudio) {
+                buffer = await loadAudioBuffer(lang, count);
+                if (sessionId !== activeSessionId) return;
+                if (audioCtx && audioCtx.state === "suspended") {
+                    await audioCtx.resume().catch(() => {});
+                }
+            }
+
+            // Update visuals in exact sync with audio start
             counterValue.textContent = getLocalDigit(count);
-            playCountAudio(count);
             circle.style.background = randomGradient();
 
             const img = document.createElement("img");
-            img.src = numberImages[finalNumber];
+            img.src = imgSrc;
             img.alt = "";
             img.className = "countImg";
             imageContainer.appendChild(img);
 
-            if (count === finalNumber) {
-                clearInterval(countInterval);
-                popupName.textContent = numbersDict[finalNumber][currentLang];
-                if (typeof confetti === "function") {
-                    confetti({ particleCount: 140, spread: 95, origin: { y: 0.6 }, disableForReducedMotion: true });
+            // Auto-scroll overlay smoothly for larger counts (20-40)
+            if (square && square.scrollHeight > square.clientHeight) {
+                square.scrollTop = square.scrollHeight;
+            }
+
+            const stepStart = performance.now();
+
+            if (useWebAudio && buffer) {
+                await playBufferAndWait(buffer, sessionId);
+            } else if (!useWebAudio) {
+                await playFallbackAndWait(getAudioUrl(lang, count), sessionId);
+            } else {
+                // If Web Audio failed to decode a specific clip, try fallback audio once
+                const key = `${lang}_${count}`;
+                if (bufferCache[key] !== null) {
+                    await playFallbackAndWait(getAudioUrl(lang, count), sessionId);
+                } else {
+                    await waitMs(480, sessionId);
                 }
             }
-        }, 600);
+
+            if (sessionId !== activeSessionId) return;
+
+            // Ensure smooth rhythm: minimum 560ms per step + 160ms clean gap
+            const elapsed = performance.now() - stepStart;
+            const remainingGap = Math.max(160, 560 - elapsed);
+            if (count < finalNumber) {
+                await waitMs(remainingGap, sessionId);
+            }
+        }
+
+        if (sessionId !== activeSessionId) return;
+
+        popupName.textContent = numbersDict[finalNumber][lang];
+        if (typeof confetti === "function") {
+            confetti({ particleCount: 140, spread: 95, origin: { y: 0.6 }, disableForReducedMotion: true });
+        }
     }
 
     function closeOverlay() {
-        clearInterval(countInterval);
-        if (activeAudio) {
-            activeAudio.pause();
-            activeAudio.currentTime = 0;
-        }
+        activeSessionId++;
+        stopActiveAudio();
         overlay.classList.add("hidden");
         setTimeout(() => {
-            imageContainer.innerHTML = "";
-            popupName.textContent = "";
-        }, 250);
+            if (overlay.classList.contains("hidden")) {
+                imageContainer.innerHTML = "";
+                popupName.textContent = "";
+            }
+        }, 220);
     }
 
+    // Event Bindings
     langButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
             if (btn.dataset.lang !== currentLang) applyLanguage(btn.dataset.lang);
