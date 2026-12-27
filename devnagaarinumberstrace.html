@@ -3,109 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Devanagari Numbers Tracing | Learn १ to ४० | KidsFunLearnHub</title>
-    <meta name="title" content="Devanagari Numbers Tracing | Learn १ to ४० | KidsFunLearnHub">
-    <meta name="description" content="Interactive Devanagari numbers tracing for kids! Learn how to write Hindi and Marathi numbers १ to ४० with guided animations and sounds.">
-    <meta name="keywords" content="devanagari numbers tracing, learn hindi numbers, marathi numbers, १ to ४०, kids math games, KidsFunLearnHub, preschool math">
+
+    <title>Devanagari Numbers Tracing (१ to ४०) | Hindi &amp; Marathi | KidsFunLearnHub</title>
+    <meta name="title" content="Devanagari Numbers Tracing (१ to ४०) | Hindi & Marathi | KidsFunLearnHub">
+    <meta name="description" content="Free interactive Devanagari numbers tracing from १ to ४० for kids aged 3 to 6. Watch the guided pencil trace Hindi and Marathi numbers stroke-by-stroke with clear native audio.">
     <meta name="author" content="KidsFunLearnHub">
-    
-    <link rel="canonical" href="https://kidsfunlearnhub.com/devnagaarinumberstrace.html">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/devnagaarinumberstrace">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/devnagaarinumberstrace.html">
-    <meta property="og:title" content="Learn to Write Hindi & Marathi Numbers with KidsFunLearnHub">
-    <meta property="og:description" content="Watch the magical pencil trace the Devanagari numbers १ to ४०, then try it yourself!">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/devnagari-trace-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/devnagaarinumberstrace">
+    <meta property="og:title" content="Interactive Devanagari Numbers Tracing (१–४०) | KidsFunLearnHub">
+    <meta property="og:description" content="Watch the guided pencil trace Hindi and Marathi numerals १ to ४० stroke-by-stroke with native audio—free preschool handwriting practice.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "EducationalApplication",
-      "name": "Interactive Devanagari Numbers Tracing",
-      "url": "https://kidsfunlearnhub.com/devnagaarinumberstrace.html",
-      "description": "An interactive writing tool that visually guides toddlers on how to write Hindi and Marathi numbers (१ to ४०) stroke-by-stroke.",
+      "name": "Interactive Devanagari Numbers Tracing (१ to ४०)",
+      "url": "https://www.kidsfunlearnhub.com/devnagaarinumberstrace",
+      "description": "An interactive visual writing tool guiding toddlers and preschoolers on how to write Hindi and Marathi Devanagari numerals १ through ४० stroke-by-stroke with audio.",
       "applicationCategory": "EducationalGame",
       "operatingSystem": "Any",
+      "inLanguage": ["en", "hi", "mr"],
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "toddlers and preschoolers"
       },
-      "publisher": { "@type": "Organization", "name": "KidsFunLearnHub", "url": "https://kidsfunlearnhub.com" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
     }
     </script>
 
-    <link rel="stylesheet" href="devnagaarinumberstrace.css?v=4">
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="numbers.css?v=4.0">
+    <link rel="stylesheet" href="devnagaarinumberstrace.css?v=5.0">
 </head>
 
-<body>
+<body class="page-trace page-devnagari-trace">
 
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
-        <h1 class="title" id="page-title">🔢 Devanagari Numbers Tracing</h1>
-        
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" id="hubBtnNav" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <h1 class="title" id="page-title">✏️ Devanagari Numbers Tracing (१–४०)</h1>
+        <p class="page-subtitle" id="page-subtitle">Tap any Hindi or Marathi number below to watch the guided pencil trace every curve with audio</p>
+
+        <div class="lang-switcher" role="group" aria-label="Select Language">
+            <button type="button" class="lang-btn" data-lang="en">English</button>
+            <button type="button" class="lang-btn active" data-lang="hi">हिंदी</button>
+            <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+        </div>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal" id="learningHubNav">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="hubBtnNav">🎮 Activity Hub</a>
+            <a href="numberstrace.html" class="home-btn home-btn-purple" id="englishTraceNav">✍️ English 1–40</a>
         </nav>
     </header>
 
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Top Banner Area]</span>
-        </div>
-    </div>
-
     <main class="page-wrapper">
-        
-        <div id="number-grid" class="grid-container" role="list"></div>
+
+        <div id="number-grid" class="grid-container" role="list" aria-label="Devanagari Numbers Tracing 1 to 40"></div>
 
         <div class="pagination-container">
-            <button id="btn-prev" class="page-btn" style="display: none;">⬅️ Show १ to २०</button>
-            <button id="btn-next" class="page-btn">Show २१ to ४० ➡️</button>
+            <button type="button" id="btn-prev" class="page-btn" style="display: none;">⬅️ Show १ to २०</button>
+            <button type="button" id="btn-next" class="page-btn">Show २१ to ४० ➡️</button>
         </div>
 
-        <nav class="bottom-nav">
+        <nav class="bottom-nav" aria-label="Related Number Modules">
             <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-            <a href="numbers.html" class="home-btn" id="learnBtn" style="background:#4caf50;">Learn Numbers</a>
-            <a href="activityhub.html?topic=numbers" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Numbers Activities</a>
+            <a href="numbers.html" class="home-btn" id="learnBtn" style="background:#4caf50;">🔢 Learn Numbers</a>
+            <a href="numberscount.html" class="home-btn" id="countBtn" style="background:#00897b;">🖐️ Count १–४०</a>
+            <a href="activityhub.html?topic=numbers" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 Numbers Activities</a>
         </nav>
+
+        <!-- Always-Visible Editorial Guide, Devanagari Digit Chart & FAQs -->
+        <section class="seo-description-container" id="seoText">
+            <h2>Learn to Write Hindi &amp; Marathi Devanagari Numbers (१ to ४०)</h2>
+            <p>Our <strong>Devanagari Numbers Tracing Zone</strong> helps Nursery, LKG, UKG, and Grade 1 students master the graceful curves of Hindi and Marathi numerals from <strong>१ (1) to ४० (40)</strong>. Tap any tile above to zoom in, hear native Hindi or Marathi pronunciation, and follow our animated pencil stroke by stroke.</p>
+
+            <h3>Devanagari Digits ० to ९ Quick Reference Chart</h3>
+            <p>Once a child learns these 10 core Devanagari shapes, writing double-digit numbers from १० to ४० becomes easy:</p>
+            <div class="table-scroll">
+                <table class="num-ref-table">
+                    <thead>
+                        <tr>
+                            <th>Devanagari</th>
+                            <th>English</th>
+                            <th>हिंदी (Hindi)</th>
+                            <th>मराठी (Marathi)</th>
+                            <th>Visual Shape Tip for Kids</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>०</strong></td><td>0 (Zero)</td><td>शून्य</td><td>शून्य</td><td>Simple round circle like an egg or bangle</td></tr>
+                        <tr><td><strong>१</strong></td><td>1 (One)</td><td>एक</td><td>एक</td><td>Small top loop sliding down to the right</td></tr>
+                        <tr><td><strong>२</strong></td><td>2 (Two)</td><td>दो</td><td>दोन</td><td>Top curve with a tiny loop and tail going down</td></tr>
+                        <tr><td><strong>३</strong></td><td>3 (Three)</td><td>तीन</td><td>तीन</td><td>Two stacked curves like '3' plus a bottom loop tail</td></tr>
+                        <tr><td><strong>४</strong></td><td>4 (Four)</td><td>चार</td><td>चार</td><td>Crossed ribbon loop—start top-left, sweep down and up</td></tr>
+                        <tr><td><strong>५</strong></td><td>5 (Five)</td><td>पांच</td><td>पाच</td><td>Bowl-like curve on the left with a downward tail</td></tr>
+                        <tr><td><strong>६</strong></td><td>6 (Six)</td><td>छह</td><td>सहा</td><td>Mirror image of ३ (two left curves) with bottom tail</td></tr>
+                        <tr><td><strong>७</strong></td><td>7 (Seven)</td><td>सात</td><td>सात</td><td>Big U-cup curving inward into a small round loop</td></tr>
+                        <tr><td><strong>८</strong></td><td>8 (Eight)</td><td>आठ</td><td>आठ</td><td>Single sweeping curved arch opening toward bottom-right</td></tr>
+                        <tr><td><strong>९</strong></td><td>9 (Nine)</td><td>नौ</td><td>नऊ</td><td>Small top loop flowing down into a vertical tail</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Connect Digital Tracing With Varnamala &amp; Paper Practice</h3>
+            <p>Devanagari numerals share the same loop-and-curve hand control used in Hindi and Marathi alphabets. Pair 5 minutes of numeral tracing here with <a href="varnmalatrace.html">Varnamala Tracing</a>, <a href="numbers.html">Numbers Flashcards (१–४०)</a>, and <a href="numberscount.html">Interactive Counting</a>. For step-by-step home routines, read our <a href="guides/hindi-varnamala-for-kids.html">Hindi Varnamala Guide</a> and <a href="guides/marathi-mulakshare-for-kids.html">Marathi Mulakshare Guide</a>, or print A4 practice sheets from <a href="worksheetsfree.html">Free Printable Worksheets</a> and <a href="worksheets.html">Color &amp; Eco Bundles</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="num-faq-list">
+                <div class="num-faq-item">
+                    <h4>Are Hindi and Marathi Devanagari number shapes the same?</h4>
+                    <p>Yes—both languages use the same core Devanagari script digits (<strong>०, १, २, ३, ४, ५, ६, ७, ८, ९</strong>), while pronunciation differs for several numbers (such as <em>दोन, पाच, सहा, अकरा, वीस</em> in Marathi vs. <em>दो, पांच, छह, ग्यारह, बीस</em> in Hindi). Use the language bar above to switch audio anytime.</p>
+                </div>
+                <div class="num-faq-item">
+                    <h4>Which numbers confuse beginners most in Devanagari?</h4>
+                    <p>Children most often mix up <strong>३ (3)</strong> and <strong>६ (6)</strong> because they face opposite directions, and <strong>१ (1)</strong> with <strong>९ (9)</strong>. Practice those pairs slowly using the zoomed pencil animation before moving to paper.</p>
+                </div>
+            </div>
+        </section>
+
     </main>
-
-    <section class="seo-description-container" id="seoText">
-                <!-- JavaScript will inject the multilingual accordion here -->
-            </section>
-
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Bottom Banner Area]</span>
-        </div>
-    </div>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
             <a href="aboutus.html" id="footerAbout">About Us</a> |
-            <a href="termsandconditions.html" id="footerTerms">Terms & Conditions</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
             <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
             <a href="contactus.html" id="footerContact">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="devnagaarinumberstrace.js?v=4.2"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="devnagaarinumberstrace.js?v=5.0"></script>
 </body>
 </html>
