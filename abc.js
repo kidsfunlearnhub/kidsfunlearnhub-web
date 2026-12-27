@@ -1,6 +1,8 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+    const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
     let currentLang = "en";
     try {
         currentLang = localStorage.getItem("mySecretLanguage") || "en";
@@ -67,7 +69,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const PAGE_SIZE = 14;
     const totalPages = Math.ceil(letters.length / PAGE_SIZE);
     let currentPage = 0;
+    let activePopupId = 0;
+    let preloadSessionId = 0;
 
+    // DOM Elements
     const grid = document.getElementById("abcGrid");
     const popup = document.getElementById("popup");
     const popupImgLetter = document.getElementById("popupImgLetter");
@@ -80,9 +85,121 @@ document.addEventListener("DOMContentLoaded", () => {
     const guidesBtnNav = document.getElementById("guidesBtnNav");
     const langButtons = document.querySelectorAll(".lang-btn");
 
+    // =========================================================
+    // SMART IMAGE DECODING CACHE (ZERO STALE FLASH + FAST POPUP)
+    // =========================================================
+    const imageCache = {}; // url -> { ready: boolean, img: Image, promise: Promise }
     const soundCache = {};
     let activeAudio = null;
 
+    function getLetterSrc(name) {
+        return `images/abc/letters/${name}.webp`;
+    }
+
+    function getWordSrc(name) {
+        return `images/abc/words/${name}.webp`;
+    }
+
+    function preloadImage(url) {
+        if (imageCache[url]) {
+            return imageCache[url].promise;
+        }
+
+        const entry = { ready: false, img: new Image(), promise: null };
+        entry.img.decoding = "async";
+
+        entry.promise = new Promise((resolve) => {
+            const markReady = () => {
+                entry.ready = true;
+                resolve(true);
+            };
+            const markFail = () => {
+                delete imageCache[url];
+                resolve(false);
+            };
+
+            entry.img.onload = () => {
+                if (typeof entry.img.decode === "function") {
+                    entry.img.decode().then(markReady).catch(markReady);
+                } else {
+                    markReady();
+                }
+            };
+            entry.img.onerror = markFail;
+            entry.img.src = url;
+
+            if (entry.img.complete && entry.img.naturalWidth > 0) {
+                if (typeof entry.img.decode === "function") {
+                    entry.img.decode().then(markReady).catch(markReady);
+                } else {
+                    markReady();
+                }
+            }
+        });
+
+        imageCache[url] = entry;
+        return entry.promise;
+    }
+
+    // Silently preload only the visible page's word images in small batches
+    function preloadPageWordImages(pageLetters) {
+        const token = ++preloadSessionId;
+        const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 250));
+
+        schedule(async () => {
+            const BATCH_SIZE = 4;
+            for (let i = 0; i < pageLetters.length; i += BATCH_SIZE) {
+                if (token !== preloadSessionId) return;
+                const batch = pageLetters.slice(i, i + BATCH_SIZE);
+                await Promise.all(
+                    batch.map((name) => Promise.all([preloadImage(getLetterSrc(name)), preloadImage(getWordSrc(name))]))
+                );
+            }
+        });
+    }
+
+    // Pre-warm a single card on touchstart / hover for instant response
+    function warmCardAssets(name) {
+        preloadImage(getLetterSrc(name));
+        preloadImage(getWordSrc(name));
+
+        const key = `${currentLang}_${name}`;
+        if (!soundCache[key]) {
+            const audio = new Audio(`sounds/${currentLang}/abc/${name}.mp3`);
+            audio.preload = "auto";
+            soundCache[key] = audio;
+        }
+    }
+
+    function setPopupImageClean(imgEl, url, altText, popupToken) {
+        if (!imgEl) return;
+
+        // Instant path: already decoded in RAM -> zero flash, zero delay
+        if (imageCache[url] && imageCache[url].ready) {
+            imgEl.classList.remove("is-loading");
+            imgEl.alt = altText;
+            imgEl.src = url;
+            return;
+        }
+
+        // Fallback path (if user tapped before background preload finished):
+        // Immediately wipe previous image so old character NEVER flashes
+        imgEl.src = BLANK_IMG;
+        imgEl.alt = altText;
+        imgEl.classList.add("is-loading");
+
+        preloadImage(url).then((ok) => {
+            if (popupToken !== activePopupId) return;
+            if (ok) {
+                imgEl.src = url;
+            }
+            imgEl.classList.remove("is-loading");
+        });
+    }
+
+    // =========================================================
+    // AUDIO ENGINE
+    // =========================================================
     function playLetterAudio(name) {
         if (activeAudio) {
             activeAudio.pause();
@@ -106,6 +223,9 @@ document.addEventListener("DOMContentLoaded", () => {
         activeAudio.play().catch(() => {});
     }
 
+    // =========================================================
+    // GRID & LANGUAGE RENDERING
+    // =========================================================
     function updatePaginationUI() {
         const isSecond = currentPage === 1;
         if (pageIndicator) {
@@ -134,8 +254,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const start = currentPage * PAGE_SIZE;
         const end = start + PAGE_SIZE;
+        const pageLetters = letters.slice(start, end);
 
-        letters.slice(start, end).forEach((name) => {
+        pageLetters.forEach((name) => {
             const card = document.createElement("div");
             card.className = "card";
             card.setAttribute("role", "button");
@@ -143,10 +264,12 @@ document.addEventListener("DOMContentLoaded", () => {
             card.setAttribute("aria-label", `Learn letter ${name.toUpperCase()} (${abcDict[name].en})`);
 
             card.innerHTML = `
-                <img src="images/abc/letters/${name}.webp" alt="${name.toUpperCase()}" loading="lazy">
+                <img src="${getLetterSrc(name)}" alt="${name.toUpperCase()}" decoding="async">
                 <p class="big-text bouncing">${name}</p>
             `;
 
+            card.addEventListener("pointerenter", () => warmCardAssets(name), { passive: true });
+            card.addEventListener("touchstart", () => warmCardAssets(name), { passive: true });
             card.addEventListener("click", () => showLetter(name));
             card.addEventListener("keydown", (e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -158,6 +281,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         updatePaginationUI();
+        preloadPageWordImages(pageLetters);
     }
 
     function applyLanguage(lang) {
@@ -186,18 +310,15 @@ document.addEventListener("DOMContentLoaded", () => {
         loadPage();
     }
 
+    // =========================================================
+    // POPUP DISPLAY & CLEAN CLOSE
+    // =========================================================
     function showLetter(name) {
         const entry = abcDict[name];
         if (!entry) return;
 
-        if (popupImgLetter) {
-            popupImgLetter.src = `images/abc/letters/${name}.webp`;
-            popupImgLetter.alt = `Letter ${name.toUpperCase()}`;
-        }
-        if (popupImgWord) {
-            popupImgWord.src = `images/abc/words/${name}.webp`;
-            popupImgWord.alt = entry.en;
-        }
+        const popupToken = ++activePopupId;
+
         if (popupName) popupName.textContent = entry[currentLang];
 
         if (popupSubLangs) {
@@ -208,6 +329,10 @@ document.addEventListener("DOMContentLoaded", () => {
             popupSubLangs.textContent = others.join(" • ");
         }
 
+        // Swap images cleanly before revealing popup (never shows earlier letter)
+        setPopupImageClean(popupImgLetter, getLetterSrc(name), `Letter ${name.toUpperCase()}`, popupToken);
+        setPopupImageClean(popupImgWord, getWordSrc(name), entry.en, popupToken);
+
         if (popup) popup.classList.remove("hidden");
         playLetterAudio(name);
 
@@ -217,13 +342,26 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function closePopup() {
+        activePopupId++;
         if (popup) popup.classList.add("hidden");
+
+        // Immediately wipe popup images so next open starts 100% clean
+        if (popupImgLetter) {
+            popupImgLetter.src = BLANK_IMG;
+            popupImgLetter.classList.remove("is-loading");
+        }
+        if (popupImgWord) {
+            popupImgWord.src = BLANK_IMG;
+            popupImgWord.classList.remove("is-loading");
+        }
+
         if (activeAudio) {
             activeAudio.pause();
             activeAudio.currentTime = 0;
         }
     }
 
+    // Event Bindings
     langButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
             if (btn.dataset.lang !== currentLang) applyLanguage(btn.dataset.lang);
