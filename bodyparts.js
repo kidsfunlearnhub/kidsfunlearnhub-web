@@ -1,249 +1,323 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-    
-    /////////////////////////////////////////////////
-    // 1. CURSOR LOGIC
-    /////////////////////////////////////////////////
-    const select = document.getElementById("cursorSelect");
-    const savedCursor = localStorage.getItem("kidsCursor");
-    if (savedCursor) {
-        document.documentElement.style.cursor = savedCursor;
-        if(select) select.value = savedCursor.split("/").pop().replace(/["')]/g, '').split(' ')[0];
-    }
-    if(select) {
-        select.addEventListener("change", () => {
-            if (!select.value) {
-                document.documentElement.style.cursor = "auto";
-                localStorage.removeItem("kidsCursor");
-                return;
-            }
-            const cursorValue = `url("images/cursors/${select.value}") 16 16, auto`;
-            document.documentElement.style.cursor = cursorValue;
-            localStorage.setItem("kidsCursor", cursorValue);
-        });
-    }
+    const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
-    /////////////////////////////////////////////////
-    // 2. LANGUAGE SETUP, DICTIONARIES & BUTTONS
-    /////////////////////////////////////////////////
-    
-    // Get the global language from index.html
-    let globalLang = localStorage.getItem('mySecretLanguage') || 'en';
-    
-    // Get this specific page's language, fallback to global if not clicked yet
-    let currentLang = sessionStorage.getItem('bodyPartsLang') || globalLang;
-
-    // Highlight the active language button and set up the reload logic
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-        if(btn.dataset.lang === currentLang) {
-            btn.classList.add('active');
-        } else {
-            btn.classList.remove('active');
-        }
-        
-        btn.addEventListener('click', (e) => {
-            const selectedLang = e.target.dataset.lang;
-            if (selectedLang !== currentLang) {
-                // IMPORTANT FIX: Save only to sessionStorage so it doesn't affect the rest of the site!
-                sessionStorage.setItem('bodyPartsLang', selectedLang);
-                window.location.reload(); 
-            }
-        });
-    });
+    let currentLang = "en";
+    try {
+        currentLang = localStorage.getItem("mySecretLanguage") || "en";
+    } catch (e) {
+        currentLang = "en";
+    }
+    if (!["en", "hi", "mr"].includes(currentLang)) currentLang = "en";
 
     const uiDictionary = {
         "page-title": { en: "👶 Learn Body Parts", hi: "👶 शरीर के अंग सीखें", mr: "👶 शरीराचे अवयव शिका" },
-        "homeBtnNav": { en: "🏠 Home", hi: "🏠 होम", mr: "🏠 होम" },
-        "hubBtnNav": { en: "🎮 Activity Hub", hi: "🎮 एक्टिविटी हब", mr: "🎮 ऍक्टिव्हिटी हब" },
-        "parentCornerBtn": { en: "👨‍👩‍👧 Parent Corner", hi: "👨‍👩‍👧 पेरेंट कॉर्नर", mr: "👨‍👩‍👧 पेरेंट कॉर्नर" },
-        "backBtn": { en: "⬅ Back", hi: "⬅ पीछे", mr: "⬅ मागे" },
-        // "learnBtn": { en: "Learn Body Parts", hi: "शरीर के अंग सीखें", mr: "शरीराचे अवयव शिका" },
-        "activitiesBtn": { en: "Body Activities", hi: "शरीर गतिविधियां", mr: "शरीर ऍक्टिव्हिटीज" },
-        "closeHint": { en: "Tap anywhere to close", hi: "बंद करने के लिए कहीं भी टैप करें", mr: "बंद करण्यासाठी कुठेही टॅप करा" },
-        "seoText": {
-            en: `
-                <h2>About The Interactive Anatomy Zone</h2>
-                <p>Welcome to the KidsFunLearnHub Anatomy Zone! This interactive digital activity is designed to help early learners discover the human body. By tapping the glowing blue dots on the character, toddlers trigger fun visual pop-ups and sounds that reveal different body parts like the head, hands, and feet.</p>
-                <p><strong>Learning Outcomes:</strong> Physical self-awareness, anatomical vocabulary, spatial orientation, and multilingual physical identification.</p>
-                <details class="seo-accordion">
-                    <summary><span class="read-more-btn"></span></summary>
-                    <div class="seo-content-wrapper">
-                        <h3>How to Play & Educational Benefits</h3>
-                        <p>Learning body parts is a critical developmental milestone for personal autonomy. It allows toddlers to clearly communicate their physical needs, movements, and discomforts to parents or caregivers. The interactive "glowing dot" mechanic bridges the gap between digital learning and physical awareness. As children tap a dot on the screen's character to reveal an arm or a leg, they naturally mirror the action by pointing to their own bodies, which drastically improves their physical spatial orientation.</p>
-                        <p>Physical vocabulary is arguably the most important language for young children to learn in their native tongue. This module provides crisp audio pronunciations to reinforce the visual pop-ups. A child tapping the head dot will simultaneously learn the English word alongside regional translations, such as 'Sir' (सिर) in Hindi and 'Doke' (डोके) in Marathi, giving them the exact words they need for daily communication at home.</p>
-                        <h3>Frequently Asked Questions (FAQs)</h3>
-                        <p><strong>Is this activity suitable for 2-year-olds?</strong><br>Yes! Pointing to basic body parts on command is a standard 18-to-24-month developmental milestone, making this intuitive dot-tapping game perfect for early toddlers.</p>
-                        <p><strong>Do you offer offline activities for body parts?</strong><br>Absolutely. We offer free, high-quality printable body-part identification and coloring worksheets in the Parents Corner to reinforce this physical vocabulary away from the screen.</p>
-                    </div>
-                </details>
-            `,
-            hi: `
-                <h2>इंटरएक्टिव एनाटॉमी ज़ोन के बारे में</h2>
-                <p>KidsFunLearnHub एनाटॉमी ज़ोन में आपका स्वागत है! यह डिजिटल गतिविधि बच्चों को मानव शरीर के बारे में जानने में मदद करती है। चरित्र पर चमकते नीले बिंदुओं को टैप करके, बच्चे मज़ेदार दृश्य पॉप-अप और ध्वनियों को ट्रिगर करते हैं जो सिर, हाथ और पैर जैसे शरीर के विभिन्न अंगों को प्रकट करते हैं।</p>
-                <p><strong>सीखने के परिणाम:</strong> शारीरिक आत्म-जागरूकता, शारीरिक शब्दावली, स्थानिक अभिविन्यास, और बहुभाषी शारीरिक पहचान।</p>
-                <details class="seo-accordion">
-                    <summary><span class="read-more-btn"></span></summary>
-                    <div class="seo-content-wrapper">
-                        <h3>कैसे खेलें और शैक्षिक लाभ</h3>
-                        <p>शरीर के अंगों को सीखना व्यक्तिगत स्वायत्तता के लिए एक महत्वपूर्ण विकासात्मक मील का पत्थर है। यह बच्चों को माता-पिता को अपनी शारीरिक जरूरतों और आंदोलनों को स्पष्ट रूप से संप्रेषित करने की अनुमति देता है। जब बच्चे बांह या पैर को प्रकट करने के लिए बिंदु पर टैप करते हैं, तो वे स्वाभाविक रूप से अपने स्वयं के शरीर की ओर इशारा करके कार्रवाई को दोहराते हैं, जो उनके शारीरिक अभिविन्यास में काफी सुधार करता है।</p>
-                        <p>छोटे बच्चों के लिए अपनी मातृभाषा में सीखने के लिए शारीरिक शब्दावली यकीनन सबसे महत्वपूर्ण भाषा है। दृश्य पॉप-अप को सुदृढ़ करने के लिए यह मॉड्यूल कुरकुरा ऑडियो प्रदान करता है। सिर के बिंदु पर टैप करने वाला बच्चा एक साथ अंग्रेजी शब्द के साथ-साथ हिंदी में 'सिर' और मराठी में 'डोके' (Doke) जैसे क्षेत्रीय अनुवाद सीखेगा।</p>
-                        <h3>अक्सर पूछे जाने वाले प्रश्न (FAQs)</h3>
-                        <p><strong>क्या यह गतिविधि 2 साल के बच्चों के लिए उपयुक्त है?</strong><br>हाँ! शरीर के मूल अंगों की ओर इशारा करना 18-से-24-महीने का एक मानक विकासात्मक मील का पत्थर है, जो इस गेम को छोटे बच्चों के लिए एकदम सही बनाता है।</p>
-                        <p><strong>क्या आप शरीर के अंगों के लिए ऑफ़लाइन गतिविधियों की पेशकश करते हैं?</strong><br>बिल्कुल। हम स्क्रीन से दूर इस भौतिक शब्दावली को सुदृढ़ करने के लिए पेरेंट्स कॉर्नर में मुफ्त प्रिंट करने योग्य वर्कशीट प्रदान करते हैं।</p>
-                    </div>
-                </details>
-            `,
-            mr: `
-                <h2>इंटरएक्टिव ॲनाटॉमी झोनबद्दल</h2>
-                <p>KidsFunLearnHub ॲनाटॉमी झोनमध्ये आपले स्वागत आहे! ही डिजिटल ऍक्टिव्हिटी लहान मुलांना मानवी शरीराबद्दल जाणून घेण्यास मदत करते. पात्रावरील चमकणाऱ्या निळ्या ठिपक्यांवर टॅप करून, मुले डोके, हात आणि पाय यांसारख्या शरीराचे विविध भाग उघड करणारे मजेशीर पॉप-अप आणि आवाज ट्रिगर करतात.</p>
-                <p><strong>शिकण्याचे परिणाम:</strong> शारीरिक आत्म-जागरूकता, शारीरिक शब्दसंग्रह, आणि बहुभाषिक शारीरिक ओळख.</p>
-                <details class="seo-accordion">
-                    <summary><span class="read-more-btn"></span></summary>
-                    <div class="seo-content-wrapper">
-                        <h3>कसे खेळायचे आणि शैक्षणिक फायदे</h3>
-                        <p>शरीराचे अवयव शिकणे हा वैयक्तिक स्वायत्ततेसाठी एक महत्त्वाचा टप्पा आहे. यामुळे लहान मुलांना त्यांच्या शारीरिक गरजा आणि हालचाली पालकांना स्पष्टपणे सांगता येतात. जेव्हा मुले हात किंवा पाय पाहण्यासाठी स्क्रीनवरील बिंदूवर टॅप करतात, तेव्हा ते नैसर्गिकरित्या स्वतःच्या शरीराकडे बोट दाखवून कृतीची नक्कल करतात, ज्यामुळे त्यांचे शारीरिक ज्ञान सुधारते.</p>
-                        <p>लहान मुलांसाठी त्यांच्या मातृभाषेत शिकण्यासाठी शारीरिक शब्दसंग्रह ही सर्वात महत्त्वाची भाषा आहे. डोक्यावरील बिंदूवर टॅप करणारे मूल एकाच वेळी इंग्रजी शब्दासोबतच हिंदीत 'सिर' आणि मराठीत 'डोके' असे प्रादेशिक अनुवाद शिकेल, ज्यामुळे त्यांना घरी रोजच्या संवादासाठी आवश्यक असलेले नेमके शब्द मिळतील.</p>
-                        <h3>वारंवार विचारले जाणारे प्रश्न (FAQs)</h3>
-                        <p><strong>ही ऍक्टिव्हिटी २ वर्षांच्या मुलांसाठी योग्य आहे का?</strong><br>होय! शरीराचे मूलभूत भाग ओळखून दाखवणे हा १८ ते २४ महिन्यांचा एक मानक विकासात्मक टप्पा आहे, ज्यामुळे हा गेम लहान मुलांसाठी योग्य बनतो.</p>
-                        <p><strong>तुम्ही शरीराच्या अवयवांसाठी ऑफलाइन ऍक्टिव्हिटी देता का?</strong><br>नक्कीच. स्क्रीनपासून दूर या शारीरिक शब्दसंग्रहाला बळकटी देण्यासाठी आम्ही पेरेंट्स कॉर्नरमध्ये मोफत, उच्च दर्जाचे प्रिंट करण्यायोग्य वर्कशीट देतो.</p>
-                    </div>
-                </details>
-            `
+        "page-subtitle": {
+            en: "Tap any glowing blue dot on the body to see a close-up picture and hear its name in English, Hindi, or Marathi",
+            hi: "शरीर के किसी भी चमकते नीले बिंदु पर टैप करें—तस्वीर देखें और सही उच्चारण सुनें",
+            mr: "शरीरावरील कोणत्याही निळ्या ठिपक्यावर टॅप करा—चित्र पहा आणि अचूक उच्चार ऐका"
         },
-        // Footer Translations
+        "homeBtnNav": { en: "🏠 Home", hi: "🏠 होम", mr: "🏠 मुख्यपृष्ठ" },
+        "learningHubNav": { en: "📚 Learning Hub", hi: "📚 लर्निंग हब", mr: "📚 लर्निंग हब" },
+        "hubBtnNav": { en: "🎮 Activity Hub", hi: "🎮 एक्टिविटी हब", mr: "🎮 ॲक्टिव्हिटी हब" },
+        "guidesBtnNav": { en: "📖 Parents Guides", hi: "📖 पेरेंट्स गाइड्स", mr: "📖 पालक मार्गदर्शक" },
+        "parentCornerBtn": { en: "👨‍👩‍👧 Parents Corner", hi: "👨‍👩‍👧 पेरेंट्स कॉर्नर", mr: "👨‍👩‍👧 पालक कोपरा" },
+        "backBtn": { en: "⬅ Back", hi: "⬅ पीछे", mr: "⬅ मागे" },
+        "colorsBtn": { en: "🌈 Learn Colours", hi: "🌈 रंग सीखें", mr: "🌈 रंग शिका" },
+        "activitiesBtn": { en: "🎮 Body Activities", hi: "🎮 शरीर गतिविधियां", mr: "🎮 शरीराचे खेळ" },
+        "closeHint": { en: "Tap anywhere to close ✖", hi: "बंद करने के लिए कहीं भी टैप करें ✖", mr: "बंद करण्यासाठी कुठेही टॅप करा ✖" },
         "footerAbout": { en: "About Us", hi: "हमारे बारे में", mr: "आमच्याबद्दल" },
-        "footerTerms": { en: "Terms & Conditions", hi: "नियम और शर्तें", mr: "नियम आणि अटी" },
+        "footerTerms": { en: "Terms & Conditions", hi: "नियम और शर्तें", mr: "अटी आणि शर्ती" },
         "footerPrivacy": { en: "Privacy Policy", hi: "गोपनीयता नीति", mr: "गोपनीयता धोरण" },
+        "footerRefund": { en: "Refund Policy", hi: "रिफंड नीति", mr: "परतावा धोरण" },
         "footerDisclaimer": { en: "Disclaimer", hi: "अस्वीकरण", mr: "अस्वीकरण" },
         "footerContact": { en: "Contact Us", hi: "संपर्क करें", mr: "संपर्क करा" }
     };
 
     const bodyDictionary = {
-        "head": { en: "Head", hi: "सिर", mr: "डोके" },
-        "hair": { en: "Hair", hi: "बाल", mr: "केस" },
-        "eyes": { en: "Eyes", hi: "आंखें", mr: "डोळे" },
-        "cheek": { en: "Cheek", hi: "गाल", mr: "गाल" },
-        "nose": { en: "Nose", hi: "नाक", mr: "नाक" },
-        "mouth": { en: "Mouth", hi: "मुंह", mr: "तोंड" },
-        "ear": { en: "Ear", hi: "कान", mr: "कान" },
-        "neck": { en: "Neck", hi: "गर्दन", mr: "मान" },
-        "chest": { en: "Chest", hi: "छाती", mr: "छाती" },
-        "stomach": { en: "Stomach", hi: "पेट", mr: "पोट" },
-        "hand": { en: "Hand", hi: "हाथ", mr: "हात" },
-        "fingers": { en: "Fingers", hi: "उंगलियां", mr: "बोटे" },
-        "thigh": { en: "Thigh", hi: "जांघ", mr: "मांडी" },
-        "knee": { en: "Knee", hi: "घुटना", mr: "गुडघा" },
-        "leg": { en: "Leg", hi: "पैर", mr: "पाय" },
-        "foot": { en: "Foot", hi: "पैर का पंजा", mr: "पाऊल" }
+        head: { en: "Head", hi: "सिर", mr: "डोके" },
+        hair: { en: "Hair", hi: "बाल", mr: "केस" },
+        eyes: { en: "Eyes", hi: "आंखें", mr: "डोळे" },
+        cheek: { en: "Cheek", hi: "गाल", mr: "गाल" },
+        nose: { en: "Nose", hi: "नाक", mr: "नाक" },
+        mouth: { en: "Mouth", hi: "मुंह", mr: "तोंड" },
+        ear: { en: "Ear", hi: "कान", mr: "कान" },
+        neck: { en: "Neck", hi: "गर्दन", mr: "मान" },
+        chest: { en: "Chest", hi: "छाती", mr: "छाती" },
+        stomach: { en: "Stomach", hi: "पेट", mr: "पोट" },
+        hand: { en: "Hand", hi: "हाथ", mr: "हात" },
+        fingers: { en: "Fingers", hi: "उंगलियां", mr: "बोटे" },
+        thigh: { en: "Thigh", hi: "जांघ", mr: "मांडी" },
+        knee: { en: "Knee", hi: "घुटना", mr: "गुडघा" },
+        leg: { en: "Leg", hi: "पैर", mr: "पाय" },
+        foot: { en: "Foot", hi: "पैर का पंजा", mr: "पाऊल" }
     };
 
-    // Translate UI elements on load
-    for (let id in uiDictionary) {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = uiDictionary[id][currentLang];
-    }
-
-    /////////////////////////////////////////////////
-    // 3. ELEMENTS & CORE LOGIC
-    /////////////////////////////////////////////////
+    // DOM References
     const hotspots = document.querySelectorAll(".hotspot");
     const popup = document.getElementById("popup");
+    const popupContent = document.querySelector(".popup-content");
     const popupImg = document.getElementById("popupImg");
     const popupText = document.getElementById("popupText");
-    let activeAudio = null; 
+    const popupSubLangs = document.getElementById("popupSubLangs");
+    const closeBtn = document.getElementById("closeBtn");
+    const guidesBtnNav = document.getElementById("guidesBtnNav");
+    const langButtons = document.querySelectorAll(".lang-btn");
 
-    // 4. ANIMATION (STARS)
+    let activePopupId = 0;
+    const imageCache = {};
+    const soundCache = {};
+    let activeAudio = null;
+
+    // =========================================================
+    // SMART IMAGE DECODING CACHE (ZERO GHOSTING + FAST POPUP)
+    // =========================================================
+    function preloadImage(url) {
+        if (imageCache[url]) return imageCache[url].promise;
+
+        const entry = { ready: false, img: new Image(), promise: null };
+        entry.img.decoding = "async";
+
+        entry.promise = new Promise((resolve) => {
+            const markReady = () => {
+                entry.ready = true;
+                resolve(true);
+            };
+            const markFail = () => {
+                delete imageCache[url];
+                resolve(false);
+            };
+
+            entry.img.onload = () => {
+                if (typeof entry.img.decode === "function") {
+                    entry.img.decode().then(markReady).catch(markReady);
+                } else {
+                    markReady();
+                }
+            };
+            entry.img.onerror = markFail;
+            entry.img.src = url;
+
+            if (entry.img.complete && entry.img.naturalWidth > 0) {
+                if (typeof entry.img.decode === "function") {
+                    entry.img.decode().then(markReady).catch(markReady);
+                } else {
+                    markReady();
+                }
+            }
+        });
+
+        imageCache[url] = entry;
+        return entry.promise;
+    }
+
+    function preloadAllPartImagesIdle() {
+        const uniqueUrls = [...new Set(Array.from(hotspots).map((h) => h.dataset.img).filter(Boolean))];
+        const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 250));
+
+        schedule(async () => {
+            const BATCH_SIZE = 4;
+            for (let i = 0; i < uniqueUrls.length; i += BATCH_SIZE) {
+                const batch = uniqueUrls.slice(i, i + BATCH_SIZE);
+                await Promise.all(batch.map((url) => preloadImage(url)));
+            }
+        });
+    }
+
+    function warmHotspotAssets(key, imgUrl) {
+        if (imgUrl) preloadImage(imgUrl);
+
+        const audioKey = `${currentLang}_${key}`;
+        if (!soundCache[audioKey]) {
+            const audio = new Audio(`sounds/${currentLang}/bodyparts/${key}.mp3`);
+            audio.preload = "auto";
+            soundCache[audioKey] = audio;
+        }
+    }
+
+    function setPopupImageClean(imgEl, url, altText, popupToken) {
+        if (!imgEl || !url) return;
+
+        if (imageCache[url] && imageCache[url].ready) {
+            imgEl.classList.remove("is-loading");
+            imgEl.alt = altText;
+            imgEl.src = url;
+            return;
+        }
+
+        imgEl.src = BLANK_IMG;
+        imgEl.alt = altText;
+        imgEl.classList.add("is-loading");
+
+        preloadImage(url).then((ok) => {
+            if (popupToken !== activePopupId) return;
+            if (ok) imgEl.src = url;
+            imgEl.classList.remove("is-loading");
+        });
+    }
+
+    // =========================================================
+    // AUDIO & STAR CELEBRATION
+    // =========================================================
+    function playSound(partKey) {
+        if (activeAudio) {
+            activeAudio.pause();
+            activeAudio.currentTime = 0;
+        }
+        const audioKey = `${currentLang}_${partKey}`;
+        if (!soundCache[audioKey]) {
+            const audio = new Audio(`sounds/${currentLang}/bodyparts/${partKey}.mp3`);
+            audio.onerror = () => {
+                if (currentLang !== "en") {
+                    const fallback = new Audio(`sounds/en/bodyparts/${partKey}.mp3`);
+                    soundCache[audioKey] = fallback;
+                    activeAudio = fallback;
+                    fallback.play().catch(() => {});
+                }
+            };
+            soundCache[audioKey] = audio;
+        }
+        activeAudio = soundCache[audioKey];
+        activeAudio.currentTime = 0;
+        activeAudio.play().catch(() => {});
+    }
+
     function celebrate() {
-        const colors = ["⭐", "🌟", "✨", "💫", "🎯"];
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+        const symbols = ["⭐", "🌟", "✨", "💫", "🎯"];
         for (let i = 0; i < 8; i++) {
             const star = document.createElement("div");
-            star.textContent = colors[Math.floor(Math.random() * colors.length)];
+            star.textContent = symbols[Math.floor(Math.random() * symbols.length)];
             star.style.position = "fixed";
-            star.style.left = (Math.random() * 80 + 10) + "vw";
-            star.style.top = (Math.random() * 80 + 10) + "vh";
-            star.style.fontSize = (Math.random() * 20 + 20) + "px";
+            star.style.left = `${Math.random() * 80 + 10}vw`;
+            star.style.top = `${Math.random() * 80 + 10}vh`;
+            star.style.fontSize = `${Math.random() * 18 + 20}px`;
             star.style.pointerEvents = "none";
-            star.style.zIndex = "2000";
-            star.style.transition = "all 1s ease-out";
-            
+            star.style.zIndex = "10000";
+            star.style.transition = "transform 0.9s ease-out, opacity 0.9s ease-out";
+
             document.body.appendChild(star);
 
             requestAnimationFrame(() => {
-                star.style.transform = `translateY(-100px) scale(1.5)`;
+                star.style.transform = "translateY(-95px) scale(1.45)";
                 star.style.opacity = "0";
             });
 
-            setTimeout(() => star.remove(), 1000);
+            setTimeout(() => star.remove(), 950);
         }
     }
 
-    // 5. CUSTOM AUDIO PLAYER
-    function playSound(partKey) {
-        if (activeAudio) { 
-            activeAudio.pause(); 
-            activeAudio.currentTime = 0; 
+    // =========================================================
+    // LANGUAGE SWITCHING & POPUP LOGIC
+    // =========================================================
+    function applyLanguage(lang) {
+        currentLang = ["en", "hi", "mr"].includes(lang) ? lang : "en";
+        try {
+            localStorage.setItem("mySecretLanguage", currentLang);
+        } catch (e) {}
+
+        langButtons.forEach((btn) => {
+            const isActive = btn.dataset.lang === currentLang;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
+        });
+
+        if (guidesBtnNav) {
+            guidesBtnNav.href = currentLang === "hi" ? "guides/hi/" : currentLang === "mr" ? "guides/mr/" : "guides/";
         }
-        activeAudio = new Audio(`sounds/${currentLang}/bodyparts/${partKey}.mp3`);
-        activeAudio.play().catch(e => console.log("Sound not found:", e));
-    }
 
-    // 6. HOTSPOT CLICK LOGIC
-    hotspots.forEach(h => {
-        h.addEventListener("click", () => {
-            const key = h.dataset.key; 
-            const img = h.dataset.img;
-
-            popupImg.src = img;
-            
-            if (bodyDictionary[key]) {
-                popupText.textContent = bodyDictionary[key][currentLang];
-            } else {
-                popupText.textContent = key; 
+        for (const id in uiDictionary) {
+            const el = document.getElementById(id);
+            if (el && uiDictionary[id][currentLang]) {
+                el.textContent = uiDictionary[id][currentLang];
             }
-            
-            popup.classList.remove("hidden");
-            popup.style.display = "flex";
+        }
 
-            playSound(key);
-            celebrate();
+        // Update hotspot aria-labels to active language
+        hotspots.forEach((h) => {
+            const entry = bodyDictionary[h.dataset.key];
+            if (entry) {
+                h.setAttribute("aria-label", entry[currentLang]);
+            }
+        });
+    }
+
+    function openBodyPart(key, imgUrl) {
+        const entry = bodyDictionary[key];
+        const label = entry ? entry[currentLang] : key;
+        const popupToken = ++activePopupId;
+
+        if (popupText) popupText.textContent = label;
+
+        if (popupSubLangs && entry) {
+            const others = [];
+            if (currentLang !== "en") others.push(`English: ${entry.en}`);
+            if (currentLang !== "hi") others.push(`हिंदी: ${entry.hi}`);
+            if (currentLang !== "mr") others.push(`मराठी: ${entry.mr}`);
+            popupSubLangs.textContent = others.join(" • ");
+        }
+
+        setPopupImageClean(popupImg, imgUrl, label, popupToken);
+
+        if (popup) popup.classList.remove("hidden");
+        playSound(key);
+        celebrate();
+    }
+
+    function closePopup() {
+        activePopupId++;
+        if (popup) popup.classList.add("hidden");
+
+        if (popupImg) {
+            popupImg.src = BLANK_IMG;
+            popupImg.classList.remove("is-loading");
+        }
+        if (activeAudio) {
+            activeAudio.pause();
+            activeAudio.currentTime = 0;
+        }
+    }
+
+    // Event Bindings
+    hotspots.forEach((h) => {
+        const key = h.dataset.key;
+        const imgUrl = h.dataset.img;
+
+        h.addEventListener("pointerenter", () => warmHotspotAssets(key, imgUrl), { passive: true });
+        h.addEventListener("touchstart", () => warmHotspotAssets(key, imgUrl), { passive: true });
+        h.addEventListener("click", () => openBodyPart(key, imgUrl));
+    });
+
+    langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            if (btn.dataset.lang !== currentLang) applyLanguage(btn.dataset.lang);
         });
     });
 
-    /////////////////////////////////////////////////
-    // 7. TODDLER-PROOF CLOSE LOGIC
-    /////////////////////////////////////////////////
-    function closePopup() {
-        popup.classList.add("hidden");
-        popup.style.display = "none";
-        if (activeAudio) activeAudio.pause();
-    }
-
-    if (popup) {
-        popup.onclick = () => {
-            closePopup();
-        };
-    }
-
-    const popupContent = document.querySelector('.popup-content');
+    if (popup) popup.addEventListener("click", closePopup);
     if (popupContent) {
-        popupContent.onclick = (e) => {
+        popupContent.addEventListener("click", (e) => {
             closePopup();
             e.stopPropagation();
-        };
+        });
+    }
+    if (closeBtn) {
+        closeBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            closePopup();
+        });
     }
 
-    // 8. CLEAR SESSION STORAGE ON EXIT
-    // If the user clicks back to the hub or home, clear this page's temporary language memory
-    document.getElementById("backBtn").addEventListener("click", () => {
-        sessionStorage.removeItem('bodyPartsLang');
-    });
-    
-    document.getElementById("homeBtnNav").addEventListener("click", () => {
-        sessionStorage.removeItem('bodyPartsLang');
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && popup && !popup.classList.contains("hidden")) {
+            closePopup();
+        }
     });
 
-    document.getElementById("hubBtnNav").addEventListener("click", () => {
-        sessionStorage.removeItem('bodyPartsLang');
-    });
+    // Initialize
+    applyLanguage(currentLang);
+    preloadAllPartImagesIdle();
 });
