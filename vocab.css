@@ -491,3 +491,21 @@ header {
         max-width: 280px;
     }
 }
+
+
+/* Landscape Popup Safety & Keyboard Focus Polish */
+.popup-content {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#closeBtn {
+    z-index: 2;
+}
+
+.card:focus-visible,
+.lang-btn:focus-visible,
+.next-page-btn:focus-visible {
+    outline: 3px solid #ff9800;
+    outline-offset: 3px;
+}
