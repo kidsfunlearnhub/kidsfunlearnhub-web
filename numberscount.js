@@ -1,6 +1,16 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+    // =========================================================
+    // EASY SPEED SETTINGS (Apne hisaab se kabhi bhi tune karein)
+    // =========================================================
+    const COUNT_SPEED = {
+        playbackRate: 1.05,  // 1.0 = normal, 1.08–1.15 = aur tez
+        gapMs: 60,           // Har number ke baad ka chhota pause (ms)
+        minStepMs: 420,      // Ek number ka minimum total time (ms)
+        trimThreshold: 0.012 // MP3 ke aage-peeche ki silence trim karne ke liye
+    };
+
     let currentLang = "en";
     try {
         currentLang = localStorage.getItem("mySecretLanguage") || "en";
@@ -100,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let activeSessionId = 0;
 
     // =========================================================
-    // RELIABLE MOBILE AUDIO ENGINE (Web Audio API + Fallback)
+    // RELIABLE MOBILE AUDIO ENGINE (Web Audio + Silence Trim)
     // =========================================================
     const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
     const useWebAudio = Boolean(AudioCtxClass) && window.location.protocol !== "file:";
@@ -116,7 +126,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return `sounds/${lang}/numbers/${num}.mp3`;
     }
 
-    // Must be called synchronously inside a user click/keydown gesture
     function unlockAudio() {
         if (useWebAudio) {
             try {
@@ -126,15 +135,59 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (audioCtx.state === "suspended") {
                     audioCtx.resume().catch(() => {});
                 }
-                // Play a 1-sample silent buffer to permanently unlock iOS/Android Web Audio
                 const silentBuffer = audioCtx.createBuffer(1, 1, 22050);
                 const silentSource = audioCtx.createBufferSource();
                 silentSource.buffer = silentBuffer;
                 silentSource.connect(audioCtx.destination);
                 silentSource.start(0);
-            } catch (e) {
-                // Ignore unlock edge cases
+            } catch (e) {}
+        }
+    }
+
+    function trimSilence(ctx, buffer, threshold) {
+        try {
+            const channels = buffer.numberOfChannels;
+            const length = buffer.length;
+            const sampleRate = buffer.sampleRate;
+            let start = length;
+            let end = 0;
+
+            for (let c = 0; c < channels; c++) {
+                const data = buffer.getChannelData(c);
+                for (let i = 0; i < length; i++) {
+                    if (Math.abs(data[i]) > threshold) {
+                        if (i < start) start = i;
+                        break;
+                    }
+                }
+                for (let i = length - 1; i >= 0; i--) {
+                    if (Math.abs(data[i]) > threshold) {
+                        if (i > end) end = i;
+                        break;
+                    }
+                }
             }
+
+            if (start >= end) return buffer;
+
+            // Keep 15ms start & 35ms end padding so speech stays crisp and natural
+            const padStart = Math.floor(sampleRate * 0.015);
+            const padEnd = Math.floor(sampleRate * 0.035);
+            const trimStart = Math.max(0, start - padStart);
+            const trimEnd = Math.min(length, end + padEnd);
+            const newLength = trimEnd - trimStart;
+
+            if (newLength <= 0 || newLength >= length - Math.floor(sampleRate * 0.04)) {
+                return buffer;
+            }
+
+            const trimmed = ctx.createBuffer(channels, newLength, sampleRate);
+            for (let c = 0; c < channels; c++) {
+                trimmed.getChannelData(c).set(buffer.getChannelData(c).subarray(trimStart, trimEnd));
+            }
+            return trimmed;
+        } catch (e) {
+            return buffer;
         }
     }
 
@@ -189,10 +242,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 });
 
-                bufferCache[key] = decoded;
-                return decoded;
+                const cleanBuffer = trimSilence(audioCtx, decoded, COUNT_SPEED.trimThreshold);
+                bufferCache[key] = cleanBuffer;
+                return cleanBuffer;
             } catch (err) {
-                // Do not permanently cache transient network/timeout errors
                 return null;
             } finally {
                 delete inflightLoads[key];
@@ -220,10 +273,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const source = audioCtx.createBufferSource();
             source.buffer = buffer;
+            source.playbackRate.value = COUNT_SPEED.playbackRate;
             source.connect(audioCtx.destination);
             activeSource = source;
 
-            const durationMs = Math.round(buffer.duration * 1000);
+            const durationMs = Math.round((buffer.duration / COUNT_SPEED.playbackRate) * 1000);
             let settled = false;
             const finish = () => {
                 if (settled) return;
@@ -233,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 resolve();
             };
 
-            const safetyTimer = setTimeout(finish, Math.max(durationMs + 450, 900));
+            const safetyTimer = setTimeout(finish, Math.max(durationMs + 350, 750));
             source.onended = finish;
 
             try {
@@ -260,7 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 resolve();
             };
 
-            const safetyTimer = setTimeout(finish, 2500);
+            const safetyTimer = setTimeout(finish, 2200);
             fallbackAudio.onended = finish;
             fallbackAudio.onerror = () => {
                 console.warn("Fallback audio error:", url);
@@ -269,17 +323,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
                 fallbackAudio.src = url;
+                fallbackAudio.playbackRate = COUNT_SPEED.playbackRate;
                 fallbackAudio.currentTime = 0;
                 const playPromise = fallbackAudio.play();
                 if (playPromise && typeof playPromise.catch === "function") {
                     playPromise.catch(() => {
                         clearTimeout(safetyTimer);
-                        setTimeout(finish, 500);
+                        setTimeout(finish, 400);
                     });
                 }
             } catch (e) {
                 clearTimeout(safetyTimer);
-                setTimeout(finish, 500);
+                setTimeout(finish, 400);
             }
         });
     }
@@ -369,10 +424,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =========================================================
-    // SEQUENTIAL COUNTING LOOP (ZERO DROPPED SOUNDS)
+    // SEQUENTIAL COUNTING LOOP (CRISP, FAST & ZERO DROPS)
     // =========================================================
     async function startCounting(finalNumber) {
-        // 1. Unlock audio synchronously inside click gesture
         unlockAudio();
         stopActiveAudio();
 
@@ -380,24 +434,22 @@ document.addEventListener("DOMContentLoaded", () => {
         const lang = currentLang;
         const imgSrc = numberImages[finalNumber];
 
-        // Warm up the counting object image once so pops never flicker
         const preloadImg = new Image();
         preloadImg.src = imgSrc;
 
-        // Reset and show overlay immediately
         counterValue.textContent = getLocalDigit(0);
         imageContainer.innerHTML = "";
         popupName.textContent = "";
         overlay.classList.remove("hidden");
 
-        // Start prefetching first 6 audio clips in parallel
-        prefetchRange(lang, 1, Math.min(finalNumber, 6));
+        // Prefetch first 8 numbers immediately for faster start
+        prefetchRange(lang, 1, Math.min(finalNumber, 8));
 
         for (let count = 1; count <= finalNumber; count++) {
             if (sessionId !== activeSessionId) return;
 
-            // Keep 5 upcoming numbers prefetched ahead of current count
-            prefetchRange(lang, count + 1, Math.min(finalNumber, count + 5));
+            // Keep 6 upcoming numbers prefetched ahead
+            prefetchRange(lang, count + 1, Math.min(finalNumber, count + 6));
 
             let buffer = null;
             if (useWebAudio) {
@@ -408,7 +460,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
 
-            // Update visuals in exact sync with audio start
             counterValue.textContent = getLocalDigit(count);
             circle.style.background = randomGradient();
 
@@ -418,7 +469,6 @@ document.addEventListener("DOMContentLoaded", () => {
             img.className = "countImg";
             imageContainer.appendChild(img);
 
-            // Auto-scroll overlay smoothly for larger counts (20-40)
             if (square && square.scrollHeight > square.clientHeight) {
                 square.scrollTop = square.scrollHeight;
             }
@@ -430,20 +480,18 @@ document.addEventListener("DOMContentLoaded", () => {
             } else if (!useWebAudio) {
                 await playFallbackAndWait(getAudioUrl(lang, count), sessionId);
             } else {
-                // If Web Audio failed to decode a specific clip, try fallback audio once
                 const key = `${lang}_${count}`;
                 if (bufferCache[key] !== null) {
                     await playFallbackAndWait(getAudioUrl(lang, count), sessionId);
                 } else {
-                    await waitMs(480, sessionId);
+                    await waitMs(380, sessionId);
                 }
             }
 
             if (sessionId !== activeSessionId) return;
 
-            // Ensure smooth rhythm: minimum 560ms per step + 160ms clean gap
             const elapsed = performance.now() - stepStart;
-            const remainingGap = Math.max(160, 560 - elapsed);
+            const remainingGap = Math.max(COUNT_SPEED.gapMs, COUNT_SPEED.minStepMs - elapsed);
             if (count < finalNumber) {
                 await waitMs(remainingGap, sessionId);
             }
@@ -509,4 +557,3 @@ document.addEventListener("DOMContentLoaded", () => {
 
     applyLanguage(currentLang);
 });
-
