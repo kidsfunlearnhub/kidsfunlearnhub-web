@@ -3,140 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Advanced SEO Meta Tags -->
-    <title>Numbers Tracing 1 to 40 | Learn to Write | KidsFunLearnHub</title>
-    <meta name="title" content="Numbers Tracing 1 to 40 | Learn to Write | KidsFunLearnHub">
-    <meta name="description" content="Interactive numbers tracing for kids! Learn how to write numbers 1 to 40 with guided animations, pencil strokes, and sounds for toddlers and preschoolers.">
-    <meta name="keywords" content="numbers tracing, learn to write numbers, 1 to 40, counting for kids, interactive tracing, KidsFunLearnHub, preschool math">
+
+    <title>Interactive Numbers Tracing 1 to 40 | KidsFunLearnHub</title>
+    <meta name="title" content="Interactive Numbers Tracing 1 to 40 | KidsFunLearnHub">
+    <meta name="description" content="Free interactive 1 to 40 number tracing for toddlers and preschoolers aged 3 to 6. Watch the guided pencil demonstrate proper stroke order with clear English, Hindi, and Marathi audio.">
     <meta name="author" content="KidsFunLearnHub">
-    
-    <link rel="canonical" href="https://kidsfunlearnhub.com/numberstrace.html">
 
-    <!-- Open Graph / Social Media -->
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/numberstrace">
+
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/numberstrace.html">
-    <meta property="og:title" content="Learn to Write Numbers 1-40 with KidsFunLearnHub">
-    <meta property="og:description" content="Watch the magical pencil trace the numbers, then try it yourself! Fun math and writing practice for kids.">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/numberstrace-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/numberstrace">
+    <meta property="og:title" content="Interactive Numbers Tracing 1 to 40 | KidsFunLearnHub">
+    <meta property="og:description" content="Watch the guided pencil trace numbers 1 to 40 stroke-by-stroke with audio—free preschool handwriting practice.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
-    <!-- Schema.org JSON-LD for SEO -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "EducationalApplication",
       "name": "Interactive Numbers Tracing 1 to 40",
-      "url": "https://kidsfunlearnhub.com/numberstrace.html",
-      "description": "An interactive writing tool that visually guides toddlers on how to write the numbers 1 through 40 stroke-by-stroke.",
+      "url": "https://www.kidsfunlearnhub.com/numberstrace",
+      "description": "An interactive stroke-by-stroke tracing tool guiding toddlers and preschoolers on writing numbers 1 through 40 with audio pronunciation.",
       "applicationCategory": "EducationalGame",
       "operatingSystem": "Any",
+      "inLanguage": ["en", "hi", "mr"],
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "toddlers and preschoolers"
       },
-      "publisher": { "@type": "Organization", "name": "KidsFunLearnHub", "url": "https://kidsfunlearnhub.com" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
     }
     </script>
 
-    <link rel="stylesheet" href="numberstrace.css?v=2">
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="numbers.css?v=4.0">
 </head>
 
-<body>
+<body class="page-trace">
 
-    <!-- Cursor Selector -->
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <!-- Floating Bubble Button for Parent Corner -->
-    <a href="parent.html" class="parent-corner bubble-btn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
-        <h1 class="title" id="page-title">🔢 Numbers Tracing 1-40</h1>
-        
-        <!-- Breadcrumb Navigation -->
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <h1 class="title" id="page-title">✏️ Numbers Tracing (1–40)</h1>
+        <p class="page-subtitle" id="page-subtitle">Tap any number below to watch the guided pencil trace every stroke in proper order</p>
+
+        <div class="lang-switcher" role="group" aria-label="Select Audio Language">
+            <button type="button" class="lang-btn active" data-lang="en">English</button>
+            <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+            <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+        </div>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal" id="learningHubNav">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="hubBtnNav">🎮 Activity Hub</a>
+            <a href="devnagaarinumberstrace.html" class="home-btn home-btn-purple" id="devnagariBtnNav">✍️ देवनागरी १–४०</a>
         </nav>
     </header>
 
-    <!-- TOP AD ZONE: AdSense Safe -->
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Top Banner Area]</span>
-        </div>
-    </div>
-
-    <!-- MAIN GRID CONTENT -->
     <main class="page-wrapper">
-        <div id="number-grid" class="grid-container" role="list"></div>
+        <div id="number-grid" class="grid-container" role="list" aria-label="Numbers 1 to 40 Tracing"></div>
 
-        <!-- Pagination Controls -->
         <div class="pagination-container">
-            <button id="btn-prev" class="page-btn" style="display: none;">⬅️ Show 1 to 20</button>
-            <button id="btn-next" class="page-btn">Show 21 to 40 ➡️</button>
+            <button type="button" id="btn-prev" class="page-btn" style="display: none;">⬅️ Show 1 to 20</button>
+            <button type="button" id="btn-next" class="page-btn">Show 21 to 40 ➡️</button>
         </div>
 
-        <!-- BOTTOM NAVIGATION BUTTONS -->
-        <nav class="bottom-nav">
+        <nav class="bottom-nav" aria-label="Related Number Modules">
             <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-            <a href="numbers.html" class="home-btn" id="learnBtn" style="background:#4caf50;">Learn Numbers</a>
-            <a href="activityhub.html?topic=numbers" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Numbers Activities</a>
+            <a href="numbers.html" class="home-btn" id="learnBtn" style="background:#4caf50;">🔢 Learn Numbers</a>
+            <a href="numberscount.html" class="home-btn" id="countBtn" style="background:#00897b;">🖐️ Count 1–40</a>
+            <a href="activityhub.html?topic=numbers" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 Numbers Activities</a>
         </nav>
-    </main>
 
-    <!-- SEO Friendly Introduction Box -->
-   <section class="seo-description-container">
-        <!-- Always Visible Content -->
-        <h2>About The Numbers Tracing Zone</h2>
-        <p>Welcome to the KidsFunLearnHub Numbers Tracing Zone! Tap on any number from 1 to 40 to watch the magic pencil show you exactly how to write it, stroke by stroke. This interactive digital canvas helps children develop fine motor skills, memorize number shapes, and build the physical foundation required for early math concepts.</p>
-        <p><strong>Learning Outcomes:</strong> Fine motor planning, directional stroke order, number formation, and double-digit math readiness.</p>
+        <!-- Always-Visible Number Formation Guide & FAQs -->
+        <section class="seo-description-container" id="seoText">
+            <h2>How to Teach Number Writing (1–40) Without Backwards Digits (Ages 3 – 6)</h2>
+            <p>Mirror-writing digits like <strong>2, 3, 5, 7, and 9</strong> is completely normal in Nursery and LKG—and the fastest cure is watching consistent <strong>top-to-bottom stroke direction</strong> before picking up a pencil. Tap any number from 1 to 40 above to zoom in, hear clear pronunciation in <strong>English, Hindi, or Marathi</strong>, and watch our animated pencil draw every stroke cleanly.</p>
 
-        <!-- Expandable Content (The Accordion) -->
-        <details class="seo-accordion">
-            <summary>
-                <span class="read-more-btn"></span>
-            </summary>
-            
-            <div class="seo-content-wrapper">
-                <h3>How to Play & Educational Benefits</h3>
-                <p>Learning to write numbers correctly from the very beginning prevents common early-math mistakes, such as writing a '3' or a '5' backwards. The "magic pencil" animation breaks down each digit from 1 to 40 into intuitive, directional strokes. By visually tracking the pencil as it moves from top to bottom and left to right, toddlers subconsciously internalize the correct starting points and curves necessary to form these numbers before they ever grip a real pencil.</p>
-                <p>We pair this vital visual-motor training with our signature trilingual audio system. As children watch the numbers being formed on the screen, they hear the correct pronunciations. This ensures that a child tracing the number '4' simultaneously connects the physical stroke with its English name, as well as its regional Hindi and Marathi equivalent, 'Char' (चार). This multi-sensory approach perfectly aligns with regional learning standards, deeply enriching their early mathematical vocabulary.</p>
+            <h3>Smart Stroke Groups for Digits 0 to 9</h3>
+            <p>Start with our <a href="guides/pre-writing-strokes-guide.html">Pre-Writing Strokes Guide</a> for younger toddlers, then practice digits in four easy groups:</p>
+            <ul>
+                <li><strong>Straight Lines First (1, 4, 7):</strong> Build clean standing and sleeping lines before tackling curves.</li>
+                <li><strong>Simple Loops (0, 6, 9):</strong> Practice smooth counter-clockwise circles (0 and 6) and circle-plus-line (9).</li>
+                <li><strong>Curved &amp; Hooked Digits (2, 3, 5):</strong> Watch the top starting point carefully—this stops kids from flipping 3 and 5 backwards.</li>
+                <li><strong>Continuous Figure-8 (8) &amp; Double Digits (10–40):</strong> Once 0–9 feel natural, moving to 11–40 teaches left-to-right tens-and-ones spacing effortlessly.</li>
+            </ul>
 
-                <h3>Frequently Asked Questions (FAQs)</h3>
-                <p><strong>Why does this tracing activity go up to the number 40?</strong><br>While mastering 1 through 10 is the first step, extending the practice up to 40 helps preschoolers understand double-digit formation and number patterns (such as writing a '2' first for all the twenties).</p>
-                <p><strong>Can my child practice writing these numbers on paper?</strong><br>Absolutely! We provide free, high-quality printable number tracing worksheets in our Parents Corner so your child can smoothly transition these digital stroke concepts to physical handwriting.</p>
+            <h3>Bridge Digital Tracing to Paper Worksheets</h3>
+            <p>Watch 2 or 3 numbers here for 4 minutes, trace them in the air with a finger, and then reinforce real pencil grip with our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> or <a href="worksheets.html">Color &amp; Eco Master Bundles</a>. Want Devanagari numeral shapes (<strong>१, २, ३...</strong>)? Visit <a href="devnagaarinumberstrace.html">Devanagari Numbers Tracing</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="num-faq-list">
+                <div class="num-faq-item">
+                    <h4>Why does this tracing board go all the way to 40?</h4>
+                    <p>Preschoolers learn 1–10 first, but tracing 11–40 helps LKG and UKG learners understand double-digit patterns (like starting every twenty with "2" and every thirty with "3").</p>
+                </div>
+                <div class="num-faq-item">
+                    <h4>My 4-year-old still writes 3 and 5 backwards—should I worry?</h4>
+                    <p>Not at all. Occasional digit reversals are developmentally normal up to age 6. Calmly replay the stroke animation here and mark a small starting dot on paper worksheets until muscle memory locks in.</p>
+                </div>
             </div>
-        </details>
-    </section>
-
-    <!-- BOTTOM AD ZONE -->
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Bottom Banner Area]</span>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
-            <a href="aboutus.html">About Us</a> |
-            <a href="termsandconditions.html">Terms & Conditions</a> |
-            <a href="privacy.html">Privacy Policy</a> |
+            <a href="aboutus.html" id="footerAbout">About Us</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
+            <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
-            <a href="disclaimer.html">Disclaimer</a> |
-            <a href="contactus.html">Contact Us</a>
+            <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
+            <a href="contactus.html" id="footerContact">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="numberstrace.js?v=2"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="numberstrace.js?v=3.0"></script>
 </body>
 </html>
