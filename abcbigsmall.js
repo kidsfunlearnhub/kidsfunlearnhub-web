@@ -1,175 +1,201 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-    
-    /////////////////////////////////////////////////
-    // 1. GLOBAL SETTINGS & CURSOR
-    /////////////////////////////////////////////////
-    const savedCursor = localStorage.getItem("kidsCursor");
-    if (savedCursor) {
-        document.documentElement.style.cursor = savedCursor;
+    let currentLang = "en";
+    try {
+        currentLang = localStorage.getItem("mySecretLanguage") || "en";
+    } catch (e) {
+        currentLang = "en";
     }
-    
-    // Add event listener to the dropdown so cursor selection updates immediately
-    const select = document.getElementById("cursorSelect");
-    if(select) {
-        if (savedCursor) select.value = savedCursor.split("/").pop().replace(/["')]/g, '').split(' ')[0];
-        select.addEventListener("change", () => {
-            if (!select.value) {
-                document.documentElement.style.cursor = "auto";
-                localStorage.removeItem("kidsCursor");
-                return;
-            }
-            const cursorValue = `url("images/cursors/${select.value}") 16 16, auto`;
-            document.documentElement.style.cursor = cursorValue;
-            localStorage.setItem("kidsCursor", cursorValue);
-        });
-    }
+    if (!["en", "hi", "mr"].includes(currentLang)) currentLang = "en";
 
-    let currentLang = localStorage.getItem('mySecretLanguage') || 'en';
-
-    /////////////////////////////////////////////////
-    // 2. DICTIONARIES & TRANSLATIONS
-    /////////////////////////////////////////////////
     const uiDictionary = {
-        "page-title": { en: "🔠 Big & Small Letters", hi: "🔠 बड़े और छोटे अक्षर", mr: "🔠 मोठी आणि लहान अक्षरे" },
-        "homeBtnNav": { en: "🏠 Home", hi: "🏠 होम", mr: "🏠 होम" },
-        "hubBtnNav": { en: "🎮 Activity Hub", hi: "🎮 एक्टिविटी हब", mr: "🎮 ऍक्टिव्हिटी हब" },
-        "parentCornerBtn": { en: "👨‍👩‍👧 Parent Corner", hi: "👨‍👩‍👧 पेरेंट कॉर्नर", mr: "👨‍👩‍👧 पेरेंट कॉर्नर" },
+        "page-title": { en: "🔠 Big & Small Letters (Aa–Zz)", hi: "🔠 बड़े और छोटे अक्षर (Aa–Zz)", mr: "🔠 मोठी आणि लहान अक्षरे (Aa–Zz)" },
+        "page-subtitle": {
+            en: 'Tap any letter buddy pair to hear "Big A, Small a" and spot uppercase vs. lowercase shapes',
+            hi: "किसी भी अक्षर जोड़ी पर टैप करें—बड़े और छोटे अक्षर साथ में पहचानें और सुनें",
+            mr: "कोणत्याही अक्षर जोडीवर टॅप करा—मोठे आणि लहान अक्षर एकत्र ओळखा व ऐका"
+        },
+        "homeBtnNav": { en: "🏠 Home", hi: "🏠 होम", mr: "🏠 मुख्यपृष्ठ" },
+        "learningHubNav": { en: "📚 Learning Hub", hi: "📚 लर्निंग हब", mr: "📚 लर्निंग हब" },
+        "hubBtnNav": { en: "🎮 Activity Hub", hi: "🎮 एक्टिविटी हब", mr: "🎮 ॲक्टिव्हिटी हब" },
+        "guidesBtnNav": { en: "📖 Parents Guides", hi: "📖 पेरेंट्स गाइड्स", mr: "📖 पालक मार्गदर्शक" },
+        "parentCornerBtn": { en: "👨‍👩‍👧 Parents Corner", hi: "👨‍👩‍👧 पेरेंट्स कॉर्नर", mr: "👨‍👩‍👧 पालक कोपरा" },
         "backBtn": { en: "⬅ Back", hi: "⬅ पीछे", mr: "⬅ मागे" },
-        "learnBtn": { en: "Learn ABC", hi: "एबीसी (ABC) सीखें", mr: "एबीसी (ABC) शिका" },
-        "activitiesBtn": { en: "ABC Activities", hi: "एबीसी गतिविधियां", mr: "एबीसी ऍक्टिव्हिटीज" },
+        "learnBtn": { en: "🔤 Learn ABC", hi: "🔤 एबीसी (ABC) सीखें", mr: "🔤 एबीसी (ABC) शिका" },
+        "traceBtn": { en: "✏️ ABC Tracing", hi: "✏️ अक्षर ट्रेसिंग", mr: "✏️ अक्षर ट्रेसिंग" },
+        "activitiesBtn": { en: "🎮 Big & Small Games", hi: "🎮 बड़े-छोटे अक्षर खेल", mr: "🎮 मोठी-लहान अक्षरे खेळ" },
         "close-hint": { en: "Tap anywhere to close ✖", hi: "बंद करने के लिए टैप करें ✖", mr: "बंद करण्यासाठी टॅप करा ✖" },
-        "seoText": {
-            en: "Welcome to the <strong>KidsFunLearnHub Big & Small Letters Zone</strong>! Tap on any card to meet the Capital letter and its lowercase buddy. This interactive activity helps toddlers recognize letter pairs, an essential step in early reading and writing.",
-            hi: "<strong>KidsFunLearnHub बड़े और छोटे अक्षर ज़ोन</strong> में आपका स्वागत है! कैपिटल अक्षर और उसके छोटे साथी से मिलने के लिए किसी भी कार्ड पर टैप करें। यह संवादात्मक गतिविधि बच्चों को अक्षर जोड़े पहचानने में मदद करती है, जो शुरुआती पढ़ने और लिखने में एक आवश्यक कदम है।",
-            mr: "<strong>KidsFunLearnHub मोठी आणि लहान अक्षरे झोनमध्ये</strong> आपले स्वागत आहे! कॅपिटल अक्षर आणि त्याच्या लहान मित्राला भेटण्यासाठी कोणत्याही कार्डवर टॅप करा. ही संवादात्मक क्रियाकलाप लहान मुलांना अक्षर जोड्या ओळखण्यास मदत करते, जे लवकर वाचन आणि लेखनातील एक आवश्यक पाऊल आहे."
-        }
+        "footerAbout": { en: "About Us", hi: "हमारे बारे में", mr: "आमच्याबद्दल" },
+        "footerTerms": { en: "Terms & Conditions", hi: "नियम और शर्तें", mr: "अटी आणि शर्ती" },
+        "footerPrivacy": { en: "Privacy Policy", hi: "गोपनीयता नीति", mr: "गोपनीयता धोरण" },
+        "footerRefund": { en: "Refund Policy", hi: "रिफंड नीति", mr: "परतावा धोरण" },
+        "footerDisclaimer": { en: "Disclaimer", hi: "अस्वीकरण", mr: "अस्वीकरण" },
+        "footerContact": { en: "Contact Us", hi: "संपर्क करें", mr: "संपर्क करा" }
     };
 
-    // Apply translations using innerHTML to preserve bold tags
-    for (let id in uiDictionary) {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = uiDictionary[id][currentLang];
-    }
-
-    /////////////////////////////////////////////////
-    // 3. ELEMENTS & GRID GENERATION
-    /////////////////////////////////////////////////
     const grid = document.getElementById("lettersGrid");
     const overlay = document.getElementById("abcOverlay");
     const popupCard = document.getElementById("abcPopupCard");
     const bigLetterDisplay = document.getElementById("bigLetter");
     const smallLetterDisplay = document.getElementById("smallLetter");
     const popupText = document.getElementById("popupText");
+    const guidesBtnNav = document.getElementById("guidesBtnNav");
+    const langButtons = document.querySelectorAll(".lang-btn");
 
     const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    const soundCache = {};
+    let activeAudio = null;
 
-    letters.forEach(letter => {
-        const card = document.createElement("div");
-        card.className = "letter-card clickable";
-        card.setAttribute("role", "button");
-        card.setAttribute("aria-label", `Learn uppercase ${letter} and lowercase ${letter.toLowerCase()}`);
-        
-        // Wrapping letters in spans so we can make the Capital letter bigger!
-        card.innerHTML = `<span class="grid-big">${letter}</span>&nbsp;&nbsp;<span class="grid-small">${letter.toLowerCase()}</span>`;
-
-        // Apply your beautiful random colors
-        applyRandomGradient(card);
-
-        // Click Event
-        card.addEventListener("click", () => {
-            applyFixedColor(card); 
-            showPopup(letter);     
-        });
-
-        grid.appendChild(card);
-    });
-
-    /////////////////////////////////////////////////
-    // 4. POPUP LOGIC
-    /////////////////////////////////////////////////
-    function showPopup(letter) {
-        const smallLetter = letter.toLowerCase();
-
-        // Update the big and small letter text
-        bigLetterDisplay.innerText = letter;
-        smallLetterDisplay.innerText = smallLetter;
-
-        // Dynamic Translation for "Big A, Small a"
-        if (currentLang === 'hi') {
-            popupText.innerText = `बड़ा ${letter}, छोटा ${smallLetter}`;
-        } else if (currentLang === 'mr') {
-            popupText.innerText = `मोठा ${letter}, छोटा ${smallLetter}`;
-        } else {
-            popupText.innerText = `Big ${letter}, Small ${smallLetter}`;
-        }
-
-        // Re-trigger the cute jump animation for the small letter
-        smallLetterDisplay.style.animation = 'none';
-        smallLetterDisplay.offsetHeight; 
-        smallLetterDisplay.style.animation = 'buddyJump 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
-
-        overlay.style.display = "flex";
-
-        // Plays the letter sound (Ensure your files are named correctly, e.g., Aa.mp3)
-        const audio = new Audio(`sounds/${currentLang}/abc big-small/${letter}${smallLetter}.mp3`);
-        audio.play().catch(e => console.log("Sound not found:", e));
-
-        if (typeof confetti === "function") {
-            confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
-        }
+    function randomBrightColor() {
+        const hue = Math.floor(Math.random() * 360);
+        return `hsl(${hue}, 85%, 40%)`;
     }
 
-    // Close Popup Logic
-    function closeOverlay() {
-        overlay.style.display = "none";
-    }
-    overlay.onclick = closeOverlay;
-    popupCard.onclick = (e) => {
-        closeOverlay();
-        e.stopPropagation(); 
-    };
-
-    /////////////////////////////////////////////////
-    // 5. COLOR GENERATOR LOGIC (Original Design)
-    /////////////////////////////////////////////////
     function applyRandomGradient(el) {
-        const color1 = randomBrightColor();
-        const color2 = randomBrightColor();
-        el.style.background = `linear-gradient(135deg, ${color1}, ${color2})`;
-        el.style.color = "#fff";
+        el.style.background = `linear-gradient(135deg, ${randomBrightColor()}, ${randomBrightColor()})`;
+        el.style.color = "#ffffff";
     }
 
     function applyFixedColor(el) {
         el.style.background = "#2e2a2a";
-        el.style.color = "#fff";
+        el.style.color = "#ffffff";
         el.style.boxShadow = "0 0 25px rgba(233, 33, 169, 0.85)";
         setTimeout(() => {
-            el.style.boxShadow = "0 8px 15px rgba(0, 0, 0, 0.1)"; // Returns to safe normal shadow
+            el.style.boxShadow = "0 8px 15px rgba(0, 0, 0, 0.14)";
         }, 400);
     }
 
-    function randomBrightColor() {
-        const hue = Math.floor(Math.random() * 360);
-        const saturation = 85;  
-        const lightness = 40;   
-        return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+    function playPairAudio(letter, smallLetter) {
+        if (activeAudio) {
+            activeAudio.pause();
+            activeAudio.currentTime = 0;
+        }
+        const key = `${currentLang}_${letter}`;
+        if (!soundCache[key]) {
+            const audio = new Audio(`sounds/${currentLang}/abc%20big-small/${letter}${smallLetter}.mp3`);
+            audio.onerror = () => {
+                if (currentLang !== "en") {
+                    const fallback = new Audio(`sounds/en/abc%20big-small/${letter}${smallLetter}.mp3`);
+                    soundCache[key] = fallback;
+                    activeAudio = fallback;
+                    fallback.play().catch(() => {});
+                }
+            };
+            soundCache[key] = audio;
+        }
+        activeAudio = soundCache[key];
+        activeAudio.currentTime = 0;
+        activeAudio.play().catch(() => {});
     }
 
-    /////////////////////////////////////////////////
-    // 6. BACKGROUND MUSIC
-    /////////////////////////////////////////////////
-    // let bgMusicStarted = false;
-    // const bgMusic = new Audio("sounds/bg-music.mp3");
-    // bgMusic.loop = true;
-    // bgMusic.volume = 0.05; 
+    function applyLanguage(lang) {
+        currentLang = ["en", "hi", "mr"].includes(lang) ? lang : "en";
+        try {
+            localStorage.setItem("mySecretLanguage", currentLang);
+        } catch (e) {}
 
-    // document.addEventListener("click", () => {
-    //     if (!bgMusicStarted) {
-    //         bgMusic.play().catch(() => {});
-    //         bgMusicStarted = true;
-    //     }
-    // }, { once: true }); 
+        langButtons.forEach((btn) => {
+            const isActive = btn.dataset.lang === currentLang;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
+        });
 
+        if (guidesBtnNav) {
+            guidesBtnNav.href = currentLang === "hi" ? "guides/hi/" : currentLang === "mr" ? "guides/mr/" : "guides/";
+        }
+
+        for (const id in uiDictionary) {
+            const el = document.getElementById(id);
+            if (el && uiDictionary[id][currentLang]) {
+                el.textContent = uiDictionary[id][currentLang];
+            }
+        }
+    }
+
+    function showPopup(letter) {
+        const smallLetter = letter.toLowerCase();
+
+        bigLetterDisplay.textContent = letter;
+        smallLetterDisplay.textContent = smallLetter;
+
+        if (currentLang === "hi") {
+            popupText.textContent = `बड़ा ${letter}, छोटा ${smallLetter}`;
+        } else if (currentLang === "mr") {
+            popupText.textContent = `मोठा ${letter}, छोटा ${smallLetter}`;
+        } else {
+            popupText.textContent = `Big ${letter}, Small ${smallLetter}`;
+        }
+
+        smallLetterDisplay.style.animation = "none";
+        void smallLetterDisplay.offsetHeight;
+        smallLetterDisplay.style.animation = "buddyJump 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards";
+
+        overlay.classList.remove("hidden");
+        playPairAudio(letter, smallLetter);
+
+        if (typeof confetti === "function") {
+            confetti({ particleCount: 110, spread: 85, origin: { y: 0.6 }, disableForReducedMotion: true });
+        }
+    }
+
+    function closeOverlay() {
+        overlay.classList.add("hidden");
+        if (activeAudio) {
+            activeAudio.pause();
+            activeAudio.currentTime = 0;
+        }
+    }
+
+    // Build A-Z Grid
+    if (grid) {
+        letters.forEach((letter) => {
+            const card = document.createElement("div");
+            card.className = "letter-card clickable";
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+            card.setAttribute("aria-label", `Learn uppercase ${letter} and lowercase ${letter.toLowerCase()}`);
+            card.innerHTML = `<span class="grid-big">${letter}</span>&nbsp;&nbsp;<span class="grid-small">${letter.toLowerCase()}</span>`;
+
+            applyRandomGradient(card);
+
+            const handleOpen = () => {
+                applyFixedColor(card);
+                showPopup(letter);
+            };
+
+            card.addEventListener("click", handleOpen);
+            card.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleOpen();
+                }
+            });
+
+            grid.appendChild(card);
+        });
+    }
+
+    // Event Bindings
+    langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            if (btn.dataset.lang !== currentLang) applyLanguage(btn.dataset.lang);
+        });
+    });
+
+    if (overlay) overlay.addEventListener("click", closeOverlay);
+    if (popupCard) {
+        popupCard.addEventListener("click", (e) => {
+            closeOverlay();
+            e.stopPropagation();
+        });
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && overlay && !overlay.classList.contains("hidden")) {
+            closeOverlay();
+        }
+    });
+
+    applyLanguage(currentLang);
 });
