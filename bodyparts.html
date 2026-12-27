@@ -3,123 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learn Body Parts | Human Anatomy for Kids | KidsFunLearnHub</title>
-    <link rel="stylesheet" href="bodyparts.css?v=4">
+
+    <title>Learn 16 Human Body Parts in English, Hindi &amp; Marathi | KidsFunLearnHub</title>
+    <meta name="title" content="Learn 16 Human Body Parts in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta name="description" content="Free interactive human body parts game for toddlers and preschoolers aged 2 to 5. Tap glowing dots on the body diagram to see close-up pictures and hear 16 body part names in English, Hindi, and Marathi.">
+    <meta name="author" content="KidsFunLearnHub">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/bodyparts">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/bodyparts">
+    <meta property="og:title" content="Learn 16 Human Body Parts in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta property="og:description" content="Interactive body diagram with glowing hotspots teaching 16 human body part names with pictures and audio in English, Hindi, and Marathi.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Interactive Trilingual Body Parts Diagram",
+      "url": "https://www.kidsfunlearnhub.com/bodyparts",
+      "description": "An interactive hotspot diagram teaching 16 human body parts (head, hair, eyes, cheek, nose, mouth, ear, neck, chest, stomach, hand, fingers, thigh, knee, leg, foot) with audio in English, Hindi, and Marathi.",
+      "applicationCategory": "EducationalGame",
+      "operatingSystem": "Any",
+      "inLanguage": ["en", "hi", "mr"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "toddlers and preschoolers"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="bodyparts.css?v=5.0">
 </head>
 <body>
 
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
         <h1 class="title" id="page-title">👶 Learn Body Parts</h1>
-        
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" id="hubBtnNav" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <p class="page-subtitle" id="page-subtitle">Tap any glowing blue dot on the body to see a close-up picture and hear its name in English, Hindi, or Marathi</p>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal" id="learningHubNav">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="hubBtnNav">🎮 Activity Hub</a>
+            <a href="guides/" class="home-btn home-btn-purple" id="guidesBtnNav">📖 Parents Guides</a>
         </nav>
     </header>
 
-    <div class="layout-wrapper">
-        
-        <aside class="desktop-ad">
-            <div class="vertical-ad-space">
-                <span>[Left Skyscraper Ad]</span>
+    <main class="page-wrapper">
+
+        <nav class="language-container" aria-label="Language Selection">
+            <div class="language-selector">
+                <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English">English</button>
+                <button type="button" class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
             </div>
-        </aside>
+        </nav>
 
-        <main class="page-wrapper">
-            
-            <nav class="language-container" aria-label="Language Selection">
-                <div class="language-selector">
-                    <button class="lang-btn" data-lang="en" aria-label="Switch to English">English</button>
-                    <button class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
-                    <button class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
-                </div>
-            </nav>
-
-            <div class="ad-container mobile-ad">
-                <div class="ad-space">
-                    <span>[Mobile Top Ad]</span>
-                </div>
+        <div class="viewer">
+            <div class="body-container">
+                <img src="images/bodyparts/body.webp" class="body-img" alt="Interactive Human Body Diagram for Kids" decoding="async">
+                <button type="button" class="hotspot" style="top:17.7%; left:48.4%;" data-key="head" data-img="images/bodyparts/head.webp" aria-label="Head"></button>
+                <button type="button" class="hotspot" style="top:20.4%; left:68.6%;" data-key="hair" data-img="images/bodyparts/hair.webp" aria-label="Hair"></button>
+                <button type="button" class="hotspot" style="top:34.7%; left:38.8%;" data-key="eyes" data-img="images/bodyparts/eyes.webp" aria-label="Eyes"></button>
+                <button type="button" class="hotspot" style="top:43.4%; left:61.2%;" data-key="cheek" data-img="images/bodyparts/cheek.webp" aria-label="Cheek"></button>
+                <button type="button" class="hotspot" style="top:36.6%; left:49.0%;" data-key="nose" data-img="images/bodyparts/nose.webp" aria-label="Nose"></button>
+                <button type="button" class="hotspot" style="top:42.3%; left:49.3%;" data-key="mouth" data-img="images/bodyparts/mouth.webp" aria-label="Mouth"></button>
+                <button type="button" class="hotspot" style="top:36.3%; left:68.2%;" data-key="ear" data-img="images/bodyparts/ear.webp" aria-label="Ear"></button>
+                <button type="button" class="hotspot" style="top:47.4%; left:48.2%;" data-key="neck" data-img="images/bodyparts/neck.webp" aria-label="Neck"></button>
+                <button type="button" class="hotspot" style="top:56.3%; left:49.5%;" data-key="chest" data-img="images/bodyparts/chest.webp" aria-label="Chest"></button>
+                <button type="button" class="hotspot" style="top:65.9%; left:49.9%;" data-key="stomach" data-img="images/bodyparts/stomach.webp" aria-label="Stomach"></button>
+                <button type="button" class="hotspot" style="top:63.3%; left:32.2%;" data-key="hand" data-img="images/bodyparts/hand.webp" aria-label="Hand"></button>
+                <button type="button" class="hotspot" style="top:61.4%; left:66.3%;" data-key="hand" data-img="images/bodyparts/hand.webp" aria-label="Hand"></button>
+                <button type="button" class="hotspot" style="top:72.9%; left:27.3%;" data-key="fingers" data-img="images/bodyparts/fingers.webp" aria-label="Fingers"></button>
+                <button type="button" class="hotspot" style="top:72.4%; left:72.4%;" data-key="fingers" data-img="images/bodyparts/fingers.webp" aria-label="Fingers"></button>
+                <button type="button" class="hotspot" style="top:78.2%; left:56.9%;" data-key="knee" data-img="images/bodyparts/knee.webp" aria-label="Knee"></button>
+                <button type="button" class="hotspot" style="top:73.6%; left:41.6%;" data-key="thigh" data-img="images/bodyparts/thigh.webp" aria-label="Thigh"></button>
+                <button type="button" class="hotspot" style="top:88.1%; left:56.7%;" data-key="leg" data-img="images/bodyparts/leg.webp" aria-label="Leg"></button>
+                <button type="button" class="hotspot" style="top:93.3%; left:43.3%;" data-key="foot" data-img="images/bodyparts/foot.webp" aria-label="Foot"></button>
             </div>
-
-            <div class="viewer">
-                <div class="body-container">
-                    <img src="images/bodyparts/body.webp" class="body-img" alt="Human Body">
-                    <div class="hotspot" style="top:17.7%; left:48.4%;" data-key="head" data-img="images/bodyparts/head.webp"></div>
-                    <div class="hotspot" style="top: 20.4%; left: 68.6%;" data-key="hair" data-img="images/bodyparts/hair.webp"></div>
-                    <div class="hotspot" style="top: 34.7%; left: 38.8%;" data-key="eyes" data-img="images/bodyparts/eyes.webp"></div>
-                    <div class="hotspot" style="top: 43.4%; left: 61.2%;" data-key="cheek" data-img="images/bodyparts/cheek.webp"></div>
-                    <div class="hotspot" style="top: 36.6%; left: 49.0%;" data-key="nose" data-img="images/bodyparts/nose.webp"></div>    
-                    <div class="hotspot" style="top: 42.3%; left: 49.3%;" data-key="mouth" data-img="images/bodyparts/mouth.webp"></div>    
-                    <div class="hotspot" style="top: 36.3%; left: 68.2%;" data-key="ear" data-img="images/bodyparts/ear.webp"></div>
-                    <div class="hotspot" style="top: 47.4%; left: 48.2%;" data-key="neck" data-img="images/bodyparts/neck.webp"></div>    
-                    <div class="hotspot" style="top: 56.3%; left: 49.5%;" data-key="chest" data-img="images/bodyparts/chest.webp"></div>
-                    <div class="hotspot" style="top: 65.9%; left: 49.9%;" data-key="stomach" data-img="images/bodyparts/stomach.webp"></div>
-                    <div class="hotspot" style="top: 63.3%; left: 32.2%;" data-key="hand" data-img="images/bodyparts/hand.webp"></div>
-                    <div class="hotspot" style="top: 61.4%; left: 66.3%;" data-key="hand" data-img="images/bodyparts/hand.webp"></div>
-                    <div class="hotspot" style="top: 72.9%; left: 27.3%;" data-key="fingers" data-img="images/bodyparts/fingers.webp"></div>
-                    <div class="hotspot" style="top: 72.4%; left: 72.4%;" data-key="fingers" data-img="images/bodyparts/fingers.webp"></div>
-                    <div class="hotspot" style="top: 78.2%; left: 56.9%;" data-key="knee" data-img="images/bodyparts/knee.webp"></div>
-                    <div class="hotspot" style="top: 73.6%; left: 41.6%;" data-key="thigh" data-img="images/bodyparts/thigh.webp"></div>
-                    <div class="hotspot" style="top: 88.1%; left: 56.7%;" data-key="leg" data-img="images/bodyparts/leg.webp"></div> 
-                    <div class="hotspot" style="top: 93.3%; left: 43.3%;" data-key="foot" data-img="images/bodyparts/foot.webp"></div>
-                </div>
-            </div>
-
-            <nav class="bottom-nav">
-                <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-                <a href="activityhub.html?topic=bodyparts" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Body Activities</a>
-            </nav>
-
-            <section class="seo-description-container" id="seoText">
-                <!-- JavaScript will inject the multilingual accordion here -->
-            </section>
-        </main>
-
-        <aside class="desktop-ad">
-            <div class="vertical-ad-space">
-                <span>[Right Skyscraper Ad]</span>
-            </div>
-        </aside>
-
-    </div> <div class="ad-container mobile-ad">
-        <div class="ad-space">
-            <span>[Mobile Bottom Ad]</span>
         </div>
-    </div>
 
-    <div id="popup" class="popup hidden" role="dialog" aria-modal="true">
+        <nav class="bottom-nav" aria-label="Related Body Parts Activities">
+            <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
+            <a href="colors.html" class="home-btn" id="colorsBtn" style="background:#4caf50;">🌈 Learn Colours</a>
+            <a href="activityhub.html?topic=bodyparts" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 Body Activities</a>
+        </nav>
+
+        <!-- Always-Visible Editorial Guide, 16 Body Parts Trilingual Chart & FAQs -->
+        <section class="seo-description-container" id="seoText">
+            <h2>Learn 16 Human Body Parts in English, Hindi &amp; Marathi (Ages 2 – 5)</h2>
+            <p>Our <strong>Interactive Body Parts Diagram</strong> helps toddlers, Playgroup, Nursery, and LKG children build self-awareness and everyday speech. Instead of a flat poster, kids tap glowing dots directly on the character's head, face, arms, and legs to zoom in and hear clear native pronunciation across <strong>English, हिंदी, and मराठी</strong>—with zero page reloads.</p>
+
+            <h3>Complete 16 Body Parts Trilingual Reference Chart</h3>
+            <div class="table-scroll">
+                <table class="body-ref-table">
+                    <thead>
+                        <tr>
+                            <th>Region</th>
+                            <th>English</th>
+                            <th>हिंदी (Hindi)</th>
+                            <th>मराठी (Marathi)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Head &amp; Face</strong></td><td>Head, Hair, Eyes, Cheek, Nose, Mouth, Ear</td><td>सिर, बाल, आंखें, गाल, नाक, मुंह, कान</td><td>डोके, केस, डोळे, गाल, नाक, तोंड, कान</td></tr>
+                        <tr><td><strong>Upper Body &amp; Hands</strong></td><td>Neck, Chest, Stomach, Hand, Fingers</td><td>गर्दन, छाती, पेट, हाथ, उंगलियां</td><td>मान, छाती, पोट, हात, बोटे</td></tr>
+                        <tr><td><strong>Lower Body &amp; Legs</strong></td><td>Thigh, Knee, Leg, Foot</td><td>जांघ, घुटना, पैर, पैर का पंजा</td><td>मांडी, गुडघा, पाय, पाऊल</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Make Body Parts Stick With a 3-Minute Mirror Game</h3>
+            <p>Each time your child taps a glowing dot—such as <strong>Eyes (आंखें / डोळे)</strong> or <strong>Knee (घुटना / गुडघा)</strong>—encourage them to point to that exact spot on their own body or yours. Follow up with interactive <a href="activityhub.html?topic=bodyparts">Body Parts Quizzes &amp; Puzzles</a>, combine with <a href="colors.html">Colours</a> and <a href="shapes.html">Shapes</a> for preschool EVS revision, or print offline identification sheets from our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> and <a href="worksheets.html">Color &amp; Eco Master Bundles</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="body-faq-list">
+                <div class="body-faq-item">
+                    <h4>Is this body parts game suitable for 2-year-olds?</h4>
+                    <p>Yes. Pointing to familiar parts like head, nose, eyes, ears, and stomach is a classic 18-to-30-month milestone, and the large glowing dots make tapping easy for small fingers.</p>
+                </div>
+                <div class="body-faq-item">
+                    <h4>Why teach body part names in English, Hindi, and Marathi together?</h4>
+                    <p>Body parts are among the first words children use to express comfort, pain, or daily routines at home. Knowing both English school terms (<em>Stomach, Knee</em>) and home terms (<em>पेट/पोट, घुटना/गुडघा</em>) builds clear, confident communication.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="popup" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="popupText">
         <div class="popup-content">
-            <span id="closeBtn">✖</span>
-            <img id="popupImg" alt="Part">
+            <button type="button" id="closeBtn" aria-label="Close body part popup">✖</button>
+            <img id="popupImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Body Part">
             <h2 id="popupText"></h2>
-            <p id="closeHint" class="close-hint" style="color: #888; font-size: 1rem; margin-top: 15px; font-weight: bold; background: #eee; padding: 5px 15px; border-radius: 20px; display: inline-block;">Tap anywhere to close</p>
+            <p id="popupSubLangs" class="popup-sub-langs"></p>
+            <p id="closeHint" class="close-hint">Tap anywhere to close ✖</p>
         </div>
     </div>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
             <a href="aboutus.html" id="footerAbout">About Us</a> |
-            <a href="termsandconditions.html" id="footerTerms">Terms & Conditions</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
             <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
             <a href="contactus.html" id="footerContact">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="bodyparts.js?v=4"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="bodyparts.js?v=5.0"></script>
 </body>
 </html>
