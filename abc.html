@@ -3,152 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Advanced SEO Meta Tags -->
-    <title>Learn ABC | English Alphabet for Kids | KidsFunLearnHub</title>
-    <meta name="title" content="Learn ABC | English Alphabet for Kids | KidsFunLearnHub">
-    <meta name="description" content="Learn the English alphabet A to Z! Fun, interactive ABC flashcards with images, sounds, and pronunciation for toddlers and preschoolers.">
-    <meta name="keywords" content="learn abc, alphabet for kids, a for apple, kids abc games, english alphabet, toddler learning, KidsFunLearnHub">
+
+    <title>Learn ABC (A to Z Flashcards with Audio &amp; Pictures) | KidsFunLearnHub</title>
+    <meta name="title" content="Learn ABC (A to Z Flashcards with Audio & Pictures) | KidsFunLearnHub">
+    <meta name="description" content="Free interactive A to Z English alphabet flashcards for toddlers and preschoolers aged 2 to 5. Tap any letter to see A for Apple pictures and hear clear pronunciation in English, Hindi, or Marathi.">
     <meta name="author" content="KidsFunLearnHub">
-    
-    <link rel="canonical" href="https://kidsfunlearnhub.com/abc.html">
 
-    <!-- Open Graph / Social Media -->
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/abc">
+
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/abc.html">
-    <meta property="og:title" content="Learn the ABCs with KidsFunLearnHub">
-    <meta property="og:description" content="Interactive 3D letters, fun vocabulary images, and sound! The best way for kids to learn A to Z.">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/abc-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/abc">
+    <meta property="og:title" content="Learn ABC (A to Z Flashcards with Audio & Pictures) | KidsFunLearnHub">
+    <meta property="og:description" content="Interactive A to Z letter flashcards with vocabulary pictures and clear audio pronunciation for Playgroup, Nursery, and LKG learners.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
-    <!-- Schema.org JSON-LD for SEO -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "EducationalApplication",
-      "name": "Interactive ABC Flashcards",
-      "url": "https://kidsfunlearnhub.com/abc.html",
-      "description": "An interactive tool for toddlers to learn the English alphabet, complete with 3D letters, vocabulary images (like A for Apple), and audio pronunciation.",
+      "name": "Interactive ABC Alphabet Flashcards (A to Z)",
+      "url": "https://www.kidsfunlearnhub.com/abc",
+      "description": "Interactive audio-visual flashcards teaching the English alphabet A to Z with vocabulary images (A for Apple to Z for Zebra) and trilingual audio support.",
       "applicationCategory": "EducationalGame",
       "operatingSystem": "Any",
+      "inLanguage": ["en", "hi", "mr"],
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "toddlers and preschoolers"
       },
-      "publisher": { "@type": "Organization", "name": "KidsFunLearnHub", "url": "https://kidsfunlearnhub.com" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
     }
     </script>
 
-    <link rel="stylesheet" href="abc.css?v=2.2">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="abc.css?v=3.0">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 </head>
 
-<body>
+<body class="page-abc">
 
-    <!-- Cursor Selector -->
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <!-- Floating Bubble Button for Parent Corner -->
-    <a href="parent.html" class="parent-corner bubble-btn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
-        <h1 class="title" id="page-title">🔠 Learn ABC</h1>
-        
-        <!-- Breadcrumb Navigation -->
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <h1 class="title" id="page-title">🔠 Learn ABC (A to Z)</h1>
+        <p class="page-subtitle" id="page-subtitle">Tap any letter below to see its vocabulary picture and hear clear audio pronunciation</p>
+
+        <div class="lang-switcher" role="group" aria-label="Select Audio Language">
+            <button type="button" class="lang-btn active" data-lang="en">English</button>
+            <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+            <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+        </div>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal" id="learningHubNav">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="hubBtnNav">🎮 Activity Hub</a>
+            <a href="guides/" class="home-btn home-btn-purple" id="guidesBtnNav">📖 Parents Guides</a>
         </nav>
     </header>
 
-    <!-- TOP AD ZONE: AdSense Safe -->
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Top Banner Area]</span>
-        </div>
-    </div>
-
-    <!-- MAIN GRID CONTENT -->
     <main class="page-wrapper">
-        <div id="abcGrid" class="container grid" role="list"></div>
+        <div id="abcGrid" class="container grid" role="list" aria-label="English Alphabet Flashcards"></div>
 
-        <!-- Pagination Controls -->
         <div class="card-nav">
-            <button id="nextBtn" class="action-btn">➡ Next Letters</button>
+            <span id="pageIndicator" class="page-indicator">Page 1 of 2 (A–N)</span>
+            <button type="button" id="nextBtn" class="action-btn">➡ Next Letters (O–Z)</button>
         </div>
 
-        <!-- NEW BOTTOM NAVIGATION BUTTONS -->
-        <nav class="bottom-nav">
+        <nav class="bottom-nav" aria-label="Related Alphabet Modules">
             <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-            <a href="abctrace.html" class="home-btn" id="traceBtn" style="background:#4caf50;">Learn Tracing</a>
-            
-            <a href="activityhub.html?topic=alphabets" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">ABC Activities</a>
+            <a href="abcbigsmall.html" class="home-btn" id="bigSmallBtn" style="background:#00897b;">Aa Big &amp; Small</a>
+            <a href="abctrace.html" class="home-btn" id="traceBtn" style="background:#4caf50;">✏️ ABC Tracing</a>
+            <a href="activityhub.html?topic=alphabets" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 ABC Activities</a>
         </nav>
+
+        <!-- Always-Visible Editorial Guide, A–Z Reference Chart & FAQs -->
+        <section class="seo-description-container" id="seoText">
+            <h2>Learn the English Alphabet A to Z With Pictures &amp; Audio (Ages 2 – 5)</h2>
+            <p>Our <strong>Interactive ABC Learning Zone</strong> helps Playgroup, Nursery, and LKG children connect every letter from <strong>A to Z</strong> with a clear vocabulary word and picture. Tap any tile to open a distraction-free dual-image popup showing the letter alongside its familiar object—plus optional <strong>Hindi</strong> and <strong>Marathi</strong> meanings using the language toggle above.</p>
+
+            <h3>Complete A to Z Picture Vocabulary Reference Chart</h3>
+            <div class="table-scroll">
+                <table class="abc-ref-table">
+                    <thead>
+                        <tr>
+                            <th>Letters</th>
+                            <th>English Picture Words</th>
+                            <th>हिंदी (Hindi)</th>
+                            <th>मराठी (Marathi)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>A – E</strong></td><td>Apple, Ball, Cat, Dog, Elephant</td><td>सेब, गेंद, बिल्ली, कुत्ता, हाथी</td><td>सफरचंद, चेंडू, मांजर, कुत्रा, हत्ती</td></tr>
+                        <tr><td><strong>F – J</strong></td><td>Fish, Grapes, Horse, Ice Cream, Jug</td><td>मछली, अंगूर, घोड़ा, आइसक्रीम, जग</td><td>मासा, द्राक्षे, घोडा, आईस्क्रीम, जग</td></tr>
+                        <tr><td><strong>K – O</strong></td><td>Kite, Lion, Monkey, Nest, Orange</td><td>पतंग, शेर, बंदर, घोंसला, संतरा</td><td>पतंग, सिंह, माकड, घरटे, संत्री</td></tr>
+                        <tr><td><strong>P – T</strong></td><td>Parrot, Queen, Rabbit, Sun, Tiger</td><td>तोता, रानी, खरगोश, सूरज, बाघ</td><td>पोपट, राणी, ससा, सूर्य, वाघ</td></tr>
+                        <tr><td><strong>U – Z</strong></td><td>Umbrella, Van, Watch, X-ray, Yak, Zebra</td><td>छाता, वैन, घड़ी, एक्स-रे, याक, ज़ेबरा</td><td>छत्री, व्हॅन, घड्याळ, एक्स-रे, याक, झेब्रा</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Build a Complete A–Z Learning Routine at Home</h3>
+            <p>Singing the ABC song is a fun start, but true literacy begins when a child recognizes letters out of order. Introduce <strong>3 or 4 letters per week</strong> here, pair uppercase and lowercase forms on <a href="abcbigsmall.html">Big &amp; Small Letters (Aa–Zz)</a>, practice proper stroke direction on <a href="abctrace.html">ABC Tracing</a>, and test recall with <a href="findabc.html">Find The Alphabet</a>. For offline pencil practice, download our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> or <a href="worksheets.html">Color &amp; Eco Master Bundles</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="abc-faq-list">
+                <div class="abc-faq-item">
+                    <h4>Why does each card show both the letter artwork and the lowercase letter below it?</h4>
+                    <p>Showing both forms gently familiarizes Nursery kids with lowercase shapes early, making the jump to storybooks much smoother.</p>
+                </div>
+                <div class="abc-faq-item">
+                    <h4>Should my toddler trace letters right away or focus on recognition first?</h4>
+                    <p>Focus on visual recognition and clear sounds first (ages 2–3), build finger grip using our <a href="guides/pre-writing-strokes-guide.html">Pre-Writing Strokes Guide</a>, and start structured A–Z tracing around ages 3.5 to 4.5.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- SEO Friendly Introduction Box -->
-    <section class="seo-description-container">
-        <h2>About The Alphabet Learning Zone</h2>
-        <p>Welcome to the KidsFunLearnHub ABC Learning Zone! This interactive digital alphabet board is designed to help early learners master their ABCs. Tap on any letter to see it come to life with a large pop-up image and hear its phonetic sound. This engaging activity helps toddlers connect letters to familiar words—like A for Apple and B for Ball—boosting their vocabulary, pronunciation, and early reading skills.</p>
-        <p><strong>Learning Outcomes:</strong> Phonetic awareness, letter-object association, auditory-visual memory, and foundational literacy.</p>
-
-        <details class="seo-accordion">
-            <summary>
-                <span class="read-more-btn"></span>
-            </summary>
-            
-            <div class="seo-content-wrapper">
-                <h3>How to Play & Educational Benefits</h3>
-                <p>Digital flashcards create a powerful cause-and-effect learning environment. When a child taps a specific letter, the full-screen pop-up removes all background clutter and focuses their complete attention on the character and its corresponding object. This isolated visual focus drastically improves working memory retention compared to traditional, crowded alphabet charts. It allows children to study the unique structural shape of each letter without distraction.</p>
-                <p>The true educational value of this interactive tool lies in its immediate auditory feedback. As the colorful image pops up, children hear a crystal-clear human pronunciation of the letter and its associated word. This bridges the critical gap between simply singing the alphabet song and actually understanding phonetic sounds. By linking the visual symbol of 'C' with the spoken word "Cat," toddlers lay the necessary neurological groundwork for reading books independently.</p>
-
-                <h3>Frequently Asked Questions (FAQs)</h3>
-                <p><strong>Is this activity good for speech development?</strong><br>Yes! The interactive audio encourages toddlers to mimic the clear pronunciations, which is highly beneficial for early speech articulation and building conversational confidence.</p>
-                <p><strong>Do you offer printable ABC flashcards?</strong><br>Absolutely! Parents and teachers can download our high-quality, free printable A to Z alphabet flashcards and tracing worksheets directly from the Parents Corner for offline handwriting practice.</p>
+    <div id="popup" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="popupName">
+        <div class="popup-card">
+            <div class="popup-images">
+                <img id="popupImgLetter" src="" alt="Alphabet Letter">
+                <span class="plus-sign" aria-hidden="true">➕</span>
+                <img id="popupImgWord" src="" alt="Alphabet Vocabulary Word">
             </div>
-        </details>
-    </section>
-
-    <!-- BOTTOM AD ZONE -->
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Bottom Banner Area]</span>
+            <h2 id="popupName"></h2>
+            <p id="popupSubLangs" class="popup-sub-langs"></p>
+            <button type="button" class="close-btn" id="closePopupBtn">Close ✖</button>
         </div>
-    </div>
-
-    <!-- POPUP OVERLAY -->
-    <div id="popup" class="popup hidden" role="dialog" aria-modal="true">
-      <div class="popup-card">
-        <div class="popup-images">
-            <img id="popupImgLetter" alt="Alphabet Letter">
-            <span class="plus-sign">➕</span>
-            <img id="popupImgWord" alt="Alphabet Vocabulary Word">
-        </div>
-        <h2 id="popupName"></h2>
-        <button class="close-btn" id="closePopupBtn">Close ✖</button>
-      </div>
     </div>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
-            <a href="aboutus.html">About Us</a> |
-            <a href="termsandconditions.html">Terms & Conditions</a> |
-            <a href="privacy.html">Privacy Policy</a> |
+            <a href="aboutus.html" id="footerAbout">About Us</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
+            <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
-            <a href="disclaimer.html">Disclaimer</a> |
-            <a href="contactus.html">Contact Us</a>
+            <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
+            <a href="contactus.html" id="footerContact">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="abc.js?v=2.2"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="abc.js?v=3.0"></script>
 </body>
 </html>
