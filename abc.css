@@ -592,3 +592,20 @@ header {
     .bottom-nav { gap: 10px; }
     .bottom-nav .home-btn { width: 100%; max-width: 280px; }
 }
+
+
+/* Smooth Popup Image Transition & Soft Loading Shimmer */
+.popup-images img {
+    transition: opacity 0.16s ease-out;
+}
+
+.popup-images img.is-loading {
+    background: linear-gradient(90deg, #e8f5e9 25%, #f1f8e9 50%, #e8f5e9 75%);
+    background-size: 200% 100%;
+    animation: imgShimmer 1.1s infinite linear;
+}
+
+@keyframes imgShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
