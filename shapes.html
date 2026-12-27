@@ -3,125 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Learn Shapes | 2D Geometry for Kids | KidsFunLearnHub</title>
-    <meta name="title" content="Learn Shapes | 2D Geometry for Kids | KidsFunLearnHub">
-    <meta name="description" content="Learn basic shapes and geometry for kids! Interactive flashcards connecting shapes like circles and squares to real-world objects with sounds and animations.">
-    <meta name="keywords" content="learn shapes, kids geometry, 2d shapes, circle square triangle, toddler learning, KidsFunLearnHub, early education">
+
+    <title>Learn 10 Basic 2D Shapes in English, Hindi &amp; Marathi | KidsFunLearnHub</title>
+    <meta name="title" content="Learn 10 Basic 2D Shapes in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta name="description" content="Free interactive 2D shapes flashcards for toddlers and preschoolers aged 2 to 5. Tap any shape like Circle, Square, or Triangle to match real-world objects with English, Hindi, and Marathi audio.">
     <meta name="author" content="KidsFunLearnHub">
-    
-    <link rel="canonical" href="https://kidsfunlearnhub.com/shapes.html">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/shapes">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/shapes.html">
-    <meta property="og:title" content="Learn Shapes with KidsFunLearnHub">
-    <meta property="og:description" content="Interactive shapes! Tap to see how basic geometry connects to real-world objects.">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/shapes-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/shapes">
+    <meta property="og:title" content="Learn 10 Basic 2D Shapes in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta property="og:description" content="Interactive shape flashcards connecting Circle, Square, Triangle, Rectangle, and more to everyday real-world objects with trilingual audio.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "EducationalApplication",
-      "name": "Interactive Shapes Learning",
-      "url": "https://kidsfunlearnhub.com/shapes.html",
-      "description": "An interactive educational tool for toddlers to visually connect 2D geometric shapes to recognizable real-world objects.",
+      "name": "Interactive Trilingual 2D Shapes Flashcards",
+      "url": "https://www.kidsfunlearnhub.com/shapes",
+      "description": "Interactive audio-visual flashcards connecting 10 basic 2D geometric shapes to real-world objects in English, Hindi, and Marathi.",
       "applicationCategory": "EducationalGame",
       "operatingSystem": "Any",
+      "inLanguage": ["en", "hi", "mr"],
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "toddlers and preschoolers"
       },
-      "publisher": { "@type": "Organization", "name": "KidsFunLearnHub", "url": "https://kidsfunlearnhub.com" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
     }
     </script>
 
-    <link rel="stylesheet" href="shapes.css?v=2">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="shapes.css?v=3.0">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 </head>
 
-<body>
+<body class="page-shapes">
 
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
         <h1 class="title" id="page-title">🟢 Learn Shapes</h1>
-        
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" id="hubBtnNav" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <p class="page-subtitle" id="page-subtitle">Tap any 2D shape card to see its real-world object match and hear its name in English, Hindi, or Marathi</p>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal" id="learningHubNav">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="hubBtnNav">🎮 Activity Hub</a>
+            <a href="guides/" class="home-btn home-btn-purple" id="guidesBtnNav">📖 Parents Guides</a>
         </nav>
     </header>
 
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Top Banner Area]</span>
-        </div>
-    </div>
-
     <main class="page-wrapper">
-        
+
         <nav class="language-container" aria-label="Language Selection">
             <div class="language-selector">
-                <button class="lang-btn" data-lang="en" aria-label="Switch to English">English</button>
-                <button class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
-                <button class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
+                <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English">English</button>
+                <button type="button" class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
             </div>
         </nav>
 
-        <div id="shapesGrid" class="grid-container" role="list"></div>
+        <div id="shapesGrid" class="grid-container" role="list" aria-label="2D Geometric Shapes Flashcards"></div>
 
-        <nav class="bottom-nav">
+        <nav class="bottom-nav" aria-label="Related Shape Modules">
             <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-            <a href="shapestrace.html" class="home-btn" id="traceBtn" style="background:#4caf50;">✏️ Practice Tracing!</a>
-            <a href="activityhub.html?topic=shapes" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Shapes Activities</a>
+            <a href="shapestrace.html" class="home-btn" id="traceBtn" style="background:#4caf50;">✏️ Practice Shape Tracing</a>
+            <a href="activityhub.html?topic=shapes" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 Shapes Activities</a>
         </nav>
+
+        <!-- Always-Visible Editorial Guide, 10 Shapes Trilingual Chart & FAQs -->
+        <section class="seo-description-container" id="seoText">
+            <h2>Learn 10 Basic 2D Shapes in English, Hindi &amp; Marathi (Ages 2 – 5)</h2>
+            <p>Our <strong>Interactive Shapes Learning Zone</strong> helps Playgroup, Nursery, and LKG learners connect abstract 2D geometry to objects they spot every day at home. Tap any shape card above to open a clean dual-image popup linking the shape directly to a familiar real-world item—with instant native pronunciation across <strong>English, हिंदी, and मराठी</strong> and zero page reloads.</p>
+
+            <h3>Complete 10 Basic Shapes Trilingual Reference Chart</h3>
+            <div class="table-scroll">
+                <table class="shapes-ref-table">
+                    <thead>
+                        <tr>
+                            <th>English</th>
+                            <th>हिंदी (Hindi)</th>
+                            <th>मराठी (Marathi)</th>
+                            <th>Sides / Corners</th>
+                            <th>Everyday Real-World Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Circle</strong></td><td>वृत्त (गोल)</td><td>वर्तुळ (गोल)</td><td>0 sides, round</td><td>Clock, roti, coin, wheel, bangle</td></tr>
+                        <tr><td><strong>Square</strong></td><td>वर्ग (चौकोर)</td><td>चौरस (चौकोन)</td><td>4 equal sides</td><td>Carrom board, handkerchief, bread slice</td></tr>
+                        <tr><td><strong>Triangle</strong></td><td>त्रिकोण</td><td>त्रिकोण</td><td>3 sides, 3 corners</td><td>Samosa, pizza slice, hanger, party hat</td></tr>
+                        <tr><td><strong>Rectangle</strong></td><td>आयत</td><td>आयत</td><td>4 sides (2 long, 2 short)</td><td>Door, notebook, mobile phone, TV screen</td></tr>
+                        <tr><td><strong>Oval</strong></td><td>अंडाकार</td><td>लंबवर्तुळ</td><td>0 sides, stretched circle</td><td>Egg, mirror, watermelon, balloon</td></tr>
+                        <tr><td><strong>Star</strong></td><td>तारा</td><td>चांदणी</td><td>Pointed tips</td><td>Night sky star, starfish, reward sticker</td></tr>
+                        <tr><td><strong>Heart</strong></td><td>दिल</td><td>हृदय</td><td>Curved top, pointed bottom</td><td>Greeting card, leaf, cushion</td></tr>
+                        <tr><td><strong>Diamond</strong></td><td>हीरा</td><td>समभुज चौकोन</td><td>4 slanted sides</td><td>Kite (पतंग), kaju katli sweet, road sign</td></tr>
+                        <tr><td><strong>Pentagon</strong></td><td>पंचभुज</td><td>पंचकोन</td><td>5 sides, 5 corners</td><td>House outline, football patch</td></tr>
+                        <tr><td><strong>Hexagon</strong></td><td>षट्भुज</td><td>षटकोन</td><td>6 sides, 6 corners</td><td>Honeycomb cell, bolt nut, pencil tip</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>How to Turn Shape Recognition Into Early Math &amp; Pre-Writing Readiness</h3>
+            <p>Recognizing curves, corners, and straight sides prepares children directly for writing letters and numbers (see our <a href="guides/pre-writing-strokes-guide.html">Pre-Writing Strokes Guide</a>). Start with a fun room-hunt for <strong>Circle, Square, Triangle, and Rectangle</strong>, then practice drawing every shape on <a href="shapestrace.html">Interactive Shape Tracing</a>, reinforce recall with <a href="findshape.html">Find The Shape</a> and <a href="shadowshape.html">Shape Shadow Matching</a>, or print A4 sheets from our <a href="worksheetsfree.html">Free Printable Worksheets</a> and <a href="worksheets.html">Color &amp; Eco Master Bundles</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="shapes-faq-list">
+                <div class="shapes-faq-item">
+                    <h4>Which shapes should a 2.5-to-3-year-old learn first?</h4>
+                    <p>Start with the 4 foundational shapes—<strong>Circle, Square, Triangle, and Rectangle</strong>—plus playful favorites like <strong>Star</strong> and <strong>Heart</strong>. Introduce <strong>Oval, Diamond, Pentagon, and Hexagon</strong> gently in LKG and UKG.</p>
+                </div>
+                <div class="shapes-faq-item">
+                    <h4>How do I explain the difference between a Square and a Rectangle?</h4>
+                    <p>Trace the edges together with a finger: show that all four sides of a <strong>Square (चौरस)</strong> are the same length like a carrom board, while a <strong>Rectangle (आयत)</strong> has two long sides and two short sides like a door or mobile phone.</p>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-   <section class="seo-description-container" id="seoText">
-                <!-- JavaScript will inject the multilingual accordion here -->
-            </section>
-
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Bottom Banner Area]</span>
-        </div>
-    </div>
-
-    <div id="popup" class="popup hidden" role="dialog" aria-modal="true">
+    <div id="popup" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="popupName">
         <div class="popup-card">
             <div class="popup-images">
-                <img id="popupImgShape" alt="Basic Shape">
-                <span class="plus-sign">➡</span>
-                <img id="popupImgObject" alt="Real World Object">
+                <img id="popupImgShape" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Basic Shape">
+                <span class="plus-sign" aria-hidden="true">➡</span>
+                <img id="popupImgObject" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Real World Object">
             </div>
             <h2 id="popupName"></h2>
+            <p id="popupSubLangs" class="popup-sub-langs"></p>
             <p id="closeHint" class="close-hint">Tap anywhere to close ✖</p>
         </div>
     </div>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
-             <a href="aboutus.html" id="footerAbout">About Us</a> |
-            <a href="termsandconditions.html" id="footerTerms">Terms & Conditions</a> |
+            <a href="aboutus.html" id="footerAbout">About Us</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
             <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
             <a href="contactus.html" id="footerContact">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="shapes.js?v=2"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="shapes.js?v=3.0"></script>
 </body>
 </html>
