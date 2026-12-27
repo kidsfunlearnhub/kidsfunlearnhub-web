@@ -3,122 +3,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Learn Numbers 1 to 40 | Counting for Kids | KidsFunLearnHub</title>
-    <meta name="title" content="Learn Numbers 1 to 40 | Counting for Kids | KidsFunLearnHub">
-    <meta name="description" content="Learn numbers and counting for kids! Fun, interactive number flashcards with images, sounds, and pronunciation for toddlers and preschoolers from 1 to 40.">
-    <meta name="keywords" content="learn numbers, counting for kids, 1 to 40, kids math games, toddler learning, KidsFunLearnHub, early education">
+
+    <title>Learn Numbers 1 to 40 in English, Hindi &amp; Marathi | KidsFunLearnHub</title>
+    <meta name="title" content="Learn Numbers 1 to 40 in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta name="description" content="Free interactive 1 to 40 number flashcards for toddlers and preschoolers aged 2 to 6. Tap any number to see countable objects and hear clear pronunciation in English, Hindi, and Marathi.">
     <meta name="author" content="KidsFunLearnHub">
-    
-    <link rel="canonical" href="https://kidsfunlearnhub.com/numbers.html">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/numbers">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kidsfunlearnhub.com/numbers.html">
-    <meta property="og:title" content="Learn Numbers 1-40 with KidsFunLearnHub">
-    <meta property="og:description" content="Interactive 3D numbers, fun counting images, and sound! The best way for kids to learn how to count.">
-    <meta property="og:image" content="https://kidsfunlearnhub.com/images/numbers-preview.jpg"> 
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/numbers">
+    <meta property="og:title" content="Learn Numbers 1 to 40 in English, Hindi & Marathi | KidsFunLearnHub">
+    <meta property="og:description" content="Interactive visual number flashcards with countable objects and audio pronunciation from 1 to 40 in English, Hindi, and Marathi.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "EducationalApplication",
-      "name": "Interactive Numbers & Counting 1-40",
-      "url": "https://kidsfunlearnhub.com/numbers.html",
-      "description": "An interactive tool for toddlers to learn numbers and counting up to 40, complete with digits, object counting images, and audio pronunciation.",
+      "name": "Interactive Numbers Flashcards 1 to 40",
+      "url": "https://www.kidsfunlearnhub.com/numbers",
+      "description": "Interactive audio-visual flashcards teaching numbers 1 to 40 with countable picture sets in English, Hindi, and Marathi.",
       "applicationCategory": "EducationalGame",
       "operatingSystem": "Any",
+      "inLanguage": ["en", "hi", "mr"],
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "toddlers and preschoolers"
       },
-      "publisher": { "@type": "Organization", "name": "KidsFunLearnHub", "url": "https://kidsfunlearnhub.com" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com/"
+      }
     }
     </script>
 
-    <link rel="stylesheet" href="numbers.css?v=3">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="numbers.css?v=4.0">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 </head>
 
-<body>
+<body class="page-numbers">
 
-    <!-- <div class="cursor-dropdown" aria-label="Select Custom Cursor">
-        <select id="cursorSelect">
-            <option value="">Default Cursor</option>
-            <option value="dinosaur.png">🦖 Dinosaur</option>
-            <option value="star.png">⭐ Star</option>
-        </select>
-    </div> -->
-
-    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parent Corner">
-        👨‍👩‍👧 Parent Corner
+    <a href="parent.html" class="parent-corner bubble-btn" id="parentCornerBtn" aria-label="Go to Parents Corner">
+        👨‍👩‍👧 Parents Corner
     </a>
 
     <header>
-        <h1 class="title" id="page-title">🔢 Learn Numbers</h1>
-        
-        <nav class="home-nav">
-          <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
-          <a href="activityhub.html" class="home-btn" id="hubBtnNav" style="background:#ff9800; margin-left:10px;">🎮 Activity Hub</a>
+        <h1 class="title" id="page-title">🔢 Learn Numbers (1–40)</h1>
+        <p class="page-subtitle" id="page-subtitle">Tap any number card to see matching objects and hear its name in English, Hindi, or Marathi</p>
+
+        <div class="lang-switcher" role="group" aria-label="Select Language">
+            <button type="button" class="lang-btn active" data-lang="en">English</button>
+            <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+            <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+        </div>
+
+        <nav class="home-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="home-btn" id="homeBtnNav">🏠 Home</a>
+            <a href="hub.html" class="home-btn home-btn-teal" id="learningHubNav">📚 Learning Hub</a>
+            <a href="activityhub.html" class="home-btn home-btn-orange" id="hubBtnNav">🎮 Activity Hub</a>
+            <a href="guides/" class="home-btn home-btn-purple" id="guidesBtnNav">📖 Parents Guides</a>
         </nav>
     </header>
 
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Top Banner Area]</span>
-        </div>
-    </div>
-
     <main class="page-wrapper">
-        <div id="numberGrid" class="container grid" role="list"></div>
+        <div id="numberGrid" class="container grid" role="list" aria-label="Number Flashcards"></div>
 
         <div class="card-nav">
-            <button id="nextBtn" class="action-btn">➡ Next Numbers</button>
+            <span id="pageIndicator" class="page-indicator">Page 1 of 2 (1–20)</span>
+            <button type="button" id="nextBtn" class="action-btn">➡ Next Numbers (21–40)</button>
         </div>
 
-        <nav class="bottom-nav">
+        <nav class="bottom-nav" aria-label="Related Number Modules">
             <a href="hub.html" class="home-btn" id="backBtn" style="background:#e91e63;">⬅ Back</a>
-            <a href="numberstrace.html" class="home-btn" id="traceBtn" style="background:#4caf50;">Number Tracing</a>
-            <a href="activityhub.html?topic=numbers" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">Numbers Activities</a>
+            <a href="numberscount.html" class="home-btn" id="countBtn" style="background:#00897b;">🖐️ Count 1–40</a>
+            <a href="numberstrace.html" class="home-btn" id="traceBtn" style="background:#4caf50;">✏️ Number Tracing</a>
+            <a href="activityhub.html?topic=numbers" class="home-btn" id="activitiesBtn" style="background:#9c27b0;">🎮 Numbers Activities</a>
         </nav>
+
+        <!-- Always-Visible Editorial Guide, 1–40 Trilingual Reference Chart & FAQs -->
+        <section class="seo-description-container" id="seoText">
+            <h2>Learn Numbers 1 to 40 in English, Hindi &amp; Marathi (Ages 2 – 6)</h2>
+            <p>Our <strong>Interactive Numbers Flashcards</strong> bridge the gap between recognizing a written digit and understanding its real quantity. Tap any tile from <strong>1 to 40</strong> to open a distraction-free popup showing the numeral alongside that exact number of friendly pictures, paired with clear native pronunciation. Use the language toggle above to switch instantly between <strong>English digits (1–40)</strong> and <strong>Devanagari digits (१–४०)</strong> in Hindi and Marathi.</p>
+
+            <h3>Numbers 1 to 40 Trilingual Reference Chart (English | हिंदी | मराठी)</h3>
+            <div class="table-scroll">
+                <table class="num-ref-table">
+                    <thead>
+                        <tr>
+                            <th>Range</th>
+                            <th>English</th>
+                            <th>हिंदी (Hindi)</th>
+                            <th>मराठी (Marathi)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>1 – 5</strong></td><td>One, Two, Three, Four, Five</td><td>एक, दो, तीन, चार, पांच</td><td>एक, दोन, तीन, चार, पाच</td></tr>
+                        <tr><td><strong>6 – 10</strong></td><td>Six, Seven, Eight, Nine, Ten</td><td>छह, सात, आठ, नौ, दस</td><td>सहा, सात, आठ, नऊ, दहा</td></tr>
+                        <tr><td><strong>11 – 15</strong></td><td>Eleven, Twelve, Thirteen, Fourteen, Fifteen</td><td>ग्यारह, बारह, तेरह, चौदह, पंद्रह</td><td>अकरा, बारा, तेरा, चौदा, पंधरा</td></tr>
+                        <tr><td><strong>16 – 20</strong></td><td>Sixteen, Seventeen, Eighteen, Nineteen, Twenty</td><td>सोलह, सत्रह, अठारह, उन्नीस, बीस</td><td>सोळा, सतरा, अठरा, एकोणीस, वीस</td></tr>
+                        <tr><td><strong>21 – 25</strong></td><td>Twenty-one to Twenty-five</td><td>इक्कीस, बाईस, तेईस, चौबीस, पच्चीस</td><td>एकवीस, बावीस, तेवीस, चोवीस, पंचवीस</td></tr>
+                        <tr><td><strong>26 – 30</strong></td><td>Twenty-six to Thirty</td><td>छब्बीस, सत्ताईस, अट्ठाईस, उन्तीस, तीस</td><td>सव्वीस, सत्तावीस, अठ्ठावीस, एकोणतीस, तीस</td></tr>
+                        <tr><td><strong>31 – 35</strong></td><td>Thirty-one to Thirty-five</td><td>इकतीस, बत्तीस, तैंतीस, चौंतीस, पैंतीस</td><td>एकतीस, बत्तीस, तेहतीस, चौतीस, पस्तीस</td></tr>
+                        <tr><td><strong>36 – 40</strong></td><td>Thirty-six to Forty</td><td>छत्तीस, सैंतीस, अड़तीस, उनतालीस, चालीस</td><td>छत्तीस, सदतीस, अडतीस, एकोणचाळीस, चाळीस</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Complete Early Math Path on KidsFunLearnHub</h3>
+            <p>Once your child recognizes digits 1–10 here, practice one-by-one object counting on <a href="numberscount.html">Interactive Counting 1–40</a>, learn stroke direction on <a href="numberstrace.html">English Number Tracing</a> or <a href="devnagaarinumberstrace.html">Devanagari Number Tracing (१–४०)</a>, and test recall with <a href="findnumber.html">Find The Number</a>. For offline pencil practice, explore our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> and <a href="worksheets.html">Color &amp; Eco Master Bundles</a>.</p>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="num-faq-list">
+                <div class="num-faq-item">
+                    <h4>How many numbers should a 3-year-old learn first?</h4>
+                    <p>Focus on <strong>1 to 10</strong> first until your child can both name each digit and count real household objects (spoons, blocks, grapes) accurately. Expand to 11–20 in Nursery/LKG and 21–40 in UKG.</p>
+                </div>
+                <div class="num-faq-item">
+                    <h4>Why does the popup show repeated pictures next to every digit?</h4>
+                    <p>Seeing five elephants beside "5" helps young learners connect the abstract symbol to a visual quantity instead of memorizing digits as meaningless shapes.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <section class="seo-description-container" id="seoText">
-                <!-- JavaScript will inject the multilingual accordion here -->
-            </section>
-            
-    <div class="ad-container">
-        <div class="ad-space">
-            <span>[AdSense Bottom Banner Area]</span>
+    <div id="popup" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="popupName">
+        <div class="popup-card">
+            <div class="popup-images">
+                <img id="popupImgDigit" src="" alt="Number Digit">
+                <span class="plus-sign" aria-hidden="true">🟰</span>
+                <div id="popupRepeatedObjects" class="repeated-images-container"></div>
+            </div>
+            <h2 id="popupName"></h2>
+            <p id="popupSubLangs" class="popup-sub-langs"></p>
+            <button type="button" class="close-btn" id="closePopupBtn">Close ✖</button>
         </div>
-    </div>
-
-    <div id="popup" class="popup hidden" role="dialog" aria-modal="true">
-      <div class="popup-card">
-        <div class="popup-images">
-            <img id="popupImgDigit" alt="Number Digit">
-            <span class="plus-sign">🟰</span>
-            
-            <div id="popupRepeatedObjects" class="repeated-images-container"></div>
-            
-        </div>
-        <h2 id="popupName"></h2>
-        <button class="close-btn" id="closePopupBtn">Close ✖</button>
-      </div>
     </div>
 
     <footer class="footer">
         <nav aria-label="Footer Navigation">
             <a href="aboutus.html" id="footerAbout">About Us</a> |
-            <a href="termsandconditions.html" id="footerTerms">Terms & Conditions</a> |
+            <a href="termsandconditions.html" id="footerTerms">Terms &amp; Conditions</a> |
             <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> |
             <a href="refundpolicy.html" id="footerRefund">Refund Policy</a> |
             <a href="disclaimer.html" id="footerDisclaimer">Disclaimer</a> |
             <a href="contactus.html" id="footerContact">Contact Us</a>
         </nav>
-        <p class="copyright">© 2026 KidsFunLearnHub. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 KidsFunLearnHub. All rights reserved.</p>
     </footer>
 
-    <script src="numbers.js?v=5.6"></script>
+    <script src="global.js?v=1.1"></script>
+    <script src="numbers.js?v=6.0"></script>
 </body>
 </html>
