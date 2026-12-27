@@ -459,3 +459,77 @@ header {
     .bottom-nav { gap: 10px; }
     .bottom-nav .home-btn { width: 100%; max-width: 280px; }
 }
+
+/* =========================================
+   SHAPE TRACING OVERRIDES (shapestrace.html)
+   ========================================= */
+.page-shapestrace .grid-container {
+    gap: 26px;
+    max-width: 1020px;
+}
+
+.page-shapestrace .card {
+    width: 190px;
+    min-height: 200px;
+    padding: 16px 14px 12px 14px;
+    position: relative;
+    z-index: 1;
+    justify-content: center;
+}
+
+.page-shapestrace .card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.16);
+    border-bottom-color: #2196f3;
+}
+
+.page-shapestrace .card.active {
+    transform: scale(1.42);
+    z-index: 100;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    border-bottom-color: #ff9800;
+}
+
+.page-shapestrace svg {
+    width: 100%;
+    height: auto;
+    max-width: 136px;
+    overflow: visible;
+}
+
+.page-shapestrace .guide-line {
+    fill: none;
+    stroke: #e0e0e0;
+    stroke-width: 16;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 12 16;
+}
+
+.page-shapestrace .tracing-line {
+    fill: none;
+    stroke: #ff5722;
+    stroke-width: 16;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.page-shapestrace .shape-label {
+    font-size: 1.04rem;
+    font-weight: bold;
+    color: #334155;
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .page-shapestrace .grid-container { gap: 14px; }
+    .page-shapestrace .card {
+        width: 142px;
+        min-height: 158px;
+        padding: 12px 10px 10px 10px;
+        border-radius: 18px;
+    }
+    .page-shapestrace svg { max-width: 104px; }
+    .page-shapestrace .card.active { transform: scale(1.22); z-index: 100; }
+    .page-shapestrace .shape-label { font-size: 0.9rem; margin-top: 6px; }
+}
