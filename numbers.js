@@ -1,82 +1,39 @@
 "use strict";
 
-window.onload = function() {
-
-    /////////////////////////////////////////////////
-    // 1. LANGUAGE DICTIONARY & SETUP
-    /////////////////////////////////////////////////
-
-    let currentLang = localStorage.getItem('mySecretLanguage') || 'en';
+document.addEventListener("DOMContentLoaded", () => {
+    let currentLang = "en";
+    try {
+        currentLang = localStorage.getItem("mySecretLanguage") || "en";
+    } catch (e) {
+        currentLang = "en";
+    }
+    if (!["en", "hi", "mr"].includes(currentLang)) currentLang = "en";
 
     const uiDictionary = {
-        "page-title": { en: "🔢 Learn Numbers", hi: "🔢 नंबर सीखें", mr: "🔢 क्रमांक शिका" },
-        "homeBtnNav": { en: "🏠 Home", hi: "🏠 होम", mr: "🏠 होम" },
-        "hubBtnNav": { en: "🎮 Activity Hub", hi: "🎮 एक्टिविटी हब", mr: "🎮 ऍक्टिव्हिटी हब" },
-        "parentCornerBtn": { en: "👨‍👩‍👧 Parent Corner", hi: "👨‍👩‍👧 पेरेंट कॉर्नर", mr: "👨‍👩‍👧 पेरेंट कॉर्नर" },
-        "nextBtn": { en: "➡ Next Numbers", hi: "➡ अगले नंबर", mr: "➡ पुढील क्रमांक" },
-        "backBtn": { en: "⬅ Back", hi: "⬅ पीछे", mr: "⬅ मागे" },
-        "traceBtn": { en: "Number Tracing", hi: "नंबर ट्रेसिंग", mr: "अंक ट्रेसिंग" },
-        "activitiesBtn": { en: "Numbers Activities", hi: "नंबर गतिविधियां", mr: "अंक ऍक्टिव्हिटीज" },
-        "closePopupBtn": { en: "Close ✖", hi: "बंद करें ✖", mr: "बंद करा ✖" },
-        "seoText": {
-            en: `
-                <h2>About The Interactive Numbers Learning Zone</h2>
-                <p>Welcome to the KidsFunLearnHub Numbers Learning Zone! This interactive digital math board is designed to help early learners grasp the magic of numbers. Tap on any digit to see it come to life with fun, countable images and hear its exact pronunciation, seamlessly connecting abstract numbers to visual quantities.</p>
-                <p><strong>Learning Outcomes:</strong> Number recognition, 1-to-1 correspondence, early math readiness, and multilingual counting vocabulary.</p>
-                <details class="seo-accordion">
-                    <summary><span class="read-more-btn"></span></summary>
-                    <div class="seo-content-wrapper">
-                        <h3>How to Play & Educational Benefits</h3>
-                        <p>Understanding that the symbol "3" actually represents three physical items is a massive cognitive leap for a toddler. By tapping a number on the screen, children are instantly rewarded with a pop-up showing that exact quantity of fun objects. This engaging cause-and-effect mechanic effectively teaches "1-to-1 correspondence," which is the absolute foundation of all future mathematics and problem-solving.</p>
-                        <p>To fully support our diverse early learners, this interactive counting tool features built-in multilingual audio. As the countable objects pop up, your child will hear clear human pronunciations. They can learn to count in English, and instantly switch to hear the regional Devanagari equivalents, such as learning 'Ek' (एक) in Hindi and Marathi. This creates a highly versatile, trilingual foundation for preschool math.</p>
-                        <h3>Frequently Asked Questions (FAQs)</h3>
-                        <p><strong>Does this activity teach tracing or just counting?</strong><br>This specific page focuses heavily on number recognition, auditory counting, and quantity association. If your child is ready to start writing, you can explore our free printable tracing resources.</p>
-                        <p><strong>Can I download counting worksheets?</strong><br>Yes! Parents can access our high-quality, free PDF number tracing and counting worksheets directly from the Parents Corner for hands-on, screen-free practice.</p>
-                    </div>
-                </details>
-            `,
-            hi: `
-                <h2>इंटरएक्टिव नंबर्स लर्निंग ज़ोन के बारे में</h2>
-                <p>KidsFunLearnHub के नंबर्स लर्निंग ज़ोन में आपका स्वागत है! यह इंटरएक्टिव डिजिटल गणित बोर्ड शुरुआती शिक्षार्थियों को संख्याओं के जादू को समझने में मदद करने के लिए डिज़ाइन किया गया है। किसी भी अंक पर टैप करके उसे मज़ेदार, गिने जाने योग्य चित्रों के साथ जीवंत होते हुए देखें और उसका सटीक उच्चारण सुनें, जो अमूर्त संख्याओं को सीधे दृश्य मात्राओं से जोड़ता है।</p>
-                <p><strong>सीखने के परिणाम:</strong> संख्या पहचान, 1-से-1 संगति (संख्या-मात्रा संबंध), प्रारंभिक गणित की तैयारी, और बहुभाषी गिनती शब्दावली।</p>
-                <details class="seo-accordion">
-                    <summary><span class="read-more-btn"></span></summary>
-                    <div class="seo-content-wrapper">
-                        <h3>कैसे खेलें और शैक्षिक लाभ</h3>
-                        <p>यह समझना कि प्रतीक "3" वास्तव में तीन भौतिक वस्तुओं का प्रतिनिधित्व करता है, एक छोटे बच्चे के लिए एक बड़ी मानसिक छलांग है। स्क्रीन पर किसी संख्या को टैप करके, बच्चों को तुरंत एक पॉप-अप मिलता है जो मज़ेदार वस्तुओं की सटीक मात्रा दिखाता है। यह आकर्षक कारण-और-प्रभाव तंत्र प्रभावी रूप से "1-से-1 संगति" सिखाता है, जो भविष्य के सभी गणित और समस्या-समाधान की पूर्ण नींव है।</p>
-                        <p>हमारे विविध शुरुआती शिक्षार्थियों को पूरी तरह से समर्थन देने के लिए, इस इंटरैक्टिव गिनती टूल में इन-बिल्ट बहुभाषी ऑडियो है। जैसे ही गिनने योग्य वस्तुएं पॉप अप होती हैं, आपका बच्चा स्पष्ट मानवीय उच्चारण सुनेगा। वे अंग्रेजी में गिनती सीख सकते हैं, और तुरंत क्षेत्रीय देवनागरी समकक्षों को सुनने के लिए स्विच कर सकते हैं, जैसे कि हिंदी और मराठी में 'एक' (Ek) सीखना। यह प्रीस्कूल गणित के लिए एक अत्यधिक बहुमुखी, त्रिभाषी आधार बनाता है।</p>
-                        <h3>अक्सर पूछे जाने वाले प्रश्न (FAQs)</h3>
-                        <p><strong>क्या यह गतिविधि लिखना (ट्रेसिंग) सिखाती है या केवल गिनती?</strong><br>यह विशिष्ट पृष्ठ संख्या पहचान, श्रवण गिनती और मात्रा जुड़ाव पर भारी ध्यान केंद्रित करता है। यदि आपका बच्चा लिखना शुरू करने के लिए तैयार है, तो आप हमारे मुफ्त प्रिंट करने योग्य ट्रेसिंग संसाधनों का पता लगा सकते हैं।</p>
-                        <p><strong>क्या मैं गिनती की वर्कशीट डाउनलोड कर सकता हूँ?</strong><br>हाँ! माता-पिता हाथों-हाथ, स्क्रीन-मुक्त अभ्यास के लिए सीधे पेरेंट्स कॉर्नर से हमारे उच्च गुणवत्ता वाले, मुफ्त पीडीएफ नंबर ट्रेसिंग और गिनती वर्कशीट्स तक पहुंच सकते हैं।</p>
-                    </div>
-                </details>
-            `,
-            mr: `
-                <h2>इंटरएक्टिव नंबर्स लर्निंग झोनबद्दल</h2>
-                <p>KidsFunLearnHub च्या नंबर्स लर्निंग झोनमध्ये आपले स्वागत आहे! हे इंटरएक्टिव्ह डिजिटल मॅथ बोर्ड सुरुवातीच्या शिकणाऱ्यांना संख्यांचे महत्त्व समजून घेण्यास मदत करण्यासाठी डिझाइन केलेले आहे. कोणत्याही अंकावर टॅप करून त्याला मजेदार, मोजण्यायोग्य चित्रांसह जिवंत होताना पहा आणि त्याचे अचूक उच्चारण ऐका, जे अमूर्त संख्यांना थेट दृश्य प्रमाणांशी जोडते.</p>
-                <p><strong>शिकण्याचे परिणाम:</strong> संख्या ओळख, 1-ते-1 संबंध (संख्या-प्रमाण ओळख), लवकर गणित शिकण्याची तयारी आणि बहुभाषिक मोजणी शब्दसंग्रह.</p>
-                <details class="seo-accordion">
-                    <summary><span class="read-more-btn"></span></summary>
-                    <div class="seo-content-wrapper">
-                        <h3>कसे खेळायचे आणि शैक्षणिक फायदे</h3>
-                        <p>"३" हे चिन्ह प्रत्यक्षात तीन भौतिक वस्तूंचे प्रतिनिधित्व करते हे समजणे लहान मुलासाठी एक मोठी मानसिक झेप आहे. स्क्रीनवरील संख्येवर टॅप केल्याने, मुलांना लगेचच एक पॉप-अप दिसते ज्यामध्ये मजेदार वस्तूंचे अचूक प्रमाण दर्शवले जाते. ही आकर्षक कृती प्रभावीपणे "1-ते-1 संबंध" शिकवते, जी भविष्यातील सर्व गणित आणि समस्या सोडवण्याचा मूळ पाया आहे.</p>
-                        <p>आमच्या विविध बालमित्रांना पूर्ण पाठबळ देण्यासाठी, या इंटरएक्टिव्ह काउंटिंग टूलमध्ये इन-बिल्ट बहुभाषिक ऑडिओ समाविष्ट आहे. मोजण्यायोग्य वस्तू पॉप अप होताच, तुमचे मूल स्पष्ट मानवी उच्चारण ऐकेल. ते इंग्रजीत मोजायला शिकू शकतात आणि हिंदी आणि मराठीत 'एक' (Ek) यांसारखे प्रादेशिक देवनागरी उच्चार ऐकण्यासाठी त्वरित स्विच करू शकतात. हे प्रीस्कूल गणितासाठी एक अत्यंत उपयुक्त, त्रिभाषिक पाया तयार करते.</p>
-                        <h3>वारंवार विचारले जाणारे प्रश्न (FAQs)</h3>
-                        <p><strong>ही ऍक्टिव्हिटी ट्रेसिंग (लेखन) शिकवते की फक्त मोजणी?</strong><br>हे विशिष्ट पृष्ठ प्रामुख्याने संख्या ओळख, ऑडिओ मोजणी आणि प्रमाण ओळख यावर लक्ष केंद्रित करते. जर तुमचे मूल लिहायला शिकण्यास तयार असेल, तर तुम्ही आमची मोफत प्रिंट करण्यायोग्य ट्रेसिंग संसाधने पाहू शकता.</p>
-                        <p><strong>मी मोजणीच्या वर्कशीट्स डाउनलोड करू शकतो का?</strong><br>होय! प्रत्यक्ष अभ्यासासाठी पालकांना आमच्या उच्च दर्जाच्या, मोफत PDF नंबर ट्रेसिंग आणि काउंटिंग वर्कशीट्स थेट पेरेंट्स कॉर्नरवरून डाउनलोड करता येतील.</p>
-                    </div>
-                </details>
-            `
+        "page-title": { en: "🔢 Learn Numbers (1–40)", hi: "🔢 नंबर सीखें (१–४०)", mr: "🔢 अंक शिका (१–४०)" },
+        "page-subtitle": {
+            en: "Tap any number card to see matching objects and hear its name in English, Hindi, or Marathi",
+            hi: "किसी भी अंक पर टैप करें—उतनी ही वस्तुएं गिनें और सही उच्चारण सुनें",
+            mr: "कोणत्याही अंकावर टॅप करा—तेवढ्याच वस्तू पहा आणि अचूक उच्चार ऐका"
         },
-        // Footer Translations
+        "homeBtnNav": { en: "🏠 Home", hi: "🏠 होम", mr: "🏠 मुख्यपृष्ठ" },
+        "learningHubNav": { en: "📚 Learning Hub", hi: "📚 लर्निंग हब", mr: "📚 लर्निंग हब" },
+        "hubBtnNav": { en: "🎮 Activity Hub", hi: "🎮 एक्टिविटी हब", mr: "🎮 ॲक्टिव्हिटी हब" },
+        "guidesBtnNav": { en: "📖 Parents Guides", hi: "📖 पेरेंट्स गाइड्स", mr: "📖 पालक मार्गदर्शक" },
+        "parentCornerBtn": { en: "👨‍👩‍👧 Parents Corner", hi: "👨‍👩‍👧 पेरेंट्स कॉर्नर", mr: "👨‍👩‍👧 पालक कोपरा" },
+        "backBtn": { en: "⬅ Back", hi: "⬅ पीछे", mr: "⬅ मागे" },
+        "countBtn": { en: "🖐️ Count 1–40", hi: "🖐️ गिनती १–४०", mr: "🖐️ मोजणी १–४०" },
+        "traceBtn": { en: "✏️ Number Tracing", hi: "✏️ अंक ट्रेसिंग", mr: "✏️ अंक ट्रेसिंग" },
+        "activitiesBtn": { en: "🎮 Numbers Activities", hi: "🎮 नंबर गतिविधियां", mr: "🎮 अंक खेळ" },
+        "closePopupBtn": { en: "Close ✖", hi: "बंद करें ✖", mr: "बंद करा ✖" },
         "footerAbout": { en: "About Us", hi: "हमारे बारे में", mr: "आमच्याबद्दल" },
-        "footerTerms": { en: "Terms & Conditions", hi: "नियम और शर्तें", mr: "नियम आणि अटी" },
+        "footerTerms": { en: "Terms & Conditions", hi: "नियम और शर्तें", mr: "अटी आणि शर्ती" },
         "footerPrivacy": { en: "Privacy Policy", hi: "गोपनीयता नीति", mr: "गोपनीयता धोरण" },
+        "footerRefund": { en: "Refund Policy", hi: "रिफंड नीति", mr: "परतावा धोरण" },
         "footerDisclaimer": { en: "Disclaimer", hi: "अस्वीकरण", mr: "अस्वीकरण" },
         "footerContact": { en: "Contact Us", hi: "संपर्क करें", mr: "संपर्क करा" }
     };
 
-    // Dictionary for 1-40
     const numbersDict = {
         "1": { en: "One", hi: "एक", mr: "एक" }, "2": { en: "Two", hi: "दो", mr: "दोन" },
         "3": { en: "Three", hi: "तीन", mr: "तीन" }, "4": { en: "Four", hi: "चार", mr: "चार" },
@@ -100,214 +57,233 @@ window.onload = function() {
         "39": { en: "Thirty-nine", hi: "उनतालीस", mr: "एकोणचाळीस" }, "40": { en: "Forty", hi: "चालीस", mr: "चाळीस" }
     };
 
-    const numbers = Object.keys(numbersDict);
-    const PAGE_SIZE = 20; 
-    let currentPage = 0;
+    const availableImages = [
+        "images/numberscount/sparrow.webp", "images/numberscount/tiger.webp", "images/numberscount/lion.webp",
+        "images/numberscount/elephant.webp", "images/numberscount/dog.webp", "images/numberscount/ant.webp",
+        "images/numberscount/butterfly.webp", "images/numberscount/t1.webp", "images/numberscount/capsicum.webp",
+        "images/numberscount/cat.webp", "images/numberscount/17.webp", "images/numberscount/parrot.webp",
+        "images/numberscount/pigeon.webp", "images/numberscount/cow.webp", "images/numberscount/guava.webp",
+        "images/numberscount/housefly.webp", "images/numberscount/ladybug.webp", "images/numberscount/lotus.webp",
+        "images/numberscount/monkey.webp", "images/numberscount/8.webp", "images/numberscount/onion.webp",
+        "images/numberscount/panda.webp", "images/numberscount/potato.webp", "images/numberscount/rabbit.webp",
+        "images/numberscount/rose.webp", "images/numberscount/beetroot.webp", "images/numberscount/okra.webp",
+        "images/numberscount/9.webp", "images/numberscount/10.webp", "images/numberscount/13.webp",
+        "images/numberscount/14.webp", "images/numberscount/18.webp", "images/numberscount/22.webp",
+        "images/numberscount/23.webp", "images/numberscount/24.webp", "images/numberscount/star.webp",
+        "images/numberscount/sunflower.webp", "images/numberscount/th2.webp", "images/numberscount/zinnia.webp"
+    ];
 
-    /////////////////////////////////////////////////
-    // ELEMENTS & TRANSLATING UI
-    /////////////////////////////////////////////////
+    const numberImages = {};
+    for (let i = 1; i <= 40; i++) {
+        numberImages[String(i)] = availableImages[(i - 1) % availableImages.length];
+    }
+
+    const numbers = Object.keys(numbersDict);
+    const PAGE_SIZE = 20;
+    const totalPages = Math.ceil(numbers.length / PAGE_SIZE);
+    let currentPage = 0;
 
     const grid = document.getElementById("numberGrid");
     const popup = document.getElementById("popup");
     const popupImgDigit = document.getElementById("popupImgDigit");
     const popupRepeatedObjects = document.getElementById("popupRepeatedObjects");
     const popupName = document.getElementById("popupName");
+    const popupSubLangs = document.getElementById("popupSubLangs");
     const nextBtn = document.getElementById("nextBtn");
+    const pageIndicator = document.getElementById("pageIndicator");
     const closePopupBtn = document.getElementById("closePopupBtn");
     const traceBtn = document.getElementById("traceBtn");
+    const guidesBtnNav = document.getElementById("guidesBtnNav");
+    const langButtons = document.querySelectorAll(".lang-btn");
 
-    for (let id in uiDictionary) {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = uiDictionary[id][currentLang];
+    const soundCache = {};
+    let activeAudio = null;
+
+    function getDigitSrc(num) {
+        const folder = currentLang === "hi" || currentLang === "mr" ? "devanagari" : "en";
+        return `images/numbers/digits/${folder}/${num}.webp`;
     }
 
-    if (traceBtn) {
-        if (currentLang === 'hi' || currentLang === 'mr') {
-            traceBtn.href = "devnagaarinumberstrace.html";
-        } else {
-            traceBtn.href = "numberstrace.html";
+    function playNumberAudio(num) {
+        if (activeAudio) {
+            activeAudio.pause();
+            activeAudio.currentTime = 0;
+        }
+        const key = `${currentLang}_${num}`;
+        if (!soundCache[key]) {
+            soundCache[key] = new Audio(`sounds/${currentLang}/numbers/${num}.mp3`);
+        }
+        activeAudio = soundCache[key];
+        activeAudio.currentTime = 0;
+        activeAudio.play().catch(() => {});
+    }
+
+    function updatePaginationUI() {
+        const isSecondPage = currentPage === 1;
+        if (pageIndicator) {
+            if (currentLang === "hi") {
+                pageIndicator.textContent = isSecondPage ? "पेज 2 / 2 (२१–४०)" : "पेज 1 / 2 (१–२०)";
+            } else if (currentLang === "mr") {
+                pageIndicator.textContent = isSecondPage ? "पान 2 / 2 (२१–४०)" : "पान 1 / 2 (१–२०)";
+            } else {
+                pageIndicator.textContent = isSecondPage ? "Page 2 of 2 (21–40)" : "Page 1 of 2 (1–20)";
+            }
+        }
+        if (nextBtn) {
+            if (currentLang === "hi") {
+                nextBtn.textContent = isSecondPage ? "⬅ १ से २० देखें" : "➡ २१ से ४० देखें";
+            } else if (currentLang === "mr") {
+                nextBtn.textContent = isSecondPage ? "⬅ १ ते २० पहा" : "➡ २१ ते ४० पहा";
+            } else {
+                nextBtn.textContent = isSecondPage ? "⬅ Back to Numbers (1–20)" : "➡ Next Numbers (21–40)";
+            }
         }
     }
 
-    /////////////////////////////////////////////////
-    // EXACT IMAGE MAPPING LOGIC (1 TO 40)
-    /////////////////////////////////////////////////
-    
-    const availableImages = [
-      "images/numberscount/sparrow.webp", "images/numberscount/tiger.webp", "images/numberscount/lion.webp",
-      "images/numberscount/elephant.webp", "images/numberscount/dog.webp", "images/numberscount/ant.webp",
-      "images/numberscount/butterfly.webp", "images/numberscount/t1.webp", "images/numberscount/capsicum.webp",
-      "images/numberscount/cat.webp", "images/numberscount/17.webp", "images/numberscount/parrot.webp",
-      "images/numberscount/pigeon.webp", "images/numberscount/cow.webp", "images/numberscount/guava.webp",
-      "images/numberscount/housefly.webp", "images/numberscount/ladybug.webp", "images/numberscount/lotus.webp",
-      "images/numberscount/monkey.webp", "images/numberscount/8.webp", "images/numberscount/onion.webp",
-      "images/numberscount/panda.webp", "images/numberscount/potato.webp", "images/numberscount/rabbit.webp",
-      "images/numberscount/rose.webp", "images/numberscount/beetroot.webp", "images/numberscount/okra.webp",
-      "images/numberscount/9.webp", "images/numberscount/10.webp", "images/numberscount/13.webp",
-      "images/numberscount/14.webp", "images/numberscount/18.webp", "images/numberscount/22.webp",
-      "images/numberscount/23.webp", "images/numberscount/24.webp", "images/numberscount/star.webp",
-      "images/numberscount/sunflower.webp", "images/numberscount/th2.webp", "images/numberscount/zinnia.webp"
-    ];
-
-    const numberImages = {};
-    for (let i = 1; i <= 40; i++) {
-      let index = (i - 1) % availableImages.length;
-      numberImages[String(i)] = availableImages[index];
-    }
-
-    /////////////////////////////////////////////////
-    // 🚀 ULTRA-FAST PRELOAD CACHE
-    /////////////////////////////////////////////////
-
-    const imageCacheDigits = {};
-    const soundCache = {};
-
-    let imageFolder = 'en'; 
-    if (currentLang === 'hi' || currentLang === 'mr') {
-        imageFolder = 'devanagari'; 
-    }
-
-    numbers.forEach(num => {
-      const imgDigit = new Image();
-      imgDigit.src = `images/numbers/digits/${imageFolder}/${num}.webp`;
-      imageCacheDigits[num] = imgDigit;
-
-      const audio = new Audio();
-      audio.src = `sounds/${currentLang}/numbers/${num}.mp3`;
-      audio.preload = "auto";
-      soundCache[num] = audio;
-    });
-
-    /////////////////////////////////////////////////
-    // BUILD PAGE GRID
-    /////////////////////////////////////////////////
-
     function loadPage() {
-      if (!grid) return;
-      grid.innerHTML = "";
+        if (!grid) return;
+        grid.innerHTML = "";
 
-      const start = currentPage * PAGE_SIZE;
-      const end = start + PAGE_SIZE;
+        const start = currentPage * PAGE_SIZE;
+        const end = start + PAGE_SIZE;
 
-      numbers.slice(start, end).forEach(num => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.setAttribute("role", "button");
-        card.setAttribute("aria-label", "Learn number " + num);
+        numbers.slice(start, end).forEach((num) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+            const label = numbersDict[num][currentLang];
+            card.setAttribute("aria-label", `Learn number ${num} (${label})`);
 
-        card.innerHTML = `
-          <img src="${imageCacheDigits[num].src}" alt="${num}">
-        `;
+            card.innerHTML = `
+                <img src="${getDigitSrc(num)}" alt="${num}" loading="lazy">
+                <p class="card-word">${label}</p>
+            `;
 
-        card.onclick = () => showNumber(num);
-        grid.appendChild(card);
-      });
+            card.addEventListener("click", () => showNumber(num));
+            card.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    showNumber(num);
+                }
+            });
+            grid.appendChild(card);
+        });
+
+        updatePaginationUI();
     }
 
-    /////////////////////////////////////////////////
-    // NEXT BUTTON
-    /////////////////////////////////////////////////
+    function applyLanguage(lang) {
+        currentLang = ["en", "hi", "mr"].includes(lang) ? lang : "en";
+        try {
+            localStorage.setItem("mySecretLanguage", currentLang);
+        } catch (e) {}
 
-    if (nextBtn) {
-        nextBtn.onclick = () => {
-          currentPage++;
-          if (currentPage * PAGE_SIZE >= numbers.length) {
-            currentPage = 0; 
-          }
-          loadPage();
-          window.scrollTo({ top: 0, behavior: 'smooth' }); 
-        };
+        langButtons.forEach((btn) => {
+            const isActive = btn.dataset.lang === currentLang;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
+        });
+
+        if (traceBtn) {
+            traceBtn.href = currentLang === "hi" || currentLang === "mr" ? "devnagaarinumberstrace.html" : "numberstrace.html";
+        }
+        if (guidesBtnNav) {
+            guidesBtnNav.href = currentLang === "hi" ? "guides/hi/" : currentLang === "mr" ? "guides/mr/" : "guides/";
+        }
+
+        for (const id in uiDictionary) {
+            const el = document.getElementById(id);
+            if (el && uiDictionary[id][currentLang]) {
+                el.textContent = uiDictionary[id][currentLang];
+            }
+        }
+
+        loadPage();
     }
-
-    /////////////////////////////////////////////////
-    // POPUP DISPLAY (DYNAMICALLY GROWING IMAGES)
-    /////////////////////////////////////////////////
 
     function showNumber(num) {
-      num = String(num); 
+        num = String(num);
+        const entry = numbersDict[num];
+        if (!entry) return;
 
-      if (popupImgDigit) popupImgDigit.src = imageCacheDigits[num].src;
-      
-      if (popupRepeatedObjects) {
-          const limit = parseInt(num);
-          const isMobile = window.innerWidth <= 500;
-          let dynamicSize = 100;
-          
-          // Image sizing tiers! They remain large enough to be easily counted, while CSS handles expanding the box.
-          if (limit <= 4) {
-              dynamicSize = isMobile ? 80 : 100;
-          } else if (limit <= 9) {
-              dynamicSize = isMobile ? 60 : 70;
-          } else if (limit <= 16) {
-              dynamicSize = isMobile ? 45 : 55;
-          } else if (limit <= 25) {
-              dynamicSize = isMobile ? 35 : 45;
-          } else {
-              dynamicSize = isMobile ? 30 : 38; 
-          }
+        if (popupImgDigit) {
+            popupImgDigit.src = getDigitSrc(num);
+            popupImgDigit.alt = `Number ${num}`;
+        }
 
-          let imagesHtml = '';
-          const imgSrc = numberImages[num]; 
-          
-          for(let i = 0; i < limit; i++) {
-              imagesHtml += `<img src="${imgSrc}" style="width: ${dynamicSize}px; height: ${dynamicSize}px; object-fit: contain; pointer-events: none; background: transparent; padding: 0; box-shadow: none; margin: 0;" alt="Object">`;
-          }
-          
-          popupRepeatedObjects.innerHTML = imagesHtml;
-      }
+        if (popupRepeatedObjects) {
+            const limit = parseInt(num, 10);
+            const isMobile = window.innerWidth <= 500;
+            let dynamicSize = 100;
 
-      if (popupName) popupName.textContent = numbersDict[num][currentLang];
-      if (popup) popup.classList.remove("hidden");
+            if (limit <= 4) dynamicSize = isMobile ? 78 : 96;
+            else if (limit <= 9) dynamicSize = isMobile ? 58 : 68;
+            else if (limit <= 16) dynamicSize = isMobile ? 44 : 54;
+            else if (limit <= 25) dynamicSize = isMobile ? 34 : 44;
+            else dynamicSize = isMobile ? 28 : 36;
 
-      const sound = soundCache[num];
-      if (sound) {
-          sound.currentTime = 0;
-          sound.play().catch(e => console.log("Sound play error: ", e));
-      }
+            let imagesHtml = "";
+            const imgSrc = numberImages[num];
+            for (let i = 0; i < limit; i++) {
+                imagesHtml += `<img src="${imgSrc}" style="width:${dynamicSize}px;height:${dynamicSize}px;object-fit:contain;pointer-events:none;" alt="">`;
+            }
+            popupRepeatedObjects.innerHTML = imagesHtml;
+        }
 
-      launchConfetti();
+        if (popupName) popupName.textContent = entry[currentLang];
+
+        if (popupSubLangs) {
+            const others = [];
+            if (currentLang !== "en") others.push(`English: ${entry.en}`);
+            if (currentLang !== "hi") others.push(`हिंदी: ${entry.hi}`);
+            if (currentLang !== "mr") others.push(`मराठी: ${entry.mr}`);
+            popupSubLangs.textContent = others.join(" • ");
+        }
+
+        if (popup) popup.classList.remove("hidden");
+        playNumberAudio(num);
+
+        if (typeof confetti === "function") {
+            confetti({ particleCount: 95, spread: 95, origin: { y: 0.6 }, disableForReducedMotion: true });
+        }
     }
 
     function closePopup() {
         if (popup) popup.classList.add("hidden");
+        if (activeAudio) {
+            activeAudio.pause();
+            activeAudio.currentTime = 0;
+        }
     }
 
-    if (popup) popup.onclick = closePopup;
-    if (closePopupBtn) closePopupBtn.onclick = closePopup;
+    langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            if (btn.dataset.lang !== currentLang) applyLanguage(btn.dataset.lang);
+        });
+    });
 
-    /////////////////////////////////////////////////
-    // CURSOR LOGIC
-    /////////////////////////////////////////////////
-    const select = document.getElementById("cursorSelect");
-    const savedCursor = localStorage.getItem("kidsCursor");
-    if (savedCursor) {
-        document.documentElement.style.cursor = savedCursor;
-        if(select) select.value = savedCursor.split("/").pop().replace(/["')]/g, '').split(' ')[0];
-    }
-    if(select) {
-        select.addEventListener("change", () => {
-            if (!select.value) {
-                document.documentElement.style.cursor = "auto";
-                localStorage.removeItem("kidsCursor");
-                return;
-            }
-            const cursorValue = `url("images/cursors/${select.value}") 16 16, auto`;
-            document.documentElement.style.cursor = cursorValue;
-            localStorage.setItem("kidsCursor", cursorValue);
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+            currentPage = currentPage + 1 >= totalPages ? 0 : currentPage + 1;
+            loadPage();
+            window.scrollTo({ top: 0, behavior: "smooth" });
         });
     }
 
-    /////////////////////////////////////////////////
-    // CONFETTI
-    /////////////////////////////////////////////////
-
-    function launchConfetti() {
-      if (typeof confetti === "function") {
-        confetti({ particleCount: 120, spread: 100, origin: { y: 0.6 } });
-      }
+    if (popup) popup.addEventListener("click", closePopup);
+    if (closePopupBtn) {
+        closePopupBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            closePopup();
+        });
     }
 
-    // INIT
-    loadPage();
-};
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && popup && !popup.classList.contains("hidden")) {
+            closePopup();
+        }
+    });
+
+    applyLanguage(currentLang);
+});
