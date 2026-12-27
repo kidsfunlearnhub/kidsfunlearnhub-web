@@ -1,6 +1,8 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+    const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
     let currentLang = "en";
     try {
         currentLang = localStorage.getItem("mySecretLanguage") || "en";
@@ -82,7 +84,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const PAGE_SIZE = 20;
     const totalPages = Math.ceil(numbers.length / PAGE_SIZE);
     let currentPage = 0;
+    let activePopupId = 0;
+    let preloadSessionId = 0;
 
+    // DOM References
     const grid = document.getElementById("numberGrid");
     const popup = document.getElementById("popup");
     const popupImgDigit = document.getElementById("popupImgDigit");
@@ -96,6 +101,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const guidesBtnNav = document.getElementById("guidesBtnNav");
     const langButtons = document.querySelectorAll(".lang-btn");
 
+    // =========================================================
+    // SMART IMAGE DECODING CACHE (ZERO BLANK BOX + FAST POPUP)
+    // =========================================================
+    const imageCache = {}; // url -> { ready: boolean, img: Image, promise: Promise }
     const soundCache = {};
     let activeAudio = null;
 
@@ -104,6 +113,140 @@ document.addEventListener("DOMContentLoaded", () => {
         return `images/numbers/digits/${folder}/${num}.webp`;
     }
 
+    function preloadImage(url) {
+        if (imageCache[url]) {
+            return imageCache[url].promise;
+        }
+
+        const entry = { ready: false, img: new Image(), promise: null };
+        entry.img.decoding = "async";
+
+        entry.promise = new Promise((resolve) => {
+            const markReady = () => {
+                entry.ready = true;
+                resolve(true);
+            };
+            const markFail = () => {
+                delete imageCache[url];
+                resolve(false);
+            };
+
+            entry.img.onload = () => {
+                if (typeof entry.img.decode === "function") {
+                    entry.img.decode().then(markReady).catch(markReady);
+                } else {
+                    markReady();
+                }
+            };
+            entry.img.onerror = markFail;
+            entry.img.src = url;
+
+            if (entry.img.complete && entry.img.naturalWidth > 0) {
+                if (typeof entry.img.decode === "function") {
+                    entry.img.decode().then(markReady).catch(markReady);
+                } else {
+                    markReady();
+                }
+            }
+        });
+
+        imageCache[url] = entry;
+        return entry.promise;
+    }
+
+    // Silently preload visible page's 20 object + digit images in small batches
+    function preloadPageAssets(pageNums) {
+        const token = ++preloadSessionId;
+        const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 250));
+
+        schedule(async () => {
+            const BATCH_SIZE = 4;
+            for (let i = 0; i < pageNums.length; i += BATCH_SIZE) {
+                if (token !== preloadSessionId) return;
+                const batch = pageNums.slice(i, i + BATCH_SIZE);
+                await Promise.all(
+                    batch.map((num) => Promise.all([preloadImage(getDigitSrc(num)), preloadImage(numberImages[num])]))
+                );
+            }
+        });
+    }
+
+    // Pre-warm single card on touchstart / hover for instant popup response
+    function warmCardAssets(num) {
+        preloadImage(getDigitSrc(num));
+        preloadImage(numberImages[num]);
+
+        const key = `${currentLang}_${num}`;
+        if (!soundCache[key]) {
+            const audio = new Audio(`sounds/${currentLang}/numbers/${num}.mp3`);
+            audio.preload = "auto";
+            soundCache[key] = audio;
+        }
+    }
+
+    function setPopupDigitClean(imgEl, url, altText, popupToken) {
+        if (!imgEl) return;
+
+        if (imageCache[url] && imageCache[url].ready) {
+            imgEl.classList.remove("is-loading");
+            imgEl.alt = altText;
+            imgEl.src = url;
+            return;
+        }
+
+        imgEl.src = BLANK_IMG;
+        imgEl.alt = altText;
+        imgEl.classList.add("is-loading");
+
+        preloadImage(url).then((ok) => {
+            if (popupToken !== activePopupId) return;
+            if (ok) imgEl.src = url;
+            imgEl.classList.remove("is-loading");
+        });
+    }
+
+    function buildObjectsFragment(url, limit, dynamicSize) {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < limit; i++) {
+            const img = document.createElement("img");
+            img.src = url;
+            img.alt = "";
+            img.className = "mini-count-img";
+            img.style.width = `${dynamicSize}px`;
+            img.style.height = `${dynamicSize}px`;
+            frag.appendChild(img);
+        }
+        return frag;
+    }
+
+    function renderPopupObjectsClean(containerEl, url, limit, dynamicSize, popupToken) {
+        if (!containerEl) return;
+
+        // Instant path: image already decoded in RAM -> zero delay, single paint
+        if (imageCache[url] && imageCache[url].ready) {
+            containerEl.classList.remove("is-loading");
+            containerEl.innerHTML = "";
+            containerEl.appendChild(buildObjectsFragment(url, limit, dynamicSize));
+            return;
+        }
+
+        // Slow network fallback: clear old objects & show shimmer until decoded
+        containerEl.innerHTML = "";
+        containerEl.classList.add("is-loading");
+
+        preloadImage(url).then((ok) => {
+            if (popupToken !== activePopupId) return;
+            containerEl.classList.remove("is-loading");
+            if (ok) {
+                containerEl.innerHTML = "";
+                containerEl.appendChild(buildObjectsFragment(url, limit, dynamicSize));
+            }
+        });
+    }
+
+    // =========================================================
+    // AUDIO ENGINE
+    // =========================================================
     function playNumberAudio(num) {
         if (activeAudio) {
             activeAudio.pause();
@@ -118,6 +261,9 @@ document.addEventListener("DOMContentLoaded", () => {
         activeAudio.play().catch(() => {});
     }
 
+    // =========================================================
+    // GRID & LANGUAGE RENDERING
+    // =========================================================
     function updatePaginationUI() {
         const isSecondPage = currentPage === 1;
         if (pageIndicator) {
@@ -146,8 +292,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const start = currentPage * PAGE_SIZE;
         const end = start + PAGE_SIZE;
+        const pageNums = numbers.slice(start, end);
 
-        numbers.slice(start, end).forEach((num) => {
+        pageNums.forEach((num) => {
             const card = document.createElement("div");
             card.className = "card";
             card.setAttribute("role", "button");
@@ -156,10 +303,12 @@ document.addEventListener("DOMContentLoaded", () => {
             card.setAttribute("aria-label", `Learn number ${num} (${label})`);
 
             card.innerHTML = `
-                <img src="${getDigitSrc(num)}" alt="${num}" loading="lazy">
+                <img src="${getDigitSrc(num)}" alt="${num}" decoding="async">
                 <p class="card-word">${label}</p>
             `;
 
+            card.addEventListener("pointerenter", () => warmCardAssets(num), { passive: true });
+            card.addEventListener("touchstart", () => warmCardAssets(num), { passive: true });
             card.addEventListener("click", () => showNumber(num));
             card.addEventListener("keydown", (e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -171,6 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         updatePaginationUI();
+        preloadPageAssets(pageNums);
     }
 
     function applyLanguage(lang) {
@@ -202,34 +352,24 @@ document.addEventListener("DOMContentLoaded", () => {
         loadPage();
     }
 
+    // =========================================================
+    // POPUP DISPLAY & CLEAN CLOSE
+    // =========================================================
     function showNumber(num) {
         num = String(num);
         const entry = numbersDict[num];
         if (!entry) return;
 
-        if (popupImgDigit) {
-            popupImgDigit.src = getDigitSrc(num);
-            popupImgDigit.alt = `Number ${num}`;
-        }
+        const popupToken = ++activePopupId;
+        const limit = parseInt(num, 10);
+        const isMobile = window.innerWidth <= 500;
+        let dynamicSize = 100;
 
-        if (popupRepeatedObjects) {
-            const limit = parseInt(num, 10);
-            const isMobile = window.innerWidth <= 500;
-            let dynamicSize = 100;
-
-            if (limit <= 4) dynamicSize = isMobile ? 78 : 96;
-            else if (limit <= 9) dynamicSize = isMobile ? 58 : 68;
-            else if (limit <= 16) dynamicSize = isMobile ? 44 : 54;
-            else if (limit <= 25) dynamicSize = isMobile ? 34 : 44;
-            else dynamicSize = isMobile ? 28 : 36;
-
-            let imagesHtml = "";
-            const imgSrc = numberImages[num];
-            for (let i = 0; i < limit; i++) {
-                imagesHtml += `<img src="${imgSrc}" style="width:${dynamicSize}px;height:${dynamicSize}px;object-fit:contain;pointer-events:none;" alt="">`;
-            }
-            popupRepeatedObjects.innerHTML = imagesHtml;
-        }
+        if (limit <= 4) dynamicSize = isMobile ? 78 : 96;
+        else if (limit <= 9) dynamicSize = isMobile ? 58 : 68;
+        else if (limit <= 16) dynamicSize = isMobile ? 44 : 54;
+        else if (limit <= 25) dynamicSize = isMobile ? 34 : 44;
+        else dynamicSize = isMobile ? 28 : 36;
 
         if (popupName) popupName.textContent = entry[currentLang];
 
@@ -241,6 +381,10 @@ document.addEventListener("DOMContentLoaded", () => {
             popupSubLangs.textContent = others.join(" • ");
         }
 
+        // Clean swap before showing popup (zero ghost image, zero blank box hang)
+        setPopupDigitClean(popupImgDigit, getDigitSrc(num), `Number ${num}`, popupToken);
+        renderPopupObjectsClean(popupRepeatedObjects, numberImages[num], limit, dynamicSize, popupToken);
+
         if (popup) popup.classList.remove("hidden");
         playNumberAudio(num);
 
@@ -250,13 +394,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function closePopup() {
+        activePopupId++;
         if (popup) popup.classList.add("hidden");
+
+        if (popupImgDigit) {
+            popupImgDigit.src = BLANK_IMG;
+            popupImgDigit.classList.remove("is-loading");
+        }
+        if (popupRepeatedObjects) {
+            popupRepeatedObjects.innerHTML = "";
+            popupRepeatedObjects.classList.remove("is-loading");
+        }
         if (activeAudio) {
             activeAudio.pause();
             activeAudio.currentTime = 0;
         }
     }
 
+    // Event Bindings
     langButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
             if (btn.dataset.lang !== currentLang) applyLanguage(btn.dataset.lang);
