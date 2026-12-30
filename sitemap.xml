@@ -79,6 +79,23 @@
     <priority>0.90</priority>
   </url>
 
+  <url>
+    <loc>https://www.kidsfunlearnhub.com/guides/early-numbers-counting-guide</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.kidsfunlearnhub.com/guides/hi/early-numbers-counting-guide</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.kidsfunlearnhub.com/guides/mr/early-numbers-counting-guide</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.90</priority>
+  </url>
+
+
   <!-- Legal & Trust Pages -->
   <url>
     <loc>https://www.kidsfunlearnhub.com/aboutus</loc>
