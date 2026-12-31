@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Letter &amp; Number Colouring Studio (4 Topics) | KidsFunLearnHub</title>
+    <meta name="title" content="Letter & Number Colouring Studio (4 Topics) | KidsFunLearnHub">
+    <meta name="description" content="Free interactive finger-colouring studio for kids aged 2.5 to 6—colour Capital ABC, Big & Small Letters (Aa–Zz), Numbers 1–40 (English & Devanagari), and Hindi & Marathi Varnamala with audio rewards.">
+    <meta name="author" content="KidsFunLearnHub">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/color-game">
+    <link rel="icon" type="image/webp" href="images/logo.webp">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/color-game">
+    <meta property="og:title" content="Letter & Number Colouring Studio | KidsFunLearnHub">
+    <meta property="og:description" content="Interactive stay-inside-the-lines colouring canvas for ABC, Big & Small Letters, Numbers 1–40, and Hindi/Marathi Varnamala.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "KidsFunLearnHub Letter & Number Colouring Studio",
+      "url": "https://www.kidsfunlearnhub.com/color-game",
+      "description": "Unified early childhood interactive colouring canvas covering Capital ABC, Big & Small Letters, Numbers 1–40, and Hindi & Marathi Varnamala.",
+      "applicationCategory": "EducationalGame",
+      "operatingSystem": "Any",
+      "educationalUse": "Interactive Learning",
+      "inLanguage": ["en", "hi", "mr"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "toddlers and preschoolers"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="color-game.css?v=1.0">
+    <script src="confetti.browser.min.js" defer></script>
+</head>
+<body>
+
+    <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-logo">🚀 KidsFunLearnHub</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="hub.html">Learning Hub</a>
+            <a href="activityhub.html" class="active">Activity Safari</a>
+            <a href="worksheetsfree.html">Free Worksheets</a>
+            <a href="guides/">Parents Guides</a>
+        </div>
+    </nav>
+
+    <main class="game-container">
+
+        <header class="header-row">
+            <h1 id="game-title">🎨 Colour The Letter!</h1>
+            <div class="header-controls">
+                <div class="topic-picker-wrap">
+                    <label for="topicSelect" class="sr-only">Choose Colouring Topic</label>
+                    <select id="topicSelect" class="topic-select" aria-label="Choose Colouring Topic">
+                        <option value="abc">🔠 Capital ABC</option>
+                        <option value="abcbigsmall">🔤 Big &amp; Small ABC</option>
+                        <option value="numbers">🔢 Numbers (1–40)</option>
+                        <option value="varnmala">अ Hindi / Marathi Varnamala</option>
+                    </select>
+                </div>
+                <div class="score-board" aria-live="polite">
+                    <span id="score-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="language-container" aria-label="Language Selection">
+            <div class="language-selector" id="langSelector">
+                <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English">English</button>
+                <button type="button" class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
+            </div>
+        </nav>
+
+        <section class="progress-container" aria-hidden="true">
+            <div class="progress-track" id="progress-track">
+                <div class="line-track-overlay">
+                    <div class="progress-line-base"></div>
+                    <div class="progress-line-fill" id="progress-line"></div>
+                </div>
+                <div class="dots-container" id="dots-container"></div>
+                <div class="runner-track-overlay">
+                    <div id="runner-icon" class="runner-icon">
+                        <span id="runner-emoji" class="face-right">🖍️</span>
+                    </div>
+                </div>
+                <div id="target-icon" class="target-icon">🌈</div>
+            </div>
+        </section>
+
+        <section id="promptBox" class="prompt-box" role="button" tabindex="0" aria-label="Play instruction audio">
+            <div class="speaker-icon" aria-hidden="true">🔊</div>
+            <div class="prompt-content">
+                <h2 id="instruction">Colour the letter...</h2>
+                <div id="target-name" class="target-text">A</div>
+            </div>
+            <div id="fill-badge" class="fill-badge" aria-live="polite">0%</div>
+        </section>
+
+        <!-- SMART STAY-INSIDE-THE-LINES CANVAS -->
+        <section class="canvas-stage" aria-label="Interactive Colouring Canvas">
+            <div class="canvas-wrapper" id="canvasWrapper">
+                <canvas id="canvasOutline"></canvas>
+                <canvas id="canvasMask"></canvas>
+                <div id="floatingPencil" class="floating-pencil hidden" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" width="46" height="46">
+                        <path id="pencilSVG" fill="#ef4444" stroke="#1f2937" stroke-width="3" d="M46 6 L58 18 L24 52 L10 54 L12 40 Z"></path>
+                        <path fill="#fde68a" stroke="#1f2937" stroke-width="2.5" d="M12 40 L24 52 L10 54 Z"></path>
+                        <circle cx="11" cy="53" r="2.5" fill="#1f2937"></circle>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIBRANT CRAYON PALETTE -->
+        <section class="palette-section" aria-label="Choose Crayon Colour">
+            <div id="colorPalette" class="color-palette"></div>
+        </section>
+
+        <nav class="bottom-actions" aria-label="Game Actions">
+            <a href="activityhub.html" id="backBtn" class="action-btn">⬅ Back to Safari</a>
+            <button type="button" id="clearBtn" class="action-btn action-btn-warn">🧹 Clear</button>
+            <button type="button" id="nextRoundBtn" class="action-btn action-btn-secondary">⏭ Next</button>
+        </nav>
+    </main>
+
+    <!-- Always-Visible Editorial Guide for Parents & Teachers -->
+    <section class="seo-description-container" aria-labelledby="color-guide-heading">
+        <h2 id="color-guide-heading">About the Letter &amp; Number Colouring Studio (Ages 2.5–6)</h2>
+        <p>Welcome to the <strong>KidsFunLearnHub Letter &amp; Number Colouring Studio</strong>—a creative, frustration-free digital colouring book combining <strong>4 early literacy and numeracy modules</strong> in one place. Switch instantly from the top selector between <strong>Capital ABC (A–Z)</strong>, <strong>Big &amp; Small ABC (Aa–Zz)</strong>, <strong>Numbers (1–40 in English &amp; Devanagari)</strong>, and <strong>Hindi &amp; Marathi Varnamala (अ–ज्ञ)</strong>.</p>
+
+        <h3>Why "Stay-Inside-the-Lines" Masking Helps Toddlers Learn Faster</h3>
+        <p>Young preschoolers aged 2.5 to 4 often feel discouraged when crayons spill outside letter borders. Our dual-layer smart canvas automatically clips every finger or mouse stroke cleanly inside the bold glyph outline—letting children focus on <strong>exploring letter shapes, curves, loops, and proportions</strong> while freely mixing bright rainbow crayon shades. Once 85% of the character is coloured, the canvas snaps to a crisp finished reveal with confetti and clear trilingual pronunciation.</p>
+
+        <h3>Four Stages From Playgroup to UKG</h3>
+        <ul>
+            <li><strong>Capital ABC (Ages 2.5–4):</strong> Big single letters paired with vocabulary picture rewards (<em>A for Apple</em> to <em>Z for Zebra</em>) build joyful alphabet familiarity before formal pencil writing.</li>
+            <li><strong>Big &amp; Small ABC (Ages 3.5–5):</strong> Colouring uppercase and lowercase partners side-by-side (<strong>B b</strong>, <strong>D d</strong>, <strong>G g</strong>) helps visual learners lock in tricky case pairs naturally.</li>
+            <li><strong>Numbers 1–40 (Ages 3–6):</strong> Switch between <strong>English</strong>, <strong>हिंदी</strong>, and <strong>मराठी</strong> to colour both international numerals (1–40) and Devanagari digits (१–४०) with matching counting visuals.</li>
+            <li><strong>Hindi &amp; Marathi Varnamala (Ages 3.5–6):</strong> Large Devanagari Swar and Vyanjan glyphs paired with regional picture cards (<em>अ - अनार / अननस</em>) make regional script recognition fun and stress-free.</li>
+        </ul>
+
+        <h3>Digital-to-Paper Bridge (5-Minute Home Routine)</h3>
+        <p>Let your child colour 3 to 5 letters or numbers here while repeating each spoken word aloud, then immediately follow up with real wax crayons on paper using our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> or structured stroke practice on <a href="abctrace.html">ABC Tracing</a>, <a href="numberstrace.html">Number Tracing</a>, and <a href="varnmalatrace.html">Varnamala Tracing</a>.</p>
+
+        <div class="related-guides-strip">
+            <h3>Recommended Parent Guides</h3>
+            <div class="guide-chip-row">
+                <a href="guides/pre-writing-strokes-guide.html" class="guide-chip">✏️ Pre-Writing Strokes Guide</a>
+                <a href="guides/english-phonics-abc-guide.html" class="guide-chip">📖 English Phonics &amp; ABC Guide</a>
+                <a href="guides/early-numbers-counting-guide.html" class="guide-chip">🔢 Early Numbers &amp; Counting Guide</a>
+                <a href="guides/hindi-varnamala-for-kids.html" class="guide-chip">🔤 Hindi Varnamala Guide</a>
+                <a href="guides/marathi-mulakshare-for-kids.html" class="guide-chip">📝 Marathi Mulakshare Guide</a>
+            </div>
+        </div>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <div class="faq-item">
+            <h4>Can children use multiple colours on the same letter or number?</h4>
+            <p>Yes! Kids can switch between all 8 crayon swatches at any point while colouring to create rainbow letters, striped numbers, or multi-coloured Devanagari glyphs.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Does the screen scroll accidentally while colouring on a mobile phone?</h4>
+            <p>No. The colouring canvas locks touch gestures cleanly inside the drawing frame so toddlers can scribble freely with one finger without accidentally scrolling the page.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Does the page reload after 5 completed letters?</h4>
+            <p>No. After every 5 coloured characters, the progress track smoothly unlocks a fresh adventure theme on the same screen while preserving your child's score and language.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <nav aria-label="Footer Navigation">
+            <a href="aboutus.html">About Us</a> |
+            <a href="termsandconditions.html">Terms &amp; Conditions</a> |
+            <a href="privacy.html">Privacy Policy</a> |
+            <a href="refundpolicy.html">Refund Policy</a> |
+            <a href="disclaimer.html">Disclaimer</a> |
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+        <p class="copyright">&copy; 2027 KidsFunLearnHub. All rights reserved.</p>
+    </footer>
+
+    <div id="feedback" class="feedback-overlay hidden" role="alert">
+        <div class="feedback-content">
+            <img id="feedback-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Vocabulary Reward" class="hidden">
+            <div id="feedback-count-grid" class="feedback-count-grid hidden"></div>
+            <h2 id="feedback-text">Great Job! 🎉</h2>
+            <h3 id="feedback-score" class="score-text"></h3>
+            <div class="feedback-star" aria-hidden="true">⭐</div>
+        </div>
+    </div>
+
+    <script src="global.js?v=1.1"></script>
+    <script src="find-data.js?v=1.0"></script>
+    <script src="color-game.js?v=1.0"></script>
+</body>
+</html>
