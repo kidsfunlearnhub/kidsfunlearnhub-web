@@ -49,7 +49,7 @@ window.addEventListener("load", function () {
                 <p>Unlike English letters, Devanagari script combines curved hooks, vertical stems (<em>khadi pai</em>), and the top sleeping line (<em>Shirorekha</em>). Watching each letter build step-by-step teaches preschoolers to form the main letter body first and draw the <strong>Shirorekha last from left to right</strong>—building clean spacing and preventing cramped handwriting.</p>
                 <p>Start with easy curve families like <strong>उ, ऊ, अ, आ</strong> before moving to complex shapes. For a complete 4-stage teaching sequence and tricks for confusing pairs like <strong>ब–व</strong> and <strong>घ–ध</strong>, read our <a href="guides/marathi-mulakshare-for-kids.html">Marathi Mulakshare Teaching Guide</a> and <a href="guides/pre-writing-strokes-guide.html">Pre-Writing Strokes Guide</a>.</p>
                 <h3>Pair Screen Tracing With Printable A4 Practice</h3>
-                <p>After watching 2 or 3 letters here for 5 minutes, transition to real pencil grip with our <a href="worksheetsfree.html">Free Hindi &amp; Marathi Swar–Vyanjan PDF</a> or complete <a href="worksheets.html">Color &amp; Eco Varnamala Bundles</a>. To reinforce recognition through play, explore <a href="varnmala.html">Varnamala Audio Flashcards</a>, <a href="findvarnmala.html">Find the Letter</a>, and <a href="colorvarnmala.html">Color Varnamala</a>.</p>
+                <p>After watching 2 or 3 letters here for 5 minutes, transition to real pencil grip with our <a href="worksheetsfree.html">Free Hindi &amp; Marathi Swar–Vyanjan PDF</a> or complete <a href="worksheets.html">Color &amp; Eco Varnamala Bundles</a>. To reinforce recognition through play, explore <a href="varnmala.html">Varnamala Audio Flashcards</a>, <a href="find-game.html?topic=varnmala">Find the Letter</a>, and <a href="color-game.html?topic=varnmala">Color Varnamala</a>.</p>
                 <h3>Frequently Asked Questions (FAQs)</h3>
                 <div class="trace-faq-list">
                     <div class="trace-faq-item">
@@ -68,7 +68,7 @@ window.addEventListener("load", function () {
                 <h3>देवनागरी स्ट्रोक क्रम और शिरोरेखा क्यों ज़रूरी है?</h3>
                 <p>देवनागरी अक्षरों में घुमावदार कर्व्स, खड़ी पाई और ऊपर की <em>शिरोरेखा</em> का सही क्रम बहुत मायने रखता है। यहाँ बच्चा पहले पूरा अक्षर बनाना और सबसे अंत में बाएं से दाएं <strong>शिरोरेखा खींचना</strong> सीखता है। आसान क्रम और टिप्स के लिए हमारी <a href="guides/hi/pre-writing-strokes-guide.html">प्री-राइटिंग स्ट्रोक्स गाइड</a> और <a href="guides/hi/marathi-mulakshare-for-kids.html">मुळाक्षरे गाइड</a> ज़रूर पढ़ें।</p>
                 <h3>कागज़-पेंसिल पर अभ्यास के साथ जोड़ें</h3>
-                <p>रोज़ 5 मिनट यहाँ 2–3 अक्षर देखने के बाद हमारे <a href="worksheetsfree.html">मुफ़्त हिंदी-मराठी स्वर-व्यंजन PDF</a> या <a href="worksheets.html">वर्णमाला मास्टर बंडल</a> पर अभ्यास करवाएं, और <a href="varnmala.html">वर्णमाला फ्लैशकार्ड्स</a> व <a href="findvarnmala.html">अक्षर खोजें गेम</a> से रिवीज़न करें।</p>
+                <p>रोज़ 5 मिनट यहाँ 2–3 अक्षर देखने के बाद हमारे <a href="worksheetsfree.html">मुफ़्त हिंदी-मराठी स्वर-व्यंजन PDF</a> या <a href="worksheets.html">वर्णमाला मास्टर बंडल</a> पर अभ्यास करवाएं, और <a href="varnmala.html">वर्णमाला फ्लैशकार्ड्स</a> व <a href="find-game.html?topic=varnmala">अक्षर खोजें गेम</a> से रिवीज़न करें।</p>
                 <h3>अक्सर पूछे जाने वाले प्रश्न (FAQs)</h3>
                 <div class="trace-faq-list">
                     <div class="trace-faq-item">
@@ -87,7 +87,7 @@ window.addEventListener("load", function () {
                 <h3>देवनागरी वळणांचा क्रम आणि शिरोरेषेचे महत्त्व</h3>
                 <p>देवनागरी लिपीत अक्षराचे वळण, उभा काना आणि वरची <em>शिरोरेषा</em> योग्य क्रमाने काढणे आवश्यक असते. येथील ॲनिमेशनमुळे मूल आधी संपूर्ण अक्षर काढायला आणि शेवटी डावीकडून उजवीकडे <strong>शिरोरेषा ओढायला</strong> शिकते. सविस्तर 4-टप्प्यांच्या क्रमासाठी आमचे <a href="guides/mr/marathi-mulakshare-for-kids.html">मराठी मुळाक्षरे मार्गदर्शक</a> आणि <a href="guides/mr/pre-writing-strokes-guide.html">प्री-रायटिंग स्ट्रोक्स मार्गदर्शक</a> नक्की वाचा.</p>
                 <h3>कागद-पेन्सिलच्या सरावासोबत जोडा</h3>
-                <p>येथे रोज 5 मिनिटे 2–3 अक्षरे पाहिल्यानंतर आमच्या <a href="worksheetsfree.html">मोफत मराठी-हिंदी स्वर-व्यंजन PDF</a> किंवा <a href="worksheets.html">संपूर्ण मुळाक्षरे बंडल</a> वर प्रत्यक्ष सराव घ्या, आणि <a href="varnmala.html">मुळाक्षरे फ्लॅशकार्ड्स</a> व <a href="findvarnmala.html">अक्षर शोधा खेळ</a> खेळा.</p>
+                <p>येथे रोज 5 मिनिटे 2–3 अक्षरे पाहिल्यानंतर आमच्या <a href="worksheetsfree.html">मोफत मराठी-हिंदी स्वर-व्यंजन PDF</a> किंवा <a href="worksheets.html">संपूर्ण मुळाक्षरे बंडल</a> वर प्रत्यक्ष सराव घ्या, आणि <a href="varnmala.html">मुळाक्षरे फ्लॅशकार्ड्स</a> व <a href="find-game.html?topic=varnmala">अक्षर शोधा खेळ</a> खेळा.</p>
                 <h3>नेहमी विचारले जाणारे प्रश्न (FAQs)</h3>
                 <div class="trace-faq-list">
                     <div class="trace-faq-item">
