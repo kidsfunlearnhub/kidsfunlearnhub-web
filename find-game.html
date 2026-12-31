@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find &amp; Tap Picture Quiz Studio (15 Topics) | KidsFunLearnHub</title>
+    <meta name="title" content="Find & Tap Picture Quiz Studio (15 Topics) | KidsFunLearnHub">
+    <meta name="description" content="Play 15 free trilingual listening and visual recognition games for kids aged 2 to 6—Animals, ABC, Numbers 1–40, Hindi & Marathi Varnamala, Shapes, Colours, Fruits, Vegetables, and Vehicles.">
+    <meta name="author" content="KidsFunLearnHub">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/find-game">
+    <link rel="icon" type="image/webp" href="images/logo.webp">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/find-game">
+    <meta property="og:title" content="Find & Tap Picture Quiz Studio | KidsFunLearnHub">
+    <meta property="og:description" content="15 interactive listening and picture-finding games in English, Hindi, and Marathi for toddlers and preschoolers.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "KidsFunLearnHub Find & Tap Picture Quiz Studio",
+      "url": "https://www.kidsfunlearnhub.com/find-game",
+      "description": "Unified interactive early childhood listening and visual recognition studio covering 15 topics across English, Hindi, and Marathi.",
+      "applicationCategory": "EducationalGame",
+      "operatingSystem": "Any",
+      "educationalUse": "Interactive Learning",
+      "inLanguage": ["en", "hi", "mr"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "toddlers and preschoolers"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="find-game.css?v=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+</head>
+<body>
+
+    <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-logo">🚀 KidsFunLearnHub</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="hub.html">Learning Hub</a>
+            <a href="activityhub.html" class="active">Activity Safari</a>
+            <a href="worksheetsfree.html">Free Worksheets</a>
+            <a href="guides/">Parents Guides</a>
+        </div>
+    </nav>
+
+    <main class="game-container">
+
+        <header class="header-row">
+            <h1 id="game-title">🐾 Find The Animal!</h1>
+            <div class="header-controls">
+                <div class="topic-picker-wrap">
+                    <label for="topicSelect" class="sr-only">Choose Game Topic</label>
+                    <select id="topicSelect" class="topic-select" aria-label="Choose Game Topic">
+                        <option value="animals">🐾 Animals</option>
+                        <option value="abc">🔠 ABC Letters</option>
+                        <option value="abcbigsmall">🔤 Big &amp; Small ABC</option>
+                        <option value="varnmala">अ Hindi / Marathi Varnamala</option>
+                        <option value="numbers">🔢 Numbers (1–40)</option>
+                        <option value="colours">🌈 Colours</option>
+                        <option value="shapes">🟢 Shapes</option>
+                        <option value="fruits">🍎 Fruits</option>
+                        <option value="vegetables">🥦 Vegetables</option>
+                        <option value="foods">🍲 Foods</option>
+                        <option value="birds">🦜 Birds</option>
+                        <option value="insects">🦋 Insects</option>
+                        <option value="flowers">🌸 Flowers</option>
+                        <option value="bodyparts">👀 Body Parts</option>
+                        <option value="vehicles">🚌 Vehicles</option>
+                    </select>
+                </div>
+                <div class="score-board" aria-live="polite">
+                    <span id="score-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="language-container" aria-label="Language Selection">
+            <div class="language-selector" id="langSelector">
+                <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English">English</button>
+                <button type="button" class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
+            </div>
+        </nav>
+
+        <section class="progress-container" aria-hidden="true">
+            <div class="progress-track" id="progress-track">
+                <div class="line-track-overlay">
+                    <div class="progress-line-base"></div>
+                    <div class="progress-line-fill" id="progress-line"></div>
+                </div>
+                <div class="dots-container" id="dots-container"></div>
+                <div class="runner-track-overlay">
+                    <div id="runner-icon" class="runner-icon">
+                        <span id="runner-emoji" class="face-right">🐒</span>
+                    </div>
+                </div>
+                <div id="target-icon" class="target-icon">🍌</div>
+            </div>
+        </section>
+
+        <section id="promptBox" class="prompt-box" role="button" tabindex="0" aria-label="Play instruction audio">
+            <div class="speaker-icon" aria-hidden="true">🔊</div>
+            <div>
+                <h2 id="instruction">Where is the...</h2>
+                <div id="target-name" class="target-text">???</div>
+            </div>
+        </section>
+
+        <section id="gameGrid" class="grid" role="list" aria-label="Answer Options"></section>
+
+        <nav class="bottom-actions" aria-label="Game Actions">
+            <a href="activityhub.html" id="backBtn" class="action-btn">⬅ Back to Safari</a>
+            <button type="button" id="nextRoundBtn" class="action-btn action-btn-secondary">🔀 New Question</button>
+        </nav>
+    </main>
+
+    <!-- Always-Visible Editorial Guide for Parents & Teachers -->
+    <section class="seo-description-container" aria-labelledby="studio-guide-heading">
+        <h2 id="studio-guide-heading">About the Find &amp; Tap Picture Quiz Studio (Ages 2–6)</h2>
+        <p>Welcome to the <strong>KidsFunLearnHub Find &amp; Tap Studio</strong>—a single, distraction-free learning hub combining <strong>15 preschool listening and recognition activities</strong> in one place. Switch seamlessly from the top topic menu between English ABCs, Big &amp; Small Letters, Hindi &amp; Marathi Varnamala, Numbers 1–40, Colours, Shapes, Animals, Fruits, Vegetables, Birds, Insects, Flowers, Foods, Body Parts, and Vehicles.</p>
+
+        <h3>Why Listening + Visual Selection Works So Well for Toddlers</h3>
+        <p>Showing a flashcard builds passive familiarity, whereas asking a child to <strong>listen to a spoken prompt and choose the matching picture out of four options</strong> activates active recall and visual discrimination. When a three-year-old searches for the <em>Elephant</em> among a lion, zebra, and giraffe—or spots the digit <em>6</em> beside <em>9</em> and <em>8</em>—their brain practices rapid scanning, auditory comprehension, and process of elimination without feeling like a test.</p>
+
+        <h3>Trilingual Vocabulary Across English, Hindi &amp; Marathi</h3>
+        <p>Most Indian preschoolers hear English terms at nursery while speaking Hindi or Marathi at home. Every core category in this studio includes clear regional audio so children hear accurate everyday words—such as <em>Sasa</em> (ससा) / <em>Khargosh</em> (खरगोश) for Rabbit, or Devanagari digits <strong>१–४०</strong> alongside English numerals <strong>1–40</strong>. The <strong>ABC Letters</strong> mode stays focused on clear English phonics cues, while <strong>Varnamala</strong> focuses on authentic Hindi and Marathi स्वर व व्यंजन.</p>
+
+        <h3>A Simple 5-Minute Parent Practice Routine</h3>
+        <ol>
+            <li><strong>Warm up with Flashcards first:</strong> Introduce 4–5 new words on our <a href="hub.html">Learning Hub</a> before testing them here.</li>
+            <li><strong>Play 1 full 5-star track (5 questions):</strong> Tap the orange speaker box together so your child hears the prompt clearly before tapping a card.</li>
+            <li><strong>Move to paper practice:</strong> Reinforce recognition offline with free crayon-friendly sheets from our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> library.</li>
+        </ol>
+
+        <div class="related-guides-strip">
+            <h3>Recommended Parent Guides</h3>
+            <div class="guide-chip-row">
+                <a href="guides/english-phonics-abc-guide.html" class="guide-chip">📖 English Phonics &amp; ABC Guide</a>
+                <a href="guides/early-numbers-counting-guide.html" class="guide-chip">🔢 Early Numbers &amp; Counting Guide</a>
+                <a href="guides/teach-colors-and-shapes-guide.html" class="guide-chip">🌈 Colours &amp; Shapes Guide</a>
+                <a href="guides/marathi-mulakshare-for-kids.html" class="guide-chip">📝 Marathi Mulakshare Guide</a>
+                <a href="guides/hindi-varnamala-for-kids.html" class="guide-chip">🔤 Hindi Varnamala Guide</a>
+            </div>
+        </div>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <div class="faq-item">
+            <h4>What age group is the Find &amp; Tap Studio best for?</h4>
+            <p>Toddlers aged 2 to 3.5 enjoy everyday picture topics like Animals, Fruits, Colours, and Vehicles, while Nursery, LKG, and UKG learners (ages 3.5 to 6) benefit most from ABC Letters, Big &amp; Small ABC, Numbers 1–40, and Hindi/Marathi Varnamala.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Does the game automatically reload the page after 5 rounds?</h4>
+            <p>No. After every 5 correct answers, your child earns a fresh progress-bar adventure theme smoothly on the same screen—keeping their score, language, and audio flow uninterrupted.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Why are Hindi and Marathi buttons hidden on ABC Letters (or English on Varnamala)?</h4>
+            <p>We keep each script authentic: ABC Letters focuses on pure English recognition, while Hindi/Marathi Varnamala displays Devanagari letters and regional vocabulary words without confusing translations.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <nav aria-label="Footer Navigation">
+            <a href="aboutus.html">About Us</a> |
+            <a href="termsandconditions.html">Terms &amp; Conditions</a> |
+            <a href="privacy.html">Privacy Policy</a> |
+            <a href="refundpolicy.html">Refund Policy</a> |
+            <a href="disclaimer.html">Disclaimer</a> |
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+        <p class="copyright">&copy; 2027 KidsFunLearnHub. All rights reserved.</p>
+    </footer>
+
+    <div id="feedback" class="feedback-overlay hidden" role="alert">
+        <div class="feedback-content">
+            <img id="feedback-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Matched Item" class="hidden">
+            <div id="feedback-letter" class="feedback-letter hidden"></div>
+            <h2 id="feedback-text"></h2>
+            <h3 id="feedback-score" class="score-text"></h3>
+            <div class="feedback-star" aria-hidden="true">⭐</div>
+        </div>
+    </div>
+
+    <script src="global.js?v=1.1"></script>
+    <script src="find-data.js?v=1.0"></script>
+    <script src="find-game.js?v=1.0"></script>
+</body>
+</html>
