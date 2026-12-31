@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Picture &amp; Pair Puzzle Studio (15 Topics) | KidsFunLearnHub</title>
+    <meta name="title" content="Picture & Pair Puzzle Studio (15 Topics) | KidsFunLearnHub">
+    <meta name="description" content="Play 15 free preschool jigsaw and matching puzzles for kids aged 2 to 6—Vehicles, Animals, Fruits, Vegetables, Shapes, Colours, ABC, Big & Small Letters, Numbers 1–20, and Hindi/Marathi Varnamala.">
+    <meta name="author" content="KidsFunLearnHub">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/picture-puzzle">
+    <link rel="icon" type="image/webp" href="images/logo.webp">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/picture-puzzle">
+    <meta property="og:title" content="Picture & Pair Puzzle Studio | KidsFunLearnHub">
+    <meta property="og:description" content="15 interactive 2x2 picture jigsaw and early learning pair puzzles in English, Hindi, and Marathi.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "KidsFunLearnHub Picture & Pair Puzzle Studio",
+      "url": "https://www.kidsfunlearnhub.com/picture-puzzle",
+      "description": "Unified early childhood puzzle studio combining 2x2 picture jigsaw puzzles and alphabet, number, and Varnamala matching puzzles across 15 topics.",
+      "applicationCategory": "EducationalGame",
+      "operatingSystem": "Any",
+      "educationalUse": "Interactive Learning",
+      "inLanguage": ["en", "hi", "mr"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "toddlers and preschoolers"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="picture-puzzle.css?v=1.0">
+    <script src="confetti.browser.min.js" defer></script>
+</head>
+<body>
+
+    <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-logo">🚀 KidsFunLearnHub</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="hub.html">Learning Hub</a>
+            <a href="activityhub.html" class="active">Activity Safari</a>
+            <a href="worksheetsfree.html">Free Worksheets</a>
+            <a href="guides/">Parents Guides</a>
+        </div>
+    </nav>
+
+    <main class="game-container">
+
+        <header class="header-row">
+            <h1 id="game-title">🚌 Vehicle Picture Puzzle!</h1>
+            <div class="header-controls">
+                <div class="topic-picker-wrap">
+                    <label for="topicSelect" class="sr-only">Choose Puzzle Topic</label>
+                    <select id="topicSelect" class="topic-select" aria-label="Choose Puzzle Topic">
+                        <option value="vehicles">🚌 Vehicles (Jigsaw)</option>
+                        <option value="animals">🦁 Animals (Jigsaw)</option>
+                        <option value="fruits">🍎 Fruits (Jigsaw)</option>
+                        <option value="vegetables">🥦 Vegetables (Jigsaw)</option>
+                        <option value="foods">🍲 Foods (Jigsaw)</option>
+                        <option value="birds">🦜 Birds (Jigsaw)</option>
+                        <option value="insects">🦋 Insects (Jigsaw)</option>
+                        <option value="flowers">🌸 Flowers (Jigsaw)</option>
+                        <option value="bodyparts">👀 Body Parts (Jigsaw)</option>
+                        <option value="colours">🌈 Colours (Jigsaw)</option>
+                        <option value="shapes">🟢 Shapes (Jigsaw)</option>
+                        <option value="abc">🔠 ABC Word Match</option>
+                        <option value="abcbigsmall">🔤 Big &amp; Small ABC</option>
+                        <option value="numbers">🔢 Count &amp; Match (1–20)</option>
+                        <option value="varnmala">अ Varnamala Word Match</option>
+                    </select>
+                </div>
+                <div class="score-board" aria-live="polite">
+                    <span id="score-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="language-container" aria-label="Language Selection">
+            <div class="language-selector" id="langSelector">
+                <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English">English</button>
+                <button type="button" class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
+            </div>
+        </nav>
+
+        <section class="progress-container" aria-hidden="true">
+            <div class="progress-track" id="progress-track">
+                <div class="line-track-overlay">
+                    <div class="progress-line-base"></div>
+                    <div class="progress-line-fill" id="progress-line"></div>
+                </div>
+                <div class="dots-container" id="dots-container"></div>
+                <div class="runner-track-overlay">
+                    <div id="runner-icon" class="runner-icon">
+                        <span id="runner-emoji" class="face-right">🐒</span>
+                    </div>
+                </div>
+                <div id="target-icon" class="target-icon">🍌</div>
+            </div>
+        </section>
+
+        <section id="promptBox" class="prompt-box" role="button" tabindex="0" aria-label="Play instruction audio">
+            <div class="speaker-icon" aria-hidden="true">🔊</div>
+            <div>
+                <h2 id="instruction">Complete the picture!</h2>
+            </div>
+        </section>
+
+        <!-- MODE 1: 2x2 JIGSAW PUZZLE AREA (11 Topics) -->
+        <section id="jigsaw-area" class="puzzle-wrapper" aria-label="Interactive 2x2 Picture Puzzle">
+            <div class="puzzle-board-container">
+                <div id="puzzle-board" class="puzzle-board"></div>
+            </div>
+            <div id="pieces-tray" class="pieces-tray" aria-label="Puzzle Pieces"></div>
+        </section>
+
+        <!-- MODE 2: PAIR-MATCHING PUZZLE AREA (ABC, Big-Small, Numbers 1-20, Varnamala) -->
+        <section id="pair-area" class="pair-wrapper hidden" aria-label="Interactive Matching Puzzle">
+            <div class="pair-column" id="left-column" aria-label="Puzzle Targets"></div>
+            <div class="pair-column" id="right-column" aria-label="Puzzle Pieces"></div>
+        </section>
+
+        <nav class="bottom-actions" aria-label="Game Actions">
+            <a href="activityhub.html" id="backBtn" class="action-btn">⬅ Back to Safari</a>
+            <button type="button" id="nextRoundBtn" class="action-btn action-btn-secondary">🔀 New Puzzle</button>
+        </nav>
+    </main>
+
+    <!-- Always-Visible Editorial Guide for Parents & Teachers -->
+    <section class="seo-description-container" aria-labelledby="puzzle-guide-heading">
+        <h2 id="puzzle-guide-heading">About the Picture &amp; Pair Puzzle Studio (Ages 2–6)</h2>
+        <p>Welcome to the <strong>KidsFunLearnHub Picture &amp; Pair Puzzle Studio</strong>—combining <strong>15 hands-on preschool logic games</strong> inside one uncluttered screen. Choose from <strong>11 four-piece 2×2 jigsaw puzzles</strong> (Vehicles, Animals, Fruits, Vegetables, Foods, Birds, Insects, Flowers, Body Parts, Colours, and Shapes) plus <strong>4 early literacy &amp; numeracy matching puzzles</strong> (ABC Word Match, Big &amp; Small Letters, Count &amp; Match 1–20, and Hindi/Marathi Varnamala).</p>
+
+        <h3>Two Age-Friendly Ways to Build Spatial Logic</h3>
+        <ul>
+            <li><strong>2×2 Picture Jigsaw Mode (Ages 2–5):</strong> Four scrambled picture tiles sit in the tray below a lightly shaded guide board. Your child taps a tile and taps its matching corner slot—discovering where wheels, wings, eyes, or petals belong before hearing the full word in English, Hindi, or Marathi.</li>
+            <li><strong>Literacy &amp; Counting Pair Mode (Ages 3–6):</strong> Children snap uppercase letters to lowercase partners (<strong>A → a</strong>), connect alphabet and Varnamala letters to real vocabulary pictures, or count scattered animals and objects to match numerals <strong>1 to 20</strong> (in both English and Devanagari script).</li>
+        </ul>
+
+        <h3>Why 4-Piece Puzzles Are Ideal for Toddlers</h3>
+        <p>Traditional 24-piece puzzles quickly overwhelm a three-year-old, whereas <strong>2×2 four-piece grids</strong> hit the sweet spot between challenge and instant joy. Rotating attention between part and whole strengthens <strong>spatial reasoning, visual closure, and problem-solving persistence</strong>—skills that directly support geometry, letter formation, and early reading comprehension.</p>
+
+        <h3>Quick 5-Minute Home Play Routine</h3>
+        <p>Start with familiar everyday categories like <strong>Vehicles</strong> or <strong>Animals</strong>, talking aloud as you play (<em>"Look, those are the bus wheels—do wheels go at the top or the bottom?"</em>). Once your child solves 5 jigsaws smoothly, switch the top selector to <strong>Count &amp; Match (1–20)</strong> or <strong>ABC Word Match</strong>, then reinforce offline with scissor-and-crayon sheets from our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> library or test vocabulary recall in our <a href="find-game.html">Find &amp; Tap Quiz Studio</a> and <a href="shadow-match.html">Shadow Match Studio</a>.</p>
+
+        <div class="related-guides-strip">
+            <h3>Recommended Parent Guides</h3>
+            <div class="guide-chip-row">
+                <a href="guides/early-numbers-counting-guide.html" class="guide-chip">🔢 Early Numbers &amp; Counting Guide</a>
+                <a href="guides/english-phonics-abc-guide.html" class="guide-chip">📖 English Phonics &amp; ABC Guide</a>
+                <a href="guides/teach-colors-and-shapes-guide.html" class="guide-chip">🌈 Colours &amp; Shapes Guide</a>
+                <a href="guides/hindi-varnamala-for-kids.html" class="guide-chip">🔤 Hindi Varnamala Guide</a>
+                <a href="guides/marathi-mulakshare-for-kids.html" class="guide-chip">📝 Marathi Mulakshare Guide</a>
+            </div>
+        </div>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <div class="faq-item">
+            <h4>How do toddlers place a puzzle piece on a phone or tablet?</h4>
+            <p>In Jigsaw mode, tap a piece and tap its matching corner slot; in ABC, Number, and Varnamala matching puzzles, kids can smoothly drag pieces from the right column onto the left slots—or simply tap to match!</p>
+        </div>
+        <div class="faq-item">
+            <h4>Does the page auto-reload after 5 puzzles?</h4>
+            <p>No. After every 5 completed puzzles, the progress bar smoothly unlocks a new adventure runner theme right on the same screen while keeping your child's score and language intact.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Can my child practice counting objects with Devanagari digits too?</h4>
+            <p>Yes! Open <strong>Count &amp; Match (1–20)</strong> and tap <strong>हिंदी</strong> or <strong>मराठी</strong>—the numerals switch immediately to Devanagari digits (१–२०) with matching regional pronunciation.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <nav aria-label="Footer Navigation">
+            <a href="aboutus.html">About Us</a> |
+            <a href="termsandconditions.html">Terms &amp; Conditions</a> |
+            <a href="privacy.html">Privacy Policy</a> |
+            <a href="refundpolicy.html">Refund Policy</a> |
+            <a href="disclaimer.html">Disclaimer</a> |
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+        <p class="copyright">&copy; 2027 KidsFunLearnHub. All rights reserved.</p>
+    </footer>
+
+    <div id="feedback" class="feedback-overlay hidden" role="alert">
+        <div class="feedback-content">
+            <img id="feedback-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Completed Picture" class="hidden">
+            <h2 id="feedback-text" class="correct-text">Great Job! 🎉</h2>
+            <h3 id="feedback-score" class="score-text"></h3>
+            <div class="feedback-star" aria-hidden="true">⭐</div>
+        </div>
+    </div>
+
+    <script src="global.js?v=1.1"></script>
+    <script src="find-data.js?v=1.0"></script>
+    <script src="picture-puzzle.js?v=1.0"></script>
+</body>
+</html>
