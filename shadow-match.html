@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shadow Match Puzzle Studio (14 Topics) | KidsFunLearnHub</title>
+    <meta name="title" content="Shadow Match Puzzle Studio (14 Topics) | KidsFunLearnHub">
+    <meta name="description" content="Play 14 free shadow matching puzzles for kids aged 2 to 6—match Animals, ABC, Big & Small Letters, Hindi & Marathi Varnamala, Numbers 1–40, Shapes, Fruits, Vegetables, and Vehicles to their silhouettes.">
+    <meta name="author" content="KidsFunLearnHub">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/shadow-match">
+    <link rel="icon" type="image/webp" href="images/logo.webp">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/shadow-match">
+    <meta property="og:title" content="Shadow Match Puzzle Studio | KidsFunLearnHub">
+    <meta property="og:description" content="14 interactive silhouette matching games in English, Hindi, and Marathi for toddlers and preschoolers.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "KidsFunLearnHub Shadow Match Puzzle Studio",
+      "url": "https://www.kidsfunlearnhub.com/shadow-match",
+      "description": "Unified interactive early childhood silhouette and visual discrimination puzzle studio covering 14 topics across English, Hindi, and Marathi.",
+      "applicationCategory": "EducationalGame",
+      "operatingSystem": "Any",
+      "educationalUse": "Interactive Learning",
+      "inLanguage": ["en", "hi", "mr"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "toddlers and preschoolers"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="shadow-match.css?v=1.0">
+    <script src="confetti.browser.min.js" defer></script>
+</head>
+<body>
+
+    <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-logo">🚀 KidsFunLearnHub</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="hub.html">Learning Hub</a>
+            <a href="activityhub.html" class="active">Activity Safari</a>
+            <a href="worksheetsfree.html">Free Worksheets</a>
+            <a href="guides/">Parents Guides</a>
+        </div>
+    </nav>
+
+    <main class="game-container">
+
+        <header class="header-row">
+            <h1 id="game-title">🦁 Animal Shadow Match!</h1>
+            <div class="header-controls">
+                <div class="topic-picker-wrap">
+                    <label for="topicSelect" class="sr-only">Choose Shadow Match Topic</label>
+                    <select id="topicSelect" class="topic-select" aria-label="Choose Shadow Match Topic">
+                        <option value="animals">🦁 Animals</option>
+                        <option value="abc">🔠 ABC Letters</option>
+                        <option value="abcbigsmall">🔤 Big &amp; Small ABC</option>
+                        <option value="varnmala">अ Hindi / Marathi Varnamala</option>
+                        <option value="numbers">🔢 Numbers (1–40)</option>
+                        <option value="shapes">🟢 Shapes</option>
+                        <option value="fruits">🍎 Fruits</option>
+                        <option value="vegetables">🥦 Vegetables</option>
+                        <option value="foods">🍲 Foods</option>
+                        <option value="birds">🦜 Birds</option>
+                        <option value="insects">🦋 Insects</option>
+                        <option value="flowers">🌸 Flowers</option>
+                        <option value="bodyparts">👀 Body Parts</option>
+                        <option value="vehicles">🚌 Vehicles</option>
+                    </select>
+                </div>
+                <div class="score-board" aria-live="polite">
+                    <span id="score-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="language-container" aria-label="Language Selection">
+            <div class="language-selector" id="langSelector">
+                <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English">English</button>
+                <button type="button" class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
+            </div>
+        </nav>
+
+        <section class="progress-container" aria-hidden="true">
+            <div class="progress-track" id="progress-track">
+                <div class="line-track-overlay">
+                    <div class="progress-line-base"></div>
+                    <div class="progress-line-fill" id="progress-line"></div>
+                </div>
+                <div class="dots-container" id="dots-container"></div>
+                <div class="runner-track-overlay">
+                    <div id="runner-icon" class="runner-icon">
+                        <span id="runner-emoji" class="face-right">🦁</span>
+                    </div>
+                </div>
+                <div id="target-icon" class="target-icon">🌿</div>
+            </div>
+        </section>
+
+        <section id="promptBox" class="prompt-box" role="button" tabindex="0" aria-label="Play instruction audio">
+            <div class="speaker-icon" aria-hidden="true">🔊</div>
+            <div>
+                <h2 id="instruction">Match the pictures to their shadows!</h2>
+            </div>
+        </section>
+
+        <section class="match-game-wrapper" id="match-container" aria-label="Interactive Shadow Matching Area">
+            <svg id="line-canvas" aria-hidden="true"></svg>
+            <div class="column" id="left-column" role="list" aria-label="Picture Cards"></div>
+            <div class="column" id="right-column" role="list" aria-label="Shadow Silhouettes"></div>
+        </section>
+
+        <nav class="bottom-actions" aria-label="Game Actions">
+            <a href="activityhub.html" id="backBtn" class="action-btn">⬅ Back to Safari</a>
+            <button type="button" id="nextRoundBtn" class="action-btn action-btn-secondary">🔀 New Puzzle</button>
+        </nav>
+    </main>
+
+    <!-- Always-Visible Editorial Guide for Parents & Teachers -->
+    <section class="seo-description-container" aria-labelledby="shadow-guide-heading">
+        <h2 id="shadow-guide-heading">About the Shadow Match Puzzle Studio (Ages 2–6)</h2>
+        <p>Welcome to the <strong>KidsFunLearnHub Shadow Match Studio</strong>—an all-in-one visual logic hub bringing together <strong>14 preschool silhouette matching puzzles</strong>. Use the top category menu to switch smoothly between Animals, ABC Letters, Big &amp; Small ABC, Hindi &amp; Marathi Varnamala, Numbers 1–40, Shapes, Fruits, Vegetables, Foods, Birds, Insects, Flowers, Body Parts, and Vehicles.</p>
+
+        <h3>How to Play (Tap-to-Connect for Little Hands)</h3>
+        <ol>
+            <li><strong>Pick a Picture on the Left:</strong> Tap any colourful card in the left column—it highlights with an orange glow.</li>
+            <li><strong>Find Its Dark Silhouette on the Right:</strong> Look closely at outer shapes such as ears, wings, curves, or edges, then tap the matching shadow card.</li>
+            <li><strong>Connect &amp; Listen:</strong> A bright green line draws automatically between the pair while your child hears the clear pronunciation in English, Hindi, or Marathi.</li>
+        </ol>
+
+        <h3>Why Shadow Matching Builds Reading &amp; Math Readiness</h3>
+        <p>When colours and inner details are removed, toddlers must rely purely on <strong>outline recognition (visual discrimination)</strong> and figure-ground perception. That exact brain skill helps preschoolers later distinguish confusing letters like <em>b</em> vs. <em>d</em>, Devanagari pairs like <em>ब</em> vs. <em>व</em>, and digits like <em>6</em> vs. <em>9</em>. Pairing every correct silhouette match with clear trilingual audio reinforces both visual logic and everyday Indian vocabulary at the same time.</p>
+
+        <h3>5-Minute Home Routine for Playgroup to LKG</h3>
+        <p>Start younger toddlers (ages 2–3.5) with high-contrast silhouettes like <strong>Animals</strong>, <strong>Vehicles</strong>, and <strong>Shapes</strong> where outlines differ sharply. Once they solve 3–5 rounds comfortably, move to <strong>ABC Letters</strong>, <strong>Numbers (1–40)</strong>, and <strong>Varnamala</strong>, then follow up with pencil-and-paper shadow matching sheets from our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> section or practice active recall in our <a href="find-game.html">Find &amp; Tap Picture Quiz Studio</a>.</p>
+
+        <div class="related-guides-strip">
+            <h3>Recommended Parent Guides</h3>
+            <div class="guide-chip-row">
+                <a href="guides/teach-colors-and-shapes-guide.html" class="guide-chip">🌈 Colours &amp; Shapes Guide</a>
+                <a href="guides/pre-writing-strokes-guide.html" class="guide-chip">✏️ Pre-Writing Strokes Guide</a>
+                <a href="guides/english-phonics-abc-guide.html" class="guide-chip">📖 English Phonics &amp; ABC Guide</a>
+                <a href="guides/early-numbers-counting-guide.html" class="guide-chip">🔢 Early Numbers &amp; Counting Guide</a>
+                <a href="guides/marathi-mulakshare-for-kids.html" class="guide-chip">📝 Marathi Mulakshare Guide</a>
+            </div>
+        </div>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <div class="faq-item">
+            <h4>Why is this tap-to-connect instead of drag-and-drop?</h4>
+            <p>Two- to four-year-olds often lift their finger mid-drag on touchscreens or lose mouse grip on laptops. Simple two-tap matching (tap picture -> tap shadow) removes motor frustration while keeping the exact same visual-logic benefit.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Does the page reload after 5 rounds?</h4>
+            <p>No. Every 5 completed puzzles (15 matches), the progress track switches smoothly to a fresh animal-runner theme right on the same screen without interrupting audio or score.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Are offline shadow matching worksheets available?</h4>
+            <p>Yes! Visit our <a href="worksheetsfree.html">Free Worksheets</a> page or browse our 50+ page <a href="worksheets.html">Color &amp; Eco A4 Master Bundles</a> for screen-free pencil-matching practice.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <nav aria-label="Footer Navigation">
+            <a href="aboutus.html">About Us</a> |
+            <a href="termsandconditions.html">Terms &amp; Conditions</a> |
+            <a href="privacy.html">Privacy Policy</a> |
+            <a href="refundpolicy.html">Refund Policy</a> |
+            <a href="disclaimer.html">Disclaimer</a> |
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+        <p class="copyright">&copy; 2027 KidsFunLearnHub. All rights reserved.</p>
+    </footer>
+
+    <div id="feedback" class="feedback-overlay hidden" role="alert">
+        <div class="feedback-content">
+            <h2 id="feedback-text" class="correct-text">Great Job! 🎉</h2>
+            <h3 id="feedback-score" class="score-text"></h3>
+            <div class="feedback-star" aria-hidden="true">⭐</div>
+        </div>
+    </div>
+
+    <script src="global.js?v=1.1"></script>
+    <script src="find-data.js?v=1.0"></script>
+    <script src="shadow-match.js?v=1.0"></script>
+</body>
+</html>
