@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tap &amp; Spot Bubble Studio (6 Topics) | KidsFunLearnHub</title>
+    <meta name="title" content="Tap & Spot Bubble Studio (6 Topics) | KidsFunLearnHub">
+    <meta name="description" content="Play 6 free interactive visual-scanning and bubble-tapping games for kids aged 2.5 to 6—Capital ABC, Small abc, Numbers 1–20, Colours, 2D Shapes, and Hindi & Marathi Varnamala.">
+    <meta name="author" content="KidsFunLearnHub">
+
+    <link rel="canonical" href="https://www.kidsfunlearnhub.com/tap-game">
+    <link rel="icon" type="image/webp" href="images/logo.webp">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kidsfunlearnhub.com/tap-game">
+    <meta property="og:title" content="Tap & Spot Bubble Studio | KidsFunLearnHub">
+    <meta property="og:description" content="6 fast-paced visual scanning and bubble-tapping games for toddlers and preschoolers in English, Hindi, and Marathi.">
+    <meta property="og:image" content="https://www.kidsfunlearnhub.com/images/logo.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "KidsFunLearnHub Tap & Spot Bubble Studio",
+      "url": "https://www.kidsfunlearnhub.com/tap-game",
+      "description": "Unified early childhood visual scanning and recognition game studio covering Capital ABC, Small abc, Numbers 1–20, Colours, Shapes, and Hindi/Marathi Varnamala.",
+      "applicationCategory": "EducationalGame",
+      "operatingSystem": "Any",
+      "educationalUse": "Interactive Learning",
+      "inLanguage": ["en", "hi", "mr"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "toddlers and preschoolers"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KidsFunLearnHub",
+        "url": "https://www.kidsfunlearnhub.com"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="global.css?v=1.1">
+    <link rel="stylesheet" href="tap-game.css?v=1.0">
+    <script src="confetti.browser.min.js" defer></script>
+</head>
+<body>
+
+    <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-logo">🚀 KidsFunLearnHub</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="hub.html">Learning Hub</a>
+            <a href="activityhub.html" class="active">Activity Safari</a>
+            <a href="worksheetsfree.html">Free Worksheets</a>
+            <a href="guides/">Parents Guides</a>
+        </div>
+    </nav>
+
+    <main class="game-container">
+
+        <header class="header-row">
+            <h1 id="game-title">👆 Tap The Numbers!</h1>
+            <div class="header-controls">
+                <div class="topic-picker-wrap">
+                    <label for="topicSelect" class="sr-only">Choose Tap Game Topic</label>
+                    <select id="topicSelect" class="topic-select" aria-label="Choose Tap Game Topic">
+                        <option value="numbers">🔢 Numbers (1–20)</option>
+                        <option value="abc">🔠 Capital ABC</option>
+                        <option value="smallabc">🔡 Small abc</option>
+                        <option value="varnmala">अ Hindi / Marathi Varnamala</option>
+                        <option value="colours">🌈 Colours</option>
+                        <option value="shapes">🟢 Shapes</option>
+                    </select>
+                </div>
+                <div class="score-board" aria-live="polite">
+                    <span id="score-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="language-container" aria-label="Language Selection">
+            <div class="language-selector" id="langSelector">
+                <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English">English</button>
+                <button type="button" class="lang-btn" data-lang="hi" aria-label="Switch to Hindi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="mr" aria-label="Switch to Marathi">मराठी</button>
+            </div>
+        </nav>
+
+        <section class="progress-container" aria-hidden="true">
+            <div class="progress-track" id="progress-track">
+                <div class="line-track-overlay">
+                    <div class="progress-line-base"></div>
+                    <div class="progress-line-fill" id="progress-line"></div>
+                </div>
+                <div class="dots-container" id="dots-container"></div>
+                <div class="runner-track-overlay">
+                    <div id="runner-icon" class="runner-icon">
+                        <span id="runner-emoji" class="face-right">🖍️</span>
+                    </div>
+                </div>
+                <div id="target-icon" class="target-icon">🍎</div>
+            </div>
+        </section>
+
+        <section id="promptBox" class="prompt-box" role="button" tabindex="0" aria-label="Play instruction audio">
+            <div class="speaker-icon" aria-hidden="true">🔊</div>
+            <div class="prompt-content">
+                <h2 id="instruction">Tap all...</h2>
+                <div id="target-name" class="target-text">???</div>
+            </div>
+            <div id="found-counter" class="found-counter" aria-live="polite">0 / 4</div>
+        </section>
+
+        <section id="gameArea" class="scatter-area" aria-label="Interactive Bubble Field"></section>
+
+        <nav class="bottom-actions" aria-label="Game Actions">
+            <a href="activityhub.html" id="backBtn" class="action-btn">⬅ Back to Safari</a>
+            <button type="button" id="nextRoundBtn" class="action-btn action-btn-secondary">🔀 New Round</button>
+        </nav>
+    </main>
+
+    <!-- Always-Visible Editorial Guide for Parents & Teachers -->
+    <section class="seo-description-container" aria-labelledby="tap-guide-heading">
+        <h2 id="tap-guide-heading">About the Tap &amp; Spot Bubble Studio (Ages 2.5–6)</h2>
+        <p>Welcome to the <strong>KidsFunLearnHub Tap &amp; Spot Bubble Studio</strong>—a single, lively visual-scanning playground uniting <strong>6 foundational preschool recognition games</strong>. Use the top category menu to switch cleanly between <strong>Numbers (1–20)</strong>, <strong>Capital ABC</strong>, <strong>Small abc</strong>, <strong>Hindi &amp; Marathi Varnamala</strong>, <strong>Colours</strong>, and <strong>2D Shapes</strong>.</p>
+
+        <h3>Why "Find All 4" Visual Scanning Beats Single-Card Drilling</h3>
+        <p>In a standard flashcard drill, a child only has to recognize one symbol on an empty screen. In this bubble field, <strong>4 matching targets are hidden among 16 distractors</strong>—meaning a child hunting for lowercase <em>b</em> must carefully ignore <em>d</em> and <em>p</em>, or a preschooler tapping all <em>6</em>s must distinguish them from <em>9</em> and <em>8</em>. This rapid visual filtering builds <strong>selective attention, eye-hand speed, and symbol automaticity</strong>—the exact fluency needed for smooth reading and math.</p>
+
+        <h3>How Each Mode Supports Playgroup to UKG Milestones</h3>
+        <ul>
+            <li><strong>Colours &amp; 2D Shapes (Ages 2.5–4):</strong> Ideal starter levels where toddlers pop bright colour bubbles or spot circles, triangles, stars, and hexagons in English, Hindi, or Marathi.</li>
+            <li><strong>Capital ABC &amp; Small abc (Ages 3–5.5):</strong> Strengthens instant letter recognition out of alphabetical order—especially helpful once children begin early phonics and CVC reading.</li>
+            <li><strong>Numbers 1–20 &amp; Varnamala (Ages 3.5–6):</strong> Switching to <strong>हिंदी</strong> or <strong>मराठी</strong> turns numbers into Devanagari numerals (<strong>१–२०</strong>) and lets children hunt for Swar &amp; Vyanjan (<strong>अ–ज्ञ</strong>) with regional pronunciation on every tap.</li>
+        </ul>
+
+        <h3>Quick 5-Minute Parent Practice Tip</h3>
+        <p>Ask your child to say the letter, number, colour, or shape aloud each time a bubble pops—combining voice + eye + finger tap locks memory in far faster than silent tapping. Pair 5 quick rounds here with our <a href="worksheetsfree.html">Free Printable A4 Worksheets</a> ("Find &amp; Circle" sheets), or switch over to our <a href="find-game.html">Find &amp; Tap Picture Quiz</a>, <a href="shadow-match.html">Shadow Match Studio</a>, and <a href="picture-puzzle.html">Picture Puzzle Studio</a> for balanced variety.</p>
+
+        <div class="related-guides-strip">
+            <h3>Recommended Parent Guides</h3>
+            <div class="guide-chip-row">
+                <a href="guides/early-numbers-counting-guide.html" class="guide-chip">🔢 Early Numbers &amp; Counting Guide</a>
+                <a href="guides/english-phonics-abc-guide.html" class="guide-chip">📖 English Phonics &amp; ABC Guide</a>
+                <a href="guides/teach-colors-and-shapes-guide.html" class="guide-chip">🌈 Colours &amp; Shapes Guide</a>
+                <a href="guides/hindi-varnamala-for-kids.html" class="guide-chip">🔤 Hindi Varnamala Guide</a>
+                <a href="guides/marathi-mulakshare-for-kids.html" class="guide-chip">📝 Marathi Mulakshare Guide</a>
+            </div>
+        </div>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <div class="faq-item">
+            <h4>How many matching bubbles are hidden in each round?</h4>
+            <p>Every round hides exactly <strong>4 target bubbles</strong> among 16 distractors across a clean 20-bubble layout, with a live <strong>0 / 4</strong> counter in the prompt box so kids can see how many remain.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Does the Numbers game cover 1 to 10 or 1 to 20?</h4>
+            <p>The Numbers mode covers all digits from <strong>1 to 20</strong> in both English numerals and Hindi/Marathi Devanagari numerals (१ से २०), giving Nursery and LKG learners practice with tricky teen numbers too.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Does the page reload after 5 rounds?</h4>
+            <p>No. After every 5 completed rounds, the progress track smoothly unlocks a fresh runner theme on the same screen without reloading the page or resetting your child's score.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <nav aria-label="Footer Navigation">
+            <a href="aboutus.html">About Us</a> |
+            <a href="termsandconditions.html">Terms &amp; Conditions</a> |
+            <a href="privacy.html">Privacy Policy</a> |
+            <a href="refundpolicy.html">Refund Policy</a> |
+            <a href="disclaimer.html">Disclaimer</a> |
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+        <p class="copyright">&copy; 2027 KidsFunLearnHub. All rights reserved.</p>
+    </footer>
+
+    <div id="feedback" class="feedback-overlay hidden" role="alert">
+        <div class="feedback-content">
+            <h2 id="feedback-text">Great Job! 🎉</h2>
+            <h3 id="feedback-score" class="score-text"></h3>
+            <div class="feedback-star" aria-hidden="true">⭐</div>
+        </div>
+    </div>
+
+    <script src="global.js?v=1.1"></script>
+    <script src="find-data.js?v=1.0"></script>
+    <script src="tap-game.js?v=1.0"></script>
+</body>
+</html>
